@@ -421,38 +421,38 @@ export default function Home() {
               />
               <div className="absolute inset-0 bg-on-background/20 mix-blend-multiply pointer-events-none"></div>
             </div>
-            <div className="w-full md:w-1/2 h-auto md:h-full p-margin-mobile md:p-margin-desktop flex flex-col justify-between gap-12 md:gap-0">
+            <div className="w-full md:w-1/2 h-auto md:h-full p-margin-mobile md:p-margin-desktop flex flex-col justify-between gap-8 md:gap-0">
               <div>
-                <span className="font-label-mono md:text-headline-lg text-label-mono mb-8 block">
-                  ERANAD BEVERAGES
+                <span className="font-label-mono text-label-mono mb-4 md:mb-8 block text-[#2D151F]/60 text-left">
+                  01 / ERNAD BEVERAGES
                 </span>
-                <h4 className="font-headline-lg text-headline-lg-mobile md:text-headline-md leading-none mb-12">
+                <h4 className="font-headline-lg text-headline-lg-mobile md:text-headline-md leading-none mb-8 md:mb-12 text-left">
                   MANUFACTURING
                   <br />
                   ERP
                   <br />
                   PLATFORM
                 </h4>
-                <div className="flex gap-16">
+                <div className="flex gap-8 sm:gap-16 text-left">
                   <div>
-                    <span className="block font-label-mono text-label-mono opacity-60">
+                    <span className="block font-label-mono text-label-mono opacity-60 mb-2">
                       PRODUCTION
                     </span>
-                    <span className="font-headline-md text-4xl font-bold">
+                    <span className="font-headline-md text-xl sm:text-2xl md:text-4xl font-bold block">
                       MONITORING
                     </span>
                   </div>
                   <div>
-                    <span className="block font-label-mono text-label-mono opacity-60">
+                    <span className="block font-label-mono text-label-mono opacity-60 mb-2">
                       INVENTORY
                     </span>
-                    <span className="font-headline-md text-4xl font-bold">
+                    <span className="font-headline-md text-xl sm:text-2xl md:text-4xl font-bold block">
                       CONTROL
                     </span>
                   </div>
                 </div>
               </div>
-              <button className="w-fit px-12 py-6 border-3 border-on-background font-label-mono hover:bg-on-background hover:text-primary-container transition-all self-end cursor-pointer">
+              <button className="w-fit px-12 py-6 border-3 border-on-background font-label-mono hover:bg-on-background hover:text-primary-container transition-all self-start md:self-end mt-8 md:mt-0 cursor-pointer">
                 EXPLORE PROJECT
               </button>
             </div>
@@ -516,7 +516,7 @@ export default function Home() {
         {/* 7. Project Entry (Invitation) */}
         <section className="bg-on-background text-primary-container py-20 md:py-48 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative">
           {/* Floating Background Text */}
-          <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none opacity-5">
+          <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none opacity-[0.02]">
             <span className="font-display-hero text-[26vw] md:text-[22vw] whitespace-nowrap">
               CONTACT
             </span>
@@ -570,40 +570,40 @@ export default function Home() {
 
       {/* Footer */}
       < footer className="w-full py-12 md:py-margin-desktop px-margin-mobile md:px-margin-desktop flex flex-col gap-gutter bg-on-background border-t-3 border-primary" >
-        <div className="flex flex-col md:flex-row justify-between items-end gap-12">
+        <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-8 md:gap-12">
           <div className="font-display-hero text-center text-display-hero uppercase tracking-tighter leading-none text-primary-container">
             WEBZIO
           </div>
-          <div className="flex flex-wrap gap-8">
+          <div className="flex flex-wrap justify-center gap-6 md:gap-8">
             <a
-              className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all"
+              className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all py-2 px-3"
               href="#"
             >
               TERMINAL
             </a>
             <a
-              className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all"
+              className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all py-2 px-3"
               href="#"
             >
               PRIVACY
             </a>
             <a
-              className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all"
+              className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all py-2 px-3"
               href="#"
             >
               ENCRYPT
             </a>
           </div>
         </div>
-        <div className="flex flex-col md:flex-row justify-between pt-12 border-t border-primary/20">
-          <p className="text-on-primary-fixed-variant font-label-mono">
+        <div className="flex flex-col md:flex-row items-center md:justify-between gap-4 md:gap-0 pt-8 border-t border-primary/20 text-center md:text-left">
+          <p className="text-on-primary-fixed-variant font-label-mono text-xs md:text-sm">
             ©2024 WEBZIO TECH. ALL RIGHTS RESERVED. BEYOND THE LINE.
           </p>
-          <div className="flex gap-4 items-center">
+          <div className="flex gap-4 items-center justify-center">
             <span className="material-symbols-outlined text-primary-container">
               sensors
             </span>
-            <span className="font-label-mono text-primary-container">
+            <span className="font-label-mono text-primary-container text-xs md:text-sm">
               V.01-ALPHA-CORE
             </span>
           </div>
