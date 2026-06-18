@@ -46,10 +46,8 @@ export default function CapabilitiesWall() {
   return (
     <section
       ref={sectionRef}
-      className={`relative w-full overflow-hidden border-b-3 border-[#1C0609] ${isActive ? "cw-active" : ""}`}
+      className={`relative w-full overflow-hidden border-b-3 border-[#1C0609] h-[65vh] md:h-screen min-h-[480px] md:min-h-[850px] ${isActive ? "cw-active" : ""}`}
       style={{
-        height: "100vh",
-        minHeight: "850px",
         background: "#1C0609",
         perspective: "1200px",          // Enables 3D depth projection for children
         transformStyle: "preserve-3d", // Allows 3D child transformations
@@ -145,8 +143,8 @@ export default function CapabilitiesWall() {
       {/* ── NOISE ── */}
       <div className="cw-noise" />
 
-      {/* ── GROUP 1: TECHNICAL LABELS & FOOTER ── */}
-      <div className="cw-group cw-group-labels">
+      {/* ── GROUP 1: TECHNICAL LABELS & FOOTER (Desktop only) ── */}
+      <div className="cw-group cw-group-labels hidden md:block">
         {/* Horizontal rule */}
         <div style={{
           position: "absolute", bottom: 25, left: 0, right: 0,
@@ -185,8 +183,8 @@ export default function CapabilitiesWall() {
         </div>
       </div>
 
-      {/* ── GROUP 2: LARGE TYPOGRAPHY ── */}
-      <div className="cw-group cw-group-type">
+      {/* ── GROUP 2: LARGE TYPOGRAPHY (Desktop only) ── */}
+      <div className="cw-group cw-group-type hidden md:block">
         {/* "E" — outlined */}
         <div className="cw-hero" style={{
           position: "absolute", top: "5vh", left: "2vw",
@@ -272,8 +270,8 @@ export default function CapabilitiesWall() {
         </div>
       </div>
 
-      {/* ── GROUP 3: DECORATIVE SHAPES ── */}
-      <div className="cw-group cw-group-shapes">
+      {/* ── GROUP 3: DECORATIVE SHAPES (Desktop only) ── */}
+      <div className="cw-group cw-group-shapes hidden md:block">
         {/* Cream rect top-right (sits behind the "1") */}
         <div style={{
           position: "absolute", top: 0, right: 145,
@@ -329,6 +327,40 @@ export default function CapabilitiesWall() {
           transform: "rotate(calc(var(--scroll-offset, 0) * 5deg))",
           willChange: "transform",
         }} />
+      </div>
+
+      {/* ── MOBILE LAYOUT (Only visible on mobile screens) ── */}
+      <div className="md:hidden relative w-full h-full flex flex-col justify-between p-6 z-10 text-[#E5E1D5] font-inter">
+        {/* Header */}
+        <div className="flex justify-between items-center pt-2 border-b border-[#E5E1D5]/10 pb-3">
+          <span className="cw-mono text-[10px] tracking-[0.2em] text-[#E5E1D5]/60 uppercase">CORE COMPETENCIES</span>
+          <span className="cw-mono text-[10px] text-[#E5E1D5]/40">[ 01 / 05 ]</span>
+        </div>
+
+        {/* Typography Stack */}
+        <div className="flex flex-col justify-center gap-4 my-auto">
+          <div className="cw-hero text-[11vw] sm:text-[9vw] font-extrabold tracking-tight text-transparent uppercase select-none leading-none" style={{ WebkitTextStroke: "1px rgba(229,225,213,0.55)" }}>
+            COMMERCE
+          </div>
+          <div className="cw-hero text-[11vw] sm:text-[9vw] font-black tracking-tighter text-[#E5E1D5] uppercase select-none leading-none">
+            AUTOMATION
+          </div>
+          <div className="cw-hero text-[11vw] sm:text-[9vw] font-black tracking-tight text-transparent italic uppercase select-none leading-none" style={{ WebkitTextStroke: "1px rgba(229,225,213,0.4)" }}>
+            WEB SOLUTIONS
+          </div>
+          <div className="cw-hero text-[11vw] sm:text-[9vw] font-extrabold tracking-tight text-[#E5E1D5] uppercase select-none leading-none">
+            ERP
+          </div>
+          <div className="cw-hero text-[11vw] sm:text-[9vw] font-extrabold tracking-wider text-transparent uppercase select-none leading-none" style={{ WebkitTextStroke: "1px rgba(229,225,213,0.4)" }}>
+            SEO
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="border-t border-[#E5E1D5]/10 pt-3 pb-4 flex justify-between cw-mono text-[9px] text-[#E5E1D5]/40">
+          <span>SYS_MODE: COMP.MATRIX</span>
+          <span>V.01-M-RESP</span>
+        </div>
       </div>
     </section>
   );

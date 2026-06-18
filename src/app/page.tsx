@@ -212,7 +212,7 @@ export default function Home() {
       </nav>
 
       {/* Border Line */}
-      <div className="w-[calc(100%-96px)] mx-12 h-px bg-[#D8D3C8] relative z-10" />
+      <div className="w-[calc(100%-48px)] md:w-[calc(100%-96px)] mx-6 md:mx-12 h-px bg-[#D8D3C8] relative z-10" />
 
       <main>
         {/* 1. Landing Experience */}
@@ -306,18 +306,15 @@ export default function Home() {
             <h1 className="font-display-hero font-bold leading-[1.0] uppercase tracking-[-0.03em] flex flex-col items-center select-none text-center">
               {/* Step 2: MAKE (Shifts vertically on scroll) */}
               <span
-                className="block text-[clamp(75px,12.5vw,165px)] text-[#2D151F] overflow-hidden transition-transform duration-75 ease-out"
+                className="block text-[clamp(45px,12.5vw,165px)] text-[#2D151F] overflow-hidden transition-transform duration-75 ease-out"
                 style={{ transform: "translateY(calc(var(--scroll-y, 0) * 0.02px))" }}
               >
-
-
-
                 <span className="hero-text-building">MAKE</span>
               </span>
 
               {/* Step 3: THINGS (Shifts vertically on scroll) */}
               <span
-                className="block text-[clamp(75px,12.5vw,165px)] text-[#C0714A] overflow-hidden transition-transform duration-75 ease-out"
+                className="block text-[clamp(45px,12.5vw,165px)] text-[#C0714A] overflow-hidden transition-transform duration-75 ease-out"
                 style={{ transform: "translateY(calc(var(--scroll-y, 0) * 0.03px))" }}
               >
                 <span className="hero-text-digital">THINGS</span>
@@ -325,7 +322,7 @@ export default function Home() {
 
               {/* Step 4: WORK. (Shifts vertically on scroll) */}
               <span
-                className="block text-[clamp(75px,12.5vw,165px)] text-[#2D151F] relative overflow-hidden transition-transform duration-75 ease-out"
+                className="block text-[clamp(45px,12.5vw,165px)] text-[#2D151F] relative overflow-hidden transition-transform duration-75 ease-out"
                 style={{ transform: "translateY(calc(var(--scroll-y, 0) * 0.04px))" }}
               >
                 <span className="hero-text-infrastructure relative z-10">WORK.</span>
@@ -351,13 +348,13 @@ export default function Home() {
         </section>
 
         {/* Border Line */}
-        <div className="w-[calc(100%-96px)] mx-12 h-px bg-[#D8D3C8]" />
+        <div className="w-[calc(100%-48px)] md:w-[calc(100%-96px)] mx-6 md:mx-12 h-px bg-[#D8D3C8]" />
 
         {/* 2. Manifesto Section */}
-        <section className="py-32 px-margin-desktop bg-primary-container border-y-3 border-on-background">
+        <section className="py-16 md:py-32 px-margin-mobile md:px-margin-desktop bg-primary-container border-y-3 border-on-background">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
             <div className="md:col-span-8">
-              <h2 className="font-display-hero text-[8vw] leading-[0.85] text-on-background mb-16">
+              <h2 className="font-display-hero text-4xl sm:text-[6vw] md:text-[8vw] leading-[0.85] text-on-background mb-16">
                 WE DON'T FOLLOW{" "}
                 <span className="text-outline italic">TRENDS.</span>
                 <br />
@@ -386,18 +383,18 @@ export default function Home() {
         <CapabilitiesWall />
 
         {/* 4. Technology Universe */}
-        <section className="relative h-[1228px] w-full bg-surface overflow-hidden flex flex-col justify-center border-b-3 border-on-background">
+        <section className="relative h-[600px] md:h-[1228px] w-full bg-surface overflow-hidden flex flex-col justify-center border-b-3 border-on-background">
           <div className="absolute inset-0 w-full h-full z-0">
             <ThreeUniverse />
           </div>
-          <div className="relative z-10 px-margin-desktop pointer-events-none">
-            <h3 className="font-display-hero text-[10vw] text-on-background/10 uppercase select-none leading-none">
+          <div className="relative z-10 px-margin-mobile md:px-margin-desktop pointer-events-none">
+            <h3 className="font-display-hero text-5xl sm:text-[8vw] md:text-[10vw] text-on-background/10 uppercase select-none leading-none">
               ENGINEERING
               <br />
-              <span className="ml-[10vw]">SUPERIORITY</span>
+              <span className="ml-0 md:ml-[10vw]">SUPERIORITY</span>
             </h3>
           </div>
-          <div className="absolute bottom-16 right-margin-desktop z-20 max-w-sm text-on-background p-8 bg-white/10 backdrop-blur-md border-2 border-on-background">
+          <div className="absolute bottom-6 md:bottom-16 right-margin-mobile md:right-margin-desktop z-20 max-w-[calc(100%-48px)] md:max-w-sm text-on-background p-6 md:p-8 bg-white/10 backdrop-blur-md border-2 border-on-background">
             <p className="font-label-mono text-label-mono mb-4">
               [ INTERACTIVE CORE ]
             </p>
@@ -412,8 +409,8 @@ export default function Home() {
         {/* 5. Case Studies */}
         <section className="bg-surface">
           {/* Case 01 */}
-          <div className="group relative w-full h-screen border-b-3 border-on-background overflow-hidden flex flex-col md:flex-row">
-            <div className="w-full md:w-1/2 h-full bg-secondary-container relative overflow-hidden min-h-[350px] md:min-h-0">
+          <div className="group relative w-full h-auto md:h-screen border-b-3 border-on-background overflow-hidden flex flex-col md:flex-row">
+            <div className="w-full md:w-1/2 h-[350px] md:h-full bg-secondary-container relative overflow-hidden">
               <Image
                 className="object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
                 src="/ernad-showcase.png"
@@ -424,7 +421,7 @@ export default function Home() {
               />
               <div className="absolute inset-0 bg-on-background/20 mix-blend-multiply pointer-events-none"></div>
             </div>
-            <div className="w-full md:w-1/2 h-full p-margin-desktop flex flex-col justify-between">
+            <div className="w-full md:w-1/2 h-auto md:h-full p-margin-mobile md:p-margin-desktop flex flex-col justify-between gap-12 md:gap-0">
               <div>
                 <span className="font-label-mono md:text-headline-lg text-label-mono mb-8 block">
                   ERANAD BEVERAGES
@@ -463,18 +460,18 @@ export default function Home() {
         </section>
 
         {/* 6. Company Story */}
-        <section className="py-32 bg-primary-container px-margin-desktop">
+        <section className="py-16 md:py-32 bg-primary-container px-margin-mobile md:px-margin-desktop">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
-            <div className="md:col-span-5 sticky top-32">
+            <div className="md:col-span-5 md:sticky md:top-32">
               <h5 className="font-label-mono text-label-mono uppercase tracking-widest mb-8">
                 Established 2012
               </h5>
-              <p className="font-display-hero text-6xl text-on-background leading-tight mb-12">
+              <p className="font-display-hero text-4xl sm:text-5xl md:text-6xl text-on-background leading-tight mb-12">
                 WE ARE THE ANOMALY IN THE MACHINE.
               </p>
               <div className="w-32 h-1 bg-tertiary"></div>
             </div>
-            <div className="md:col-span-7 space-y-32">
+            <div className="md:col-span-7 space-y-16 md:space-y-32 mt-12 md:mt-0">
               <div className="flex flex-col md:flex-row gap-8 items-end">
                 <div className="w-full md:w-2/3 aspect-[4/5] bg-on-background relative overflow-hidden">
                   <Image
@@ -490,7 +487,7 @@ export default function Home() {
                   departure from the comfortable."
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-gutter">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter">
                 <div className="space-y-4">
                   <h6 className="font-headline-md text-2xl font-bold">
                     THE LABORATORY
@@ -501,7 +498,7 @@ export default function Home() {
                     tech with elite aesthetics.
                   </p>
                 </div>
-                <div className="space-y-4 pt-12">
+                <div className="space-y-4 pt-6 sm:pt-12">
                   <h6 className="font-headline-md text-2xl font-bold">
                     THE VISION
                   </h6>
@@ -517,10 +514,10 @@ export default function Home() {
         </section>
 
         {/* 7. Project Entry (Invitation) */}
-        <section className="bg-on-background text-primary-container py-48 px-margin-desktop text-center overflow-hidden relative">
+        <section className="bg-on-background text-primary-container py-20 md:py-48 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative">
           {/* Floating Background Text */}
           <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none opacity-5">
-            <span className="font-display-hero text-[22vw] whitespace-nowrap">
+            <span className="font-display-hero text-[26vw] md:text-[22vw] whitespace-nowrap">
               CONTACT
             </span>
           </div>
@@ -528,7 +525,7 @@ export default function Home() {
             <span className="font-label-mono text-label-mono uppercase tracking-[0.8em] mb-12 block">
               Secure Initiation
             </span>
-            <h2 className="font-headline-lg text-headline-lg-mobile md:text-[80px] mb-16 leading-none">
+            <h2 className="font-headline-lg text-3xl sm:text-headline-lg-mobile md:text-[80px] mb-16 leading-none">
               READY TO BREACH THE STATUS QUO?
             </h2>
 
@@ -572,7 +569,7 @@ export default function Home() {
       </main >
 
       {/* Footer */}
-      < footer className="w-full py-margin-desktop px-margin-desktop flex flex-col gap-gutter bg-on-background border-t-3 border-primary" >
+      < footer className="w-full py-12 md:py-margin-desktop px-margin-mobile md:px-margin-desktop flex flex-col gap-gutter bg-on-background border-t-3 border-primary" >
         <div className="flex flex-col md:flex-row justify-between items-end gap-12">
           <div className="font-display-hero text-center text-display-hero uppercase tracking-tighter leading-none text-primary-container">
             WEBZIO
