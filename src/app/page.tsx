@@ -309,6 +309,9 @@ export default function Home() {
                 className="block text-[clamp(75px,12.5vw,165px)] text-[#2D151F] overflow-hidden transition-transform duration-75 ease-out"
                 style={{ transform: "translateY(calc(var(--scroll-y, 0) * 0.02px))" }}
               >
+
+
+
                 <span className="hero-text-building">MAKE</span>
               </span>
 
