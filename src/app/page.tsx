@@ -412,9 +412,9 @@ export default function Home() {
           <div className="group relative w-full h-screen border-b-3 border-on-background overflow-hidden flex flex-col md:flex-row">
             <div className="w-full md:w-1/2 h-full bg-secondary-container relative overflow-hidden min-h-[350px] md:min-h-0">
               <Image
-                className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnbzbZZi8lft29tKA3URSa5_u_1mjf7pHqwK-HptEUv704fcIOaXoyNi_i0DcGW-6-xlSinUxDS9dWISM2iO1HuqE3beZVuhdNc5-MBIjl-h9bunjTxS_mtfyvSTQIE_EJmjQCB6RXMTf04q0-FvH5TmuCTuvQN-oSXGKlPbjyIFPXUj1d1VkicGMkPO41anESc4IzH-p2oibL24IhFwoApUBQGhUqwWGcQL2unHA2dhj0JV2IiaLEJsKtZJNyImyL5P-VTT_vleE"
-                alt="A high-contrast cinematic shot of a futuristic data center with minimalist white server racks illuminated by sharp linear neon plum lighting."
+                className="object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
+                src="/ernad-showcase.png"
+                alt="Ernad Beverages manufacturing ERP platform collage showing water bottling lines, automation dashboards, operator tablet interfaces, and industrial statistics."
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 priority
@@ -423,37 +423,37 @@ export default function Home() {
             </div>
             <div className="w-full md:w-1/2 h-full p-margin-desktop flex flex-col justify-between">
               <div>
-                <span className="font-label-mono text-label-mono mb-8 block">
-                  01 / AETHER PLATFORM
+                <span className="font-label-mono md:text-headline-lg text-label-mono mb-8 block">
+                  ERANAD BEVERAGES
                 </span>
                 <h4 className="font-headline-lg text-headline-lg-mobile md:text-headline-md leading-none mb-12">
-                  REDEFINING
+                  MANUFACTURING
                   <br />
-                  QUANTUM
+                  ERP
                   <br />
-                  COMMERCE
+                  PLATFORM
                 </h4>
                 <div className="flex gap-16">
                   <div>
                     <span className="block font-label-mono text-label-mono opacity-60">
-                      THROUGHPUT
+                      PRODUCTION
                     </span>
                     <span className="font-headline-md text-4xl font-bold">
-                      12.4 TB/S
+                      MONITORING
                     </span>
                   </div>
                   <div>
                     <span className="block font-label-mono text-label-mono opacity-60">
-                      EFFICIENCY
+                      INVENTORY
                     </span>
                     <span className="font-headline-md text-4xl font-bold">
-                      +240%
+                      CONTROL
                     </span>
                   </div>
                 </div>
               </div>
               <button className="w-fit px-12 py-6 border-3 border-on-background font-label-mono hover:bg-on-background hover:text-primary-container transition-all self-end cursor-pointer">
-                EXPLORE ARCHIVE
+                EXPLORE PROJECT
               </button>
             </div>
           </div>
