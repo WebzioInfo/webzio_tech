@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import ThreeUniverse from "@/components/ThreeUniverse";
+import EngineeringEcosystem from "@/components/EngineeringEcosystem";
 import CapabilitiesWall from "@/components/CapabilitiesWall";
 import HeroSection from "@/components/HeroSection";
 import Lenis from "lenis";
@@ -244,29 +244,8 @@ export default function Home() {
         {/* 3. Capabilities Wall */}
         <CapabilitiesWall />
 
-        {/* 4. Technology Universe */}
-        <section className="relative h-[600px] md:h-[1228px] w-full bg-surface overflow-hidden flex flex-col justify-center border-b-3 border-on-background">
-          <div className="absolute inset-0 w-full h-full z-0">
-            <ThreeUniverse />
-          </div>
-          <div className="relative z-10 px-margin-mobile md:px-margin-desktop pointer-events-none">
-            <h3 className="font-display-hero text-5xl sm:text-[8vw] md:text-[10vw] text-on-background/10 uppercase select-none leading-none">
-              ENGINEERING
-              <br />
-              <span className="ml-0 md:ml-[10vw]">SUPERIORITY</span>
-            </h3>
-          </div>
-          <div className="absolute bottom-6 md:bottom-16 right-margin-mobile md:right-margin-desktop z-20 max-w-[calc(100%-48px)] md:max-w-sm text-on-background p-6 md:p-8 bg-white/10 backdrop-blur-md border-2 border-on-background">
-            <p className="font-label-mono text-label-mono mb-4">
-              [ INTERACTIVE CORE ]
-            </p>
-            <p className="font-body-md text-body-md">
-              Our proprietary WEBZIO/OS stack leverages real-time spatial
-              computing and edge-processed neural networks to deliver sub-10ms
-              latencies across global clusters.
-            </p>
-          </div>
-        </section>
+        {/* 4. Webzio Engineering Ecosystem */}
+        <EngineeringEcosystem />
 
         {/* 5. Case Studies */}
         <section className="bg-surface">
@@ -321,59 +300,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 6. Company Story */}
-        <section className="py-16 md:py-32 bg-primary-container px-margin-mobile md:px-margin-desktop">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
-            <div className="md:col-span-5 md:sticky md:top-32">
-              <h5 className="font-label-mono text-label-mono uppercase tracking-widest mb-8">
-                Established 2012
-              </h5>
-              <p className="font-display-hero text-4xl sm:text-5xl md:text-6xl text-on-background leading-tight mb-12">
-                WE ARE THE ANOMALY IN THE MACHINE.
-              </p>
-              <div className="w-32 h-1 bg-tertiary"></div>
-            </div>
-            <div className="md:col-span-7 space-y-16 md:space-y-32 mt-12 md:mt-0">
-              <div className="flex flex-col md:flex-row gap-8 items-end">
-                <div className="w-full md:w-2/3 aspect-[4/5] bg-on-background relative overflow-hidden">
-                  <Image
-                    className="object-cover"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa9LJf2Drvk28rUTG3OvAY-twJjrA52qSqsjwdDHm4fzvCrqU2_9LH7lVdDgUF3LgzMMtidKQCBoEIuuRCp7I4Yvld20cc_6FpmRi3B7ppkby_e8BbhG-tIGt00wUTd9S2wSTltzcgGMTB_dnO1LgRFZyidZkKyDU8rFs7ch2Jt2VsNd-FIZLEqSng2w_KUa-SXL__bZtfhybKrRHAlGaWDdPHvQZFEqktTijzy2M_VjTDlQzhBkrBKPd3rDy2sNlU2B1tP-aPknk"
-                    alt="A macro close-up of a high-tech custom circuit board with brushed copper traces and matte black substrates."
-                    fill
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                  />
-                </div>
-                <p className="md:w-1/3 font-body-md text-body-md italic border-b-2 border-on-background pb-4">
-                  "Innovation is not an iteration of the past; it's a violent
-                  departure from the comfortable."
-                </p>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter">
-                <div className="space-y-4">
-                  <h6 className="font-headline-md text-2xl font-bold">
-                    THE LABORATORY
-                  </h6>
-                  <p className="font-body-md opacity-80">
-                    Based in Los Angeles, we operate as a hybrid of a
-                    skunkworks lab and a high-fashion atelier, merging extreme
-                    tech with elite aesthetics.
-                  </p>
-                </div>
-                <div className="space-y-4 pt-6 sm:pt-12">
-                  <h6 className="font-headline-md text-2xl font-bold">
-                    THE VISION
-                  </h6>
-                  <p className="font-body-md opacity-80">
-                    We don't build for the average user. We build for the
-                    architects of the future who require tools as sharp as their
-                    vision.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+
 
         {/* 7. Project Entry (Invitation) */}
         <section className="bg-on-background text-primary-container py-20 md:py-48 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative">
