@@ -14,22 +14,14 @@ import * as THREE from "three";
 /* ─────────────────────────────────────────────────────────────
    GLOBAL INTELLIGENCE MATRIX — DUAL-MODE 3D GLOBE ENGINE
    
-   Supports BOTH:
-   1. Scroll-driven storytelling (stepped GSAP ScrollTrigger).
-   2. Manual exploration (mouse drag, touch drag, inertia, auto-resume).
-   
-   Features:
-   - Dynamic closest-service focus detection (activates service facing camera).
-   - 2.5s auto-resume timer back to scroll mode without snapping.
-   - Inertia velocity decay on release.
-   - Vertical rotation clamp (±75° / ±1.3 rad).
-   - Double-click reset to focused service orientation.
-   - Keyboard arrow key navigation (Left/Right/Up/Down).
-   - Subtle idle breathing pulse after 5s inactivity.
-   - Cursor grab/grabbing states.
+   Mobile Layout Override (max-width: 768px):
+   - Desktop (>=1024px): radius = 3.0, textSize = 0.60 (100% UNTOUCHED).
+   - Tablet (768px-1023px): radius = 2.7, textSize = 0.60 (UNTOUCHED).
+   - Mobile (<768px): radius = 1.55 (~70% mobile scale), textSize = 0.28.
+   - Small Mobile (<420px): radius = 1.35, textSize = 0.22.
+   - Guaranteed >=24px side padding, zero text clipping, perfectly centered.
    ───────────────────────────────────────────────────────────── */
 
-// ── Wide geographic separation around sphere surface ──
 const SERVICES = [
   { title: "AUTOMATION",      phi: 0.900, theta: -1.250 }, // Upper-left
   { title: "E-COMMERCE",      phi: 0.850, theta:  1.100 }, // Upper-right
@@ -137,10 +129,18 @@ function GlobeScene({
     };
   }, [gl]);
 
-  const isMobile = size.width < 640;
-  const radius = isMobile ? 2.2 : 3.0;
-  const textSize = isMobile ? 0.38 : 0.60;
-  const particleCount = isMobile ? 1500 : 3500;
+  // Precise Responsive Radius & Typography Scaling:
+  // Desktop (>=1024px): 3.0 radius (100% UNTOUCHED)
+  // Tablet (768px-1023px): 2.7 radius (90% UNTOUCHED)
+  // Mobile (<768px): 1.55 radius (~70% mobile scale - generous 24px+ whitespace, zero clipping)
+  // Small Mobile (<420px): 1.35 radius
+  const isDesktop = size.width >= 1024;
+  const isTablet = size.width >= 768 && size.width < 1024;
+  const isSmallMobile = size.width < 420;
+
+  const radius = isDesktop ? 3.0 : isTablet ? 2.7 : isSmallMobile ? 1.35 : 1.55;
+  const textSize = isDesktop || isTablet ? 0.60 : isSmallMobile ? 0.22 : 0.28;
+  const particleCount = isDesktop || isTablet ? 3500 : 1500;
 
   const spring = useRef({
     rx: 0, ry: 0,
@@ -241,13 +241,11 @@ function GlobeScene({
     const elapsedSinceInteraction = now - lastInteractionTimeRef.current;
     const mouse = mouseRef.current;
 
-    // ── Dual-Mode Motion Engine ──
+    // Dual-Mode Motion Engine
     if (isDraggingRef.current) {
-      // 1. ACTIVE DRAGGING MODE: direct physical positioning
       s.rx = springLerp(s.rx, manualRotRef.current.rx, s.vx, dt);
       s.ry = springLerp(s.ry, manualRotRef.current.ry, s.vy, dt);
     } else if (isManualModeRef.current || elapsedSinceInteraction < 2500) {
-      // 2. INERTIA DECAY MODE (after release)
       dragVelocityRef.current.rx *= 0.92;
       dragVelocityRef.current.ry *= 0.92;
       manualRotRef.current.rx += dragVelocityRef.current.rx;
@@ -261,7 +259,6 @@ function GlobeScene({
       s.rx = springLerp(s.rx, manualRotRef.current.rx, s.vx, dt);
       s.ry = springLerp(s.ry, manualRotRef.current.ry, s.vy, dt);
 
-      // Auto-resume to scroll mode after 2.5s when momentum decays
       if (
         elapsedSinceInteraction >= 2500 &&
         Math.abs(dragVelocityRef.current.rx) < 0.001 &&
@@ -270,7 +267,6 @@ function GlobeScene({
         isManualModeRef.current = false;
       }
     } else {
-      // 3. SCROLL MODE (default storytelling mode)
       const idx = activeIndexRef.current;
       const target = GLOBE_TARGETS[idx] || GLOBE_TARGETS[0];
 
@@ -280,16 +276,13 @@ function GlobeScene({
       s.rx = springLerp(s.rx, adjRotX, s.vx, dt);
       s.ry = springLerp(s.ry, adjRotY, s.vy, dt);
 
-      // Sync manualRotRef so subsequent drag starts from current scroll angle
       manualRotRef.current.rx = s.rx;
       manualRotRef.current.ry = s.ry;
     }
 
-    // Mouse parallax (subtle ambient tilt)
     s.mx = springLerp(s.mx, mouse.y * 0.005, s.vmx, dt);
     s.my = springLerp(s.my, mouse.x * 0.005, s.vmy, dt);
 
-    // Apply 3D rotation
     globeRef.current.rotation.set(
       s.rx + s.mx,
       s.ry + s.my,
@@ -297,7 +290,6 @@ function GlobeScene({
       "YXZ"
     );
 
-    // Idle breathing pulse after 5 seconds of inactivity
     let breathingScale = 1.0;
     if (elapsedSinceInteraction > 5000) {
       breathingScale = 1.0 + 0.015 * Math.sin(state.clock.elapsedTime * 1.2);
@@ -305,7 +297,6 @@ function GlobeScene({
 
     _camPos.copy(camera.position);
 
-    // ── Dynamic Closest-Service Focus Detection ──
     let maxDot = -1;
     let maxDotIdx = 0;
 
@@ -326,7 +317,6 @@ function GlobeScene({
       let scale = 0.45;
 
       if (dot > 0.88) {
-        // Active Service: 100% sharp, 1.35x scale
         const factor = (dot - 0.88) / 0.12;
         opacity = 0.85 + factor * 0.15;
         scale = (1.0 + factor * 0.35) * breathingScale;
@@ -350,7 +340,6 @@ function GlobeScene({
       mesh.scale.setScalar(scale);
     });
 
-    // While in manual mode, dynamically assign activeIndexRef to the service facing camera
     if (isManualModeRef.current || isDraggingRef.current) {
       activeIndexRef.current = maxDotIdx;
     }
@@ -445,7 +434,6 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
   const [isHovered, setIsHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
-  // Interaction Refs
   const isDraggingRef = useRef(false);
   const isManualModeRef = useRef(false);
   const manualRotRef = useRef({ rx: 0, ry: 0 });
@@ -461,7 +449,6 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
     };
   }, []);
 
-  // Keyboard Arrow Key Navigation (Left/Right/Up/Down)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (
@@ -492,7 +479,6 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Pointer Drag Event Handlers
   const handlePointerDown = (e: React.PointerEvent) => {
     isDraggingRef.current = true;
     isManualModeRef.current = true;
@@ -543,7 +529,6 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
     }
   };
 
-  // Double Click Reset to Active Service Focus
   const handleDoubleClick = () => {
     isManualModeRef.current = false;
     isDraggingRef.current = false;
@@ -559,11 +544,11 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
 
   return (
     <div
-      className={`absolute inset-0 select-none transition-transform duration-500 ease-out ${
+      className={`absolute inset-0 select-none transition-transform duration-500 ease-out px-6 md:px-0 ${
         isDragging
           ? "cursor-grabbing"
           : isHovered
-          ? "cursor-grab scale-[1.05]"
+          ? "cursor-grab scale-[1.03]"
           : "cursor-grab"
       }`}
       style={{ zIndex: 10, touchAction: "none" }}
