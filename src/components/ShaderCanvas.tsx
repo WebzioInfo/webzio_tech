@@ -184,12 +184,8 @@ export default function ShaderCanvas() {
       if (prog) {
         gl.deleteProgram(prog);
       }
-      gl.deleteShader(vsShader);
-      gl.deleteShader(fsShader);
-      const ext = gl.getExtension("WEBGL_lose_context");
-      if (ext) {
-        ext.loseContext();
-      }
+      if (vsShader) gl.deleteShader(vsShader);
+      if (fsShader) gl.deleteShader(fsShader);
     };
   }, []);
 

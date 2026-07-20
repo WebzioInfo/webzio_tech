@@ -130,6 +130,21 @@ body {
   color: transparent;
 }
 
+.text-outline-cream {
+  -webkit-text-stroke: 1.5px rgba(245, 241, 232, 0.85);
+  color: transparent;
+}
+
+.text-outline-maroon {
+  -webkit-text-stroke: 1.5px #2D151F;
+  color: transparent;
+}
+
+.text-outline-terracotta {
+  -webkit-text-stroke: 1.5px #C0714A;
+  color: transparent;
+}
+
 .broken-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -421,4 +436,3 @@ html.lenis body {
   animation: logo-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   animation-delay: 200ms;
 }
-
