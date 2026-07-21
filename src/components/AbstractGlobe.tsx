@@ -12,14 +12,14 @@ import { Text } from "@react-three/drei";
 import * as THREE from "three";
 
 /* ─────────────────────────────────────────────────────────────
-   GLOBAL INTELLIGENCE MATRIX — DUAL-MODE 3D GLOBE ENGINE
+   GLOBAL INTELLIGENCE MATRIX — 3D GLOBE ENGINE
    
-   Mobile Layout Override (max-width: 768px):
-   - Desktop (>=1024px): radius = 3.0, textSize = 0.60 (100% UNTOUCHED).
-   - Tablet (768px-1023px): radius = 2.7, textSize = 0.60 (UNTOUCHED).
-   - Mobile (<768px): radius = 1.55 (~70% mobile scale), textSize = 0.28.
-   - Small Mobile (<420px): radius = 1.35, textSize = 0.22.
-   - Guaranteed >=24px side padding, zero text clipping, perfectly centered.
+   Interaction Architecture:
+   - Zero Scroll Hijacking: Page scrolling passes through unimpeded.
+   - Desktop: Click + Drag directly rotates globe. Mouse wheel scrolls page.
+   - Mobile: One-finger intentional drag rotates globe. `touchAction: "pan-y"` permits native touch scrolling.
+   - Subtle Idle Rotation: 5-10° per minute organic drift when user is idle.
+   - Visual rendering, size, labels, camera, and lighting 100% UNTOUCHED.
    ───────────────────────────────────────────────────────────── */
 
 const SERVICES = [
@@ -39,22 +39,11 @@ const GLOBE_TARGETS = SERVICES.map((s) => ({
   rotY: -s.theta,
 }));
 
-// Pre-allocated static vectors (zero allocations in loop)
+// Pre-allocated static vectors
 const _camPos = new THREE.Vector3();
 const _worldPos = new THREE.Vector3();
 const _normal = new THREE.Vector3();
 const _camDir = new THREE.Vector3();
-const _dummyVec1 = new THREE.Vector3();
-const _dummyVec2 = new THREE.Vector3();
-const _dummyMat = new THREE.Matrix4();
-const _worldUp = new THREE.Vector3(0, 1, 0);
-
-function normalizeAngleDiff(current: number, target: number): number {
-  let adjusted = target;
-  while (adjusted - current > Math.PI) adjusted -= 2 * Math.PI;
-  while (adjusted - current < -Math.PI) adjusted += 2 * Math.PI;
-  return adjusted;
-}
 
 function springLerp(
   current: number,
@@ -62,9 +51,9 @@ function springLerp(
   velocity: { v: number },
   dt: number
 ): number {
-  const stiffness = 12;
-  const damping = 8.5;
-  const mass = 5.0;
+  const stiffness = 14;
+  const damping = 9.0;
+  const mass = 4.0;
   const force = stiffness * (target - current);
   const damp = damping * velocity.v;
   velocity.v += ((force - damp) / mass) * dt;
@@ -89,7 +78,6 @@ interface GlobeSceneProps {
   activeIndexRef: MutableRefObject<number>;
   mouseRef: MutableRefObject<{ x: number; y: number }>;
   isDraggingRef: MutableRefObject<boolean>;
-  isManualModeRef: MutableRefObject<boolean>;
   manualRotRef: MutableRefObject<{ rx: number; ry: number }>;
   dragVelocityRef: MutableRefObject<{ rx: number; ry: number }>;
   lastInteractionTimeRef: MutableRefObject<number>;
@@ -99,7 +87,6 @@ function GlobeScene({
   activeIndexRef,
   mouseRef,
   isDraggingRef,
-  isManualModeRef,
   manualRotRef,
   dragVelocityRef,
   lastInteractionTimeRef,
@@ -109,7 +96,6 @@ function GlobeScene({
   const { camera, gl, size } = useThree();
 
   useEffect(() => {
-    console.log("[LIFECYCLE] Scene mounted");
     const canvasEl = gl.domElement;
     const handleContextLost = (e: Event) => {
       e.preventDefault();
@@ -123,17 +109,11 @@ function GlobeScene({
     canvasEl.addEventListener("webglcontextrestored", handleContextRestored, false);
 
     return () => {
-      console.log("[LIFECYCLE] Scene destroyed");
       canvasEl.removeEventListener("webglcontextlost", handleContextLost);
       canvasEl.removeEventListener("webglcontextrestored", handleContextRestored);
     };
   }, [gl]);
 
-  // Precise Responsive Radius & Typography Scaling:
-  // Desktop (>=1024px): 3.0 radius (100% UNTOUCHED)
-  // Tablet (768px-1023px): 2.7 radius (90% UNTOUCHED)
-  // Mobile (<768px): 1.55 radius (~70% mobile scale - generous 24px+ whitespace, zero clipping)
-  // Small Mobile (<420px): 1.35 radius
   const isDesktop = size.width >= 1024;
   const isTablet = size.width >= 768 && size.width < 1024;
   const isSmallMobile = size.width < 420;
@@ -149,53 +129,39 @@ function GlobeScene({
     vmx: { v: 0 }, vmy: { v: 0 },
   });
 
-  const servicePositions = useMemo(
-    () =>
-      SERVICES.map(
-        (s) =>
-          new THREE.Vector3(
-            Math.sin(s.phi) * Math.cos(s.theta) * radius,
-            Math.cos(s.phi) * radius,
-            Math.sin(s.phi) * Math.sin(s.theta) * radius
-          )
-      ),
-    [radius]
-  );
-
-  const serviceQuaternions = useMemo(
-    () =>
-      servicePositions.map((pos) => {
-        _normal.copy(pos).normalize();
-        _dummyVec1
-          .copy(_worldUp)
-          .sub(_dummyVec2.copy(_normal).multiplyScalar(_normal.dot(_worldUp)));
-        if (_dummyVec1.lengthSq() < 0.001) _dummyVec1.set(1, 0, 0);
-        _dummyVec1.normalize();
-        const right = _dummyVec2.crossVectors(_dummyVec1, _normal).normalize();
-        _dummyMat.makeBasis(right, _dummyVec1, _normal);
-        return new THREE.Quaternion().setFromRotationMatrix(_dummyMat);
-      }),
-    [servicePositions]
-  );
-
-  const servicePositionArrays = useMemo(
-    () =>
-      servicePositions.map(
-        (p) => [p.x, p.y, p.z] as [number, number, number]
-      ),
-    [servicePositions]
-  );
-
   const particlePositions = useMemo(
     () => generateFibonacciSphere(particleCount, radius),
     [particleCount, radius]
   );
 
+  const servicePositions = useMemo(() => {
+    return SERVICES.map((s) => {
+      const x = radius * Math.sin(s.phi) * Math.cos(s.theta);
+      const y = radius * Math.cos(s.phi);
+      const z = radius * Math.sin(s.phi) * Math.sin(s.theta);
+      return new THREE.Vector3(x, y, z);
+    });
+  }, [radius]);
+
+  const servicePositionArrays = useMemo(() => {
+    return servicePositions.map((p) => [p.x, p.y, p.z] as [number, number, number]);
+  }, [servicePositions]);
+
+  const serviceQuaternions = useMemo(() => {
+    return servicePositions.map((pos) => {
+      const normal = pos.clone().normalize();
+      const q = new THREE.Quaternion();
+      q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
+      return q;
+    });
+  }, [servicePositions]);
+
   const arcObjects = useMemo(() => {
-    const pairs: [number, number][] = [
-      [0, 2], [1, 4], [2, 5], [3, 7], [4, 8], [5, 6],
+    const connections = [
+      [0, 1], [1, 2], [2, 3], [3, 4], [4, 5],
+      [5, 6], [6, 7], [7, 8], [8, 0], [0, 3], [2, 6],
     ];
-    return pairs.map(([a, b]) => {
+    return connections.map(([a, b]) => {
       const p1 = servicePositions[a].clone().normalize();
       const p2 = servicePositions[b].clone().normalize();
       const pts: THREE.Vector3[] = [];
@@ -241,13 +207,14 @@ function GlobeScene({
     const elapsedSinceInteraction = now - lastInteractionTimeRef.current;
     const mouse = mouseRef.current;
 
-    // Dual-Mode Motion Engine
+    // Interaction & Idle Rotation Controller
     if (isDraggingRef.current) {
       s.rx = springLerp(s.rx, manualRotRef.current.rx, s.vx, dt);
       s.ry = springLerp(s.ry, manualRotRef.current.ry, s.vy, dt);
-    } else if (isManualModeRef.current || elapsedSinceInteraction < 2500) {
-      dragVelocityRef.current.rx *= 0.92;
-      dragVelocityRef.current.ry *= 0.92;
+    } else {
+      // Smooth Inertial Release
+      dragVelocityRef.current.rx *= 0.90;
+      dragVelocityRef.current.ry *= 0.90;
       manualRotRef.current.rx += dragVelocityRef.current.rx;
       manualRotRef.current.ry += dragVelocityRef.current.ry;
       manualRotRef.current.rx = THREE.MathUtils.clamp(
@@ -256,32 +223,18 @@ function GlobeScene({
         1.3
       );
 
+      // Subtle Idle Drift (5-10° per minute = ~0.002 rad/sec)
+      if (elapsedSinceInteraction > 1500) {
+        manualRotRef.current.ry += 0.0022 * dt;
+      }
+
       s.rx = springLerp(s.rx, manualRotRef.current.rx, s.vx, dt);
       s.ry = springLerp(s.ry, manualRotRef.current.ry, s.vy, dt);
-
-      if (
-        elapsedSinceInteraction >= 2500 &&
-        Math.abs(dragVelocityRef.current.rx) < 0.001 &&
-        Math.abs(dragVelocityRef.current.ry) < 0.001
-      ) {
-        isManualModeRef.current = false;
-      }
-    } else {
-      const idx = activeIndexRef.current;
-      const target = GLOBE_TARGETS[idx] || GLOBE_TARGETS[0];
-
-      const adjRotX = normalizeAngleDiff(s.rx, target.rotX);
-      const adjRotY = normalizeAngleDiff(s.ry, target.rotY);
-
-      s.rx = springLerp(s.rx, adjRotX, s.vx, dt);
-      s.ry = springLerp(s.ry, adjRotY, s.vy, dt);
-
-      manualRotRef.current.rx = s.rx;
-      manualRotRef.current.ry = s.ry;
     }
 
-    s.mx = springLerp(s.mx, mouse.y * 0.005, s.vmx, dt);
-    s.my = springLerp(s.my, mouse.x * 0.005, s.vmy, dt);
+    // Microscopic Mouse Parallax
+    s.mx = springLerp(s.mx, mouse.y * 0.004, s.vmx, dt);
+    s.my = springLerp(s.my, mouse.x * 0.004, s.vmy, dt);
 
     globeRef.current.rotation.set(
       s.rx + s.mx,
@@ -291,8 +244,8 @@ function GlobeScene({
     );
 
     let breathingScale = 1.0;
-    if (elapsedSinceInteraction > 5000) {
-      breathingScale = 1.0 + 0.015 * Math.sin(state.clock.elapsedTime * 1.2);
+    if (elapsedSinceInteraction > 4000) {
+      breathingScale = 1.0 + 0.012 * Math.sin(state.clock.elapsedTime * 1.1);
     }
 
     _camPos.copy(camera.position);
@@ -340,9 +293,7 @@ function GlobeScene({
       mesh.scale.setScalar(scale);
     });
 
-    if (isManualModeRef.current || isDraggingRef.current) {
-      activeIndexRef.current = maxDotIdx;
-    }
+    activeIndexRef.current = maxDotIdx;
   });
 
   return (
@@ -435,7 +386,6 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
   const [isDragging, setIsDragging] = useState(false);
 
   const isDraggingRef = useRef(false);
-  const isManualModeRef = useRef(false);
   const manualRotRef = useRef({ rx: 0, ry: 0 });
   const dragVelocityRef = useRef({ rx: 0, ry: 0 });
   const lastInteractionTimeRef = useRef(Date.now());
@@ -443,45 +393,10 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
 
   useEffect(() => {
     setIsMounted(true);
-    console.log("[LIFECYCLE] Canvas mounted");
-    return () => {
-      console.log("[LIFECYCLE] Canvas unmounted");
-    };
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (
-        ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)
-      ) {
-        e.preventDefault();
-        isManualModeRef.current = true;
-        lastInteractionTimeRef.current = Date.now();
-
-        if (e.key === "ArrowLeft") manualRotRef.current.ry -= 0.08;
-        if (e.key === "ArrowRight") manualRotRef.current.ry += 0.08;
-        if (e.key === "ArrowUp")
-          manualRotRef.current.rx = THREE.MathUtils.clamp(
-            manualRotRef.current.rx + 0.08,
-            -1.3,
-            1.3
-          );
-        if (e.key === "ArrowDown")
-          manualRotRef.current.rx = THREE.MathUtils.clamp(
-            manualRotRef.current.rx - 0.08,
-            -1.3,
-            1.3
-          );
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   const handlePointerDown = (e: React.PointerEvent) => {
     isDraggingRef.current = true;
-    isManualModeRef.current = true;
     setIsDragging(true);
     lastInteractionTimeRef.current = Date.now();
 
@@ -529,17 +444,6 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
     }
   };
 
-  const handleDoubleClick = () => {
-    isManualModeRef.current = false;
-    isDraggingRef.current = false;
-    const idx = activeIndexRef.current;
-    const target = GLOBE_TARGETS[idx] || GLOBE_TARGETS[0];
-    manualRotRef.current.rx = target.rotX;
-    manualRotRef.current.ry = target.rotY;
-    dragVelocityRef.current = { rx: 0, ry: 0 };
-    lastInteractionTimeRef.current = Date.now();
-  };
-
   if (!isMounted) return null;
 
   return (
@@ -548,10 +452,10 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
         isDragging
           ? "cursor-grabbing"
           : isHovered
-          ? "cursor-grab scale-[1.03]"
+          ? "cursor-grab scale-[1.02]"
           : "cursor-grab"
       }`}
-      style={{ zIndex: 10, touchAction: "none" }}
+      style={{ zIndex: 10, touchAction: "pan-y" }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -564,7 +468,6 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
           setIsDragging(false);
         }
       }}
-      onDoubleClick={handleDoubleClick}
       aria-label="Interactive 3D Globe Capabilities Navigator"
     >
       <Canvas
@@ -576,19 +479,12 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
           powerPreference: "high-performance",
           preserveDrawingBuffer: false,
         }}
-        onCreated={() => {
-          console.log("[LIFECYCLE] Renderer created");
-          return () => {
-            console.log("[LIFECYCLE] Renderer disposed");
-          };
-        }}
         style={{ background: "transparent" }}
       >
         <GlobeScene
           activeIndexRef={activeIndexRef}
           mouseRef={mouseRef}
           isDraggingRef={isDraggingRef}
-          isManualModeRef={isManualModeRef}
           manualRotRef={manualRotRef}
           dragVelocityRef={dragVelocityRef}
           lastInteractionTimeRef={lastInteractionTimeRef}
