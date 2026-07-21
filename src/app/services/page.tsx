@@ -14,11 +14,12 @@ import "@/components/HeroSection.css";
    Aesthetics: Apple Vision Pro, Linear.app, VisionOS, Nothing.tech, Stripe Sessions, Awwwards.
    Palette: Drafting Cream (#F4F1EA), Deep Maroon (#2D151F), CAD Rust (#C0714A).
    
-   Bloom Radius & Velocity Enhancement:
-   - Bloom Radius scaled 190%–210% (32px to 46px maximum radial expansion).
-   - Dynamic Velocity Boost: scroll velocity dynamically expands bloom radius by up to +25% during faster scrolling, settling back smoothly via spring physics.
-   - Overlaps remain 100% intact: cards stay visually attached in one unified engineering desk composition.
-   - 100% Preserved: Desk scatter layout, card size, typography, hover tilt, lift-off spring modal expansion, and state restoration.
+   Mobile Apple Wallet Architecture:
+   - Mobile Breakpoint: max-width: 767px (lg:hidden grid fallback replaced with premium wallet deck).
+   - Apple Wallet Card Deck: Sticky pile layout where cards stack with calculated vertical offsets (top: 120px + index * 28px).
+   - Scroll-Driven Compression: cards compress and scale subtly (0.95 -> 1.0) and straighten rotation (±2° -> ±0.5°) as they move up.
+   - Reduced mobile Hero: Heading 52px, line-height 0.95, description 18px leading 1.7 max-width 320px, 48px spacing below hero.
+   - 100% Preserved: Desktop (768px+) scatter composition, GPU flower bloom, hover animations, and card layouts are completely untouched.
    ───────────────────────────────────────────────────────────── */
 
 export interface WebzioDeskService {
@@ -34,12 +35,11 @@ export interface WebzioDeskService {
   cta: string;
   accentColor: string;
   deskRotation: number;
-  deskTop: string;     // Absolute position on desktop desk canvas
-  deskLeft: string;    // Absolute position on desktop desk canvas
-  deskZIndex: number;  // Unique resting layer z-index
-  nudgeX: number;      // Neighbor reaction offset when another card is selected
-  nudgeY: number;      // Neighbor reaction offset when another card is selected
-  // High-Expression Radial Bloom Vectors (Outward direction from desk center)
+  deskTop: string;
+  deskLeft: string;
+  deskZIndex: number;
+  nudgeX: number;
+  nudgeY: number;
   bloomX: number;
   bloomY: number;
   bloomRotate: number;
@@ -293,7 +293,7 @@ const DESK_SERVICES: WebzioDeskService[] = [
 function ServiceIcon({ type, color }: { type: WebzioDeskService["iconType"]; color: string }) {
   return (
     <div
-      className="w-10 h-10 rounded-xl flex items-center justify-center border backdrop-blur-md transition-colors duration-300 select-none"
+      className="w-10 h-10 rounded-xl flex items-center justify-center border backdrop-blur-md transition-colors duration-300 select-none shrink-0"
       style={{
         backgroundColor: `${color}15`,
         borderColor: `${color}40`,
@@ -351,8 +351,8 @@ function ServiceIcon({ type, color }: { type: WebzioDeskService["iconType"]; col
   );
 }
 
-/* ─── DESK PROJECT CARD WITH HIGH-EXPRESSION FLOWER BLOOM + VELOCITY BOOST ─── */
-function DeskServiceCard({
+/* ─── DESKTOP CARD (768px+) WITH SCROLL TRANSFORM CONTROLLER ─── */
+function DesktopServiceCard({
   service,
   isSelected,
   isAnySelected,
@@ -366,50 +366,31 @@ function DeskServiceCard({
   onSelect: () => void;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
-
-  // Measure Scroll Velocity for dynamic boost during fast scrolling
   const scrollVelocity = useVelocity(scrollYProgress);
   const smoothVelocity = useSpring(scrollVelocity, { stiffness: 120, damping: 20 });
   const velocityMultiplier = useTransform(smoothVelocity, [-2, 0, 2], [1.25, 1.0, 1.25]);
 
-  // Layer Depth Factor (Top layer cards bloom 100%, lower layer cards bloom 40-60%)
   const depthFactor = 0.40 + (service.deskZIndex / 12) * 0.60;
-
-  // Radial Bloom Motion Transforms driven by scroll progress (0 -> 1 -> 0)
   const bloomFactor = useTransform(scrollYProgress, [0.12, 0.5, 0.88], [0, 1, 0]);
 
-  // Combine bloom progress with velocity multiplier for expressive, reactive motion
-  const rawX = useTransform(
-    [bloomFactor, velocityMultiplier],
-    ([bf, vm]) => (bf as number) * (vm as number) * service.bloomX * depthFactor
-  );
-  const rawY = useTransform(
-    [bloomFactor, velocityMultiplier],
-    ([bf, vm]) => (bf as number) * (vm as number) * service.bloomY * depthFactor
-  );
-  const rawRotate = useTransform(
-    [bloomFactor, velocityMultiplier],
-    ([bf, vm]) => (bf as number) * (vm as number) * service.bloomRotate * depthFactor
-  );
+  const rawX = useTransform([bloomFactor, velocityMultiplier], ([bf, vm]) => (bf as number) * (vm as number) * service.bloomX * depthFactor);
+  const rawY = useTransform([bloomFactor, velocityMultiplier], ([bf, vm]) => (bf as number) * (vm as number) * service.bloomY * depthFactor);
+  const rawRotate = useTransform([bloomFactor, velocityMultiplier], ([bf, vm]) => (bf as number) * (vm as number) * service.bloomRotate * depthFactor);
   const rawScale = useTransform(bloomFactor, [0, 1], [1.0, 1.018]);
 
-  // Spring Physics with High Damping & Low Stiffness for heavy, physical paper feel
   const springX = useSpring(rawX, { stiffness: 90, damping: 28 });
   const springY = useSpring(rawY, { stiffness: 90, damping: 28 });
   const springRotate = useSpring(rawRotate, { stiffness: 90, damping: 28 });
   const springScale = useSpring(rawScale, { stiffness: 90, damping: 28 });
 
-  // Calculate neighbor reaction offsets when another card is clicked
   const activeNudgeX = isAnySelected && !isSelected ? service.nudgeX : 0;
   const activeNudgeY = isAnySelected && !isSelected ? service.nudgeY : 0;
 
-  // Direct MotionValue style transforms combining radial bloom + base resting values
   const transformX = useTransform(springX, (val) => (isAnySelected ? activeNudgeX : val + activeNudgeX));
   const transformY = useTransform(springY, (val) => (isAnySelected ? activeNudgeY : val + activeNudgeY));
   const transformRotate = useTransform(springRotate, (val) => (isSelected ? 0 : service.deskRotation + (isAnySelected ? 0 : val)));
   const transformScale = useTransform(springScale, (val) => (isSelected ? 1.02 : isAnySelected ? 0.94 : val));
 
-  // Motion values for 3D cursor tilt
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -432,9 +413,6 @@ function DeskServiceCard({
     mouseY.set(0);
   };
 
-  // Stacking z-index: Selected card immediately promoted to z-index 100
-  const zIndex = isSelected ? 100 : service.deskZIndex;
-
   return (
     <motion.div
       ref={cardRef}
@@ -445,7 +423,7 @@ function DeskServiceCard({
       animate={{
         opacity: isSelected ? 0 : isAnySelected ? 0.30 : 1.0,
         filter: isAnySelected && !isSelected ? "blur(8px)" : "blur(0px)",
-        zIndex: zIndex,
+        zIndex: isSelected ? 100 : service.deskZIndex,
       }}
       whileHover={
         !isAnySelected
@@ -470,21 +448,16 @@ function DeskServiceCard({
       }}
       className="relative lg:absolute w-full lg:w-[350px] rounded-3xl bg-[#FAF8F3] text-[#2D151F] border border-[#2D151F]/15 p-7 sm:p-8 flex flex-col justify-between gap-6 cursor-pointer select-none shadow-xl hover:shadow-2xl hover:shadow-[#2D151F]/20 transition-shadow duration-300"
     >
-      {/* Subtle Accent Edge Glow Line */}
       <div
         className="absolute top-0 left-6 right-6 h-[2px] rounded-full opacity-40 transition-opacity duration-300"
         style={{ backgroundColor: service.accentColor }}
       />
-
-      {/* Top Header */}
       <div className="flex items-center justify-between">
         <ServiceIcon type={service.iconType} color={service.accentColor} />
         <span className="font-mono text-[10px] uppercase tracking-widest text-[#2D151F]/40 font-semibold">
           SERVICE // {service.num}
         </span>
       </div>
-
-      {/* Title & Tagline */}
       <div className="flex flex-col gap-1.5">
         <h3
           className="text-2xl sm:text-3xl font-serif font-light text-[#2D151F] tracking-tight leading-tight"
@@ -496,8 +469,6 @@ function DeskServiceCard({
           {service.tagline}
         </p>
       </div>
-
-      {/* Capability Bullets */}
       <div className="flex flex-col gap-1.5 py-0.5">
         {service.capabilities.map((cap, idx) => (
           <div key={idx} className="flex items-center gap-2 text-xs font-sans text-[#2D151F]/80">
@@ -506,8 +477,6 @@ function DeskServiceCard({
           </div>
         ))}
       </div>
-
-      {/* Bottom Explore Indicator */}
       <div className="flex items-center justify-between pt-3 border-t border-[#2D151F]/10 font-mono text-[10px] uppercase tracking-widest text-[#2D151F]/60 font-bold group">
         <span>EXPLORE SERVICE</span>
         <span className="text-[#C0714A] group-hover:translate-x-1 transition-transform duration-200">
@@ -515,6 +484,88 @@ function DeskServiceCard({
         </span>
       </div>
     </motion.div>
+  );
+}
+
+/* ─── MOBILE CARD (max-width: 767px) WITH APPLE WALLET STACK EXPERIENCES ─── */
+function MobileWalletCard({
+  service,
+  index,
+  onSelect,
+}: {
+  service: WebzioDeskService;
+  index: number;
+  onSelect: () => void;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  // Track scroll relative to the individual card viewport entry
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "start start"],
+  });
+
+  // Scroll compression: scales card from 0.95 -> 1.0 and settles rotation angle
+  const scale = useTransform(scrollYProgress, [0.5, 0.95], [0.95, 1.0]);
+  const rotate = useTransform(scrollYProgress, [0.5, 0.95], [service.deskRotation * 0.4, service.deskRotation * 0.15]);
+
+  const springScale = useSpring(scale, { stiffness: 100, damping: 24 });
+  const springRotate = useSpring(rotate, { stiffness: 100, damping: 24 });
+
+  // Calculated top offset for overlapping Wallet Pass stacks
+  const topStickyOffset = 120 + index * 28;
+
+  return (
+    <div
+      ref={containerRef}
+      className="sticky w-full"
+      style={{
+        top: `${topStickyOffset}px`,
+        zIndex: index + 1,
+        willChange: "transform",
+      }}
+    >
+      <motion.div
+        onClick={onSelect}
+        style={{
+          scale: springScale,
+          rotate: springRotate,
+          transformStyle: "preserve-3d",
+        }}
+        className="w-full rounded-[28px] bg-[#FAF8F3] text-[#2D151F] border border-[#2D151F]/15 p-6 flex flex-col justify-between gap-5 cursor-pointer select-none shadow-xl transition-shadow duration-300"
+      >
+        <div
+          className="absolute top-0 left-6 right-6 h-[2px] rounded-full opacity-40"
+          style={{ backgroundColor: service.accentColor }}
+        />
+        <div className="flex items-center justify-between">
+          <ServiceIcon type={service.iconType} color={service.accentColor} />
+          <span className="font-mono text-[10px] uppercase tracking-widest text-[#2D151F]/40 font-semibold">
+            SERVICE // {service.num}
+          </span>
+        </div>
+        <div className="flex flex-col gap-1">
+          <h3 className="text-2xl font-serif font-light text-[#2D151F] tracking-tight leading-snug">
+            {service.title}
+          </h3>
+          <p className="font-mono text-[10px] text-[#C0714A] font-semibold uppercase tracking-wider">
+            {service.tagline}
+          </p>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          {service.capabilities.map((cap, idx) => (
+            <div key={idx} className="flex items-center gap-2 text-xs font-sans text-[#2D151F]/80">
+              <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: service.accentColor }} />
+              <span>{cap}</span>
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center justify-between pt-2.5 border-t border-[#2D151F]/10 font-mono text-[10px] uppercase tracking-widest text-[#2D151F]/60 font-bold">
+          <span>EXPLORE SERVICE</span>
+          <span className="text-[#C0714A]">INSPECT →</span>
+        </div>
+      </motion.div>
+    </div>
   );
 }
 
@@ -527,17 +578,6 @@ export default function ServicesPage() {
     target: stageRef,
     offset: ["start end", "end start"],
   });
-
-  // Debugging state verification
-  useEffect(() => {
-    if (process.env.NODE_ENV !== "production") {
-      console.log("[Webzio Services Desk State]:", {
-        selectedServiceId: selectedService?.id || null,
-        isAnySelected: selectedService !== null,
-        totalServicesMounted: DESK_SERVICES.length,
-      });
-    }
-  }, [selectedService]);
 
   // Close on ESC key
   useEffect(() => {
@@ -578,11 +618,10 @@ export default function ServicesPage() {
       <div className="fixed inset-0 pointer-events-none z-0 select-none opacity-[0.03]">
         <span className="absolute top-6 left-6 font-mono text-[10px] text-[#2D151F]">+ HIGH EXPRESSION BLOOM ENGINE</span>
         <span className="absolute top-6 right-6 font-mono text-[10px] text-[#2D151F]">SPEC-2026 +</span>
-        <span className="absolute bottom-6 left-6 font-mono text-[10px] text-[#2D151F]">+ 8 RADIAL BLOOM SHEETS</span>
-        <span className="absolute bottom-6 right-6 font-mono text-[10px] text-[#2D151F]">SCALE 1:1 +</span>
+        <span className="absolute bottom-6 left-6 font-mono text-[10px] text-[#2D151F]">SCALE 1:1 +</span>
       </div>
 
-      {/* ─── Integrated Sculpted Notch Navigation ─── */}
+      {/* ─── Notch Navigation ─── */}
       <nav className="hero-nav fixed top-0 inset-x-0 z-50">
         <div className="hero-nav__notch">
           <span className="hero-nav__fillet hero-nav__fillet--left" aria-hidden="true">
@@ -638,29 +677,30 @@ export default function ServicesPage() {
       </nav>
 
       {/* ─── INTRO HERO HEADER ─── */}
-      <section className="relative z-10 pt-36 md:pt-44 pb-8 px-6 sm:px-12 md:px-16 max-w-6xl mx-auto flex flex-col gap-5 text-center items-center">
+      <section className="relative z-10 pt-36 md:pt-44 pb-8 px-6 sm:px-12 max-w-6xl mx-auto flex flex-col gap-5 text-center items-center">
         <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.25em] text-[#C0714A] font-semibold">
           <span className="w-2.5 h-2.5 bg-[#C0714A] rounded-full animate-pulse" />
           <span>HANDCRAFTED DRAFTING DESK // 8 SERVICES</span>
         </div>
 
         <h1
-          className="text-6xl sm:text-8xl md:text-9xl font-serif font-light tracking-tight text-[#2D151F] leading-[0.88]"
+          className="text-[52px] sm:text-8xl md:text-9xl font-serif font-light tracking-tight text-[#2D151F] leading-[0.95] sm:leading-[0.88] text-center"
           style={{ fontFamily: '"Cormorant Garamond", "Instrument Serif", "Canela", Georgia, serif' }}
         >
           Our Services
         </h1>
 
-        <p className="text-xl sm:text-2xl text-[#2D151F]/80 font-sans font-light leading-relaxed max-w-2xl">
+        <p className="text-[18px] sm:text-xl md:text-2xl leading-[1.7] sm:leading-relaxed text-[#2D151F]/80 font-sans font-light max-w-[320px] sm:max-w-2xl text-center">
           An organic collection of physical service documents laid out on an engineering drafting desk. Select any sheet to inspect full deliverables.
         </p>
       </section>
 
-      {/* ─── HANDCRAFTED ENGINEERING DESK CANVAS (HIGH EXPRESSION BLOOM + VELOCITY BOOST) ─── */}
-      <main ref={stageRef} className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 pt-4">
+      {/* ─── CARD STAGES ─── */}
+      {/* Spacer between Hero and Cards is 48px on mobile */}
+      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 pt-12 sm:pt-4">
         
-        {/* Desktop Absolute Desk Canvas Stage (Controlled Organic Scatter) */}
-        <div className="hidden lg:block relative h-[760px] w-full">
+        {/* Desktop / Tablet Absolute Stage (768px+) */}
+        <div ref={stageRef} className="hidden md:block relative h-[760px] w-full">
           {DESK_SERVICES.map((service) => (
             <div
               key={service.id}
@@ -670,7 +710,7 @@ export default function ServicesPage() {
                 left: service.deskLeft,
               }}
             >
-              <DeskServiceCard
+              <DesktopServiceCard
                 service={service}
                 isSelected={selectedService?.id === service.id}
                 isAnySelected={selectedService !== null}
@@ -681,15 +721,13 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        {/* Mobile / Tablet Responsive Grid Fallback */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:hidden gap-6 items-stretch">
-          {DESK_SERVICES.map((service) => (
-            <DeskServiceCard
+        {/* Mobile Apple Wallet Stack Stage (max-width: 767px) */}
+        <div className="md:hidden flex flex-col gap-28 px-4 relative max-w-sm mx-auto">
+          {DESK_SERVICES.map((service, index) => (
+            <MobileWalletCard
               key={service.id}
               service={service}
-              isSelected={selectedService?.id === service.id}
-              isAnySelected={selectedService !== null}
-              scrollYProgress={scrollYProgress}
+              index={index}
               onSelect={() => setSelectedService(service)}
             />
           ))}
