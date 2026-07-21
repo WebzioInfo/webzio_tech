@@ -253,7 +253,7 @@ export default function Home() {
         <ClientStoriesWall />
 
         {/* 7. Project Entry (Invitation) */}
-        <section className="bg-on-background text-primary-container py-20 md:py-48 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative z-10">
+        <section className="bg-on-background text-primary-container py-10 md:py-48 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative z-10">
           {/* Floating Background Text */}
           <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none opacity-[0.02]">
             <span className="font-display-hero text-[26vw] md:text-[22vw] whitespace-nowrap">

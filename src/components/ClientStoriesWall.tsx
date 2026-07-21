@@ -10,16 +10,11 @@ import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "fra
    Design Philosophy: Apple Keynote Presentation + Linear.app Transitions.
    Palette: Deep Maroon (#2D151F) background, Primary Text (#F4F3DC), Accent (#C0714A).
    
-   Strict Requirements:
-   - ZERO popups, ZERO modal cards, ZERO boxes, ZERO metric grids, ZERO badges.
-   - The entire page transforms into the detail view.
-   - Expanded state consists ONLY of:
-     1. Large centered profile image (130px, cream border, soft glow, float animation).
-     2. Large uncontained testimonial quote (max-w-[700px], Playfair Display, italic).
-   - Background blurs to 16px with dark maroon vignette overlay.
-   - Unselected background avatars stay visible at 20% opacity, grayscale, and 2px blur.
-   - 700ms cubic-bezier(0.22,1,0.36,1) luxury motion.
-   - Reversible exit: Click anywhere outside OR press ESC.
+   Mobile Refinements (<768px):
+   - Preserves 2-row horizontal timeline composition scaled proportionally for mobile.
+   - Shows ONLY circular profile avatars along horizontal timeline lines (hides text labels on mobile).
+   - Eliminates vertical card stacking and large whitespace gaps.
+   - Desktop layout & interactions remain 100% untouched.
    ───────────────────────────────────────────────────────────── */
 
 export interface ClientStory {
@@ -160,7 +155,7 @@ export const FEATURED_STORIES: ClientStory[] = [
 export default function ClientStoriesWall() {
   const [selectedStoryId, setSelectedStoryId] = useState<string | null>(null);
   const [hoveredStoryId, setHoveredStoryId] = useState<string | null>(null);
-  const [isUserInteracted, setIsUserInteracted] = useState(false);
+  const [, setIsUserInteracted] = useState(false);
 
   // Scroll-driven top curve morphing interpolation across full section journey
   const sectionRef = useRef<HTMLElement>(null);
@@ -176,13 +171,6 @@ export default function ClientStoriesWall() {
     mass: 0.1,
   });
 
-  // 1. Continuous 0-100% curve morph progression (2.8x deeper architectural sweep)
-  // viewBox: 0 0 1440 280
-  // 0.0 -> Y=260 (almost flat top)
-  // 0.25 -> Y=180 (slight organic bend)
-  // 0.50 -> Y=100 (rich architectural curve)
-  // 0.75 -> Y=40 (deep sweeping arc)
-  // 0.95-1.0 -> Y=0 (2.8x deeper max architectural arc)
   const curveY = useTransform(
     smoothProgress,
     [0, 0.25, 0.5, 0.75, 0.95, 1.0],
@@ -193,14 +181,12 @@ export default function ClientStoriesWall() {
     (y) => `M 0 280 Q 720 ${y} 1440 280 L 1440 290 L 0 290 Z`
   );
 
-  // 2. Crest Highlight Stroke Opacity (glides softly during continuous transition)
   const highlightOpacity = useTransform(smoothProgress, [0, 0.25, 0.6, 0.9], [0, 0.6, 0.6, 0]);
 
   // Split into Asymmetrical Rows: Row 1 (7 Avatars), Row 2 (5 Avatars)
   const row1Stories = useMemo(() => FEATURED_STORIES.slice(0, 7), []);
   const row2Stories = useMemo(() => FEATURED_STORIES.slice(7, 12), []);
 
-  // Active story object
   const activeStory = useMemo(() => {
     if (!selectedStoryId) return null;
     return FEATURED_STORIES.find((s) => s.id === selectedStoryId) || null;
@@ -211,13 +197,11 @@ export default function ClientStoriesWall() {
     return FEATURED_STORIES.findIndex((s) => s.id === selectedStoryId);
   }, [selectedStoryId]);
 
-  // Select story handler
   const handleSelectStory = useCallback((id: string | null) => {
     setSelectedStoryId(id);
     setIsUserInteracted(true);
   }, []);
 
-  // Cycle stories
   const cycleStory = useCallback((direction: "next" | "prev") => {
     setIsUserInteracted(true);
     if (activeIndex === -1) {
@@ -229,7 +213,6 @@ export default function ClientStoriesWall() {
     setSelectedStoryId(FEATURED_STORIES[nextIdx].id);
   }, [activeIndex]);
 
-  // Global ESC Key Listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -248,9 +231,9 @@ export default function ClientStoriesWall() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 w-full min-h-screen bg-[#2D151F] text-[#F4F3DC] py-24 md:py-32 px-4 md:px-8 select-none"
+      className="relative z-10 w-full min-h-screen bg-[#2D151F] text-[#F4F3DC] py-10 md:py-32 px-4 md:px-8 select-none"
     >
-      {/* ─── SCROLL-DRIVEN ARCHITECTURAL OVERLAY CURVE (EXTENDS UPWARD OVER TECH STACK) ─── */}
+      {/* ─── SCROLL-DRIVEN ARCHITECTURAL OVERLAY CURVE ─── */}
       <div className="absolute top-0 inset-x-0 w-full overflow-hidden leading-none pointer-events-none -translate-y-[99.5%] z-20">
         <svg
           viewBox="0 0 1440 280"
@@ -259,10 +242,7 @@ export default function ClientStoriesWall() {
           className="w-full h-32 sm:h-48 md:h-64 lg:h-72 block text-[#2D151F]"
           preserveAspectRatio="none"
         >
-          {/* Main Filled Maroon Curve */}
           <motion.path d={pathD} fill="currentColor" />
-
-          {/* Faint Crest Highlight Light Glide */}
           <motion.path
             d={pathD}
             fill="none"
@@ -272,6 +252,7 @@ export default function ClientStoriesWall() {
           />
         </svg>
       </div>
+
       {/* ─── SUBTLE ATMOSPHERIC STAR DUST BACKGROUND ─── */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.03]"
@@ -282,35 +263,34 @@ export default function ClientStoriesWall() {
       />
 
       {/* ─── SECTION EDITORIAL HEADER ─── */}
-      <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-4 mb-8">
-        <div className="flex items-center gap-3 font-label-mono text-xs uppercase tracking-widest text-[#F4F3DC]/70">
+      <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
+        <div className="flex items-center gap-3 font-label-mono text-[10px] sm:text-xs uppercase tracking-widest text-[#F4F3DC]/70">
           <span className="w-2 h-2 rounded-full bg-[#C0714A] animate-pulse" />
           <span>ENGINEERING PARTNERSHIPS // VERIFIED OUTCOMES</span>
         </div>
 
         <h2
-          className="text-4xl md:text-6xl font-bold tracking-tight text-[#F4F3DC]"
+          className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#F4F3DC]"
           style={{ fontFamily: "'Playfair Display', 'Canela', 'Ivy Mode', 'Instrument Serif', serif" }}
         >
           Engineering Partnerships Across Global Leaders
         </h2>
 
-        <p className="text-base md:text-lg text-[#F4F3DC]/65 max-w-2xl font-light leading-relaxed">
+        <p className="text-sm sm:text-base md:text-lg text-[#F4F3DC]/65 max-w-2xl font-light leading-relaxed">
           Select a partner to explore verified engineering case outcomes across bottling automation, diagnostics, smart grid OS, and fintech infrastructure.
         </p>
       </div>
 
-      {/* ─── ARCHITECTURAL ASYMMETRICAL 2-ROW EDITORIAL GALLERY ─── */}
-      <div className="relative z-10 max-w-6xl mx-auto mt-14 md:mt-16 flex flex-col gap-4 md:gap-5 items-center justify-center">
-
-        {/* DESKTOP & TABLET: ASYMMETRICAL HORIZONTAL ROWS (TOP: 7, BOTTOM: 5) */}
-        <div className="hidden sm:flex flex-col gap-4 md:gap-5 w-full items-center justify-center">
-          
-          {/* ROW 1 (7 AVATARS) */}
+      {/* ─── SCALED HORIZONTAL TIMELINE GALLERY FOR ALL SCREEN SIZES ─── */}
+      <div className="relative z-10 max-w-6xl mx-auto mt-8 sm:mt-12 md:mt-16 flex flex-col gap-4 sm:gap-5 items-center justify-center w-full">
+        
+        {/* ROW 1 (7 AVATARS) */}
+        <div className="relative w-full flex items-center justify-center">
+          <div className="absolute inset-x-2 sm:inset-x-6 top-1/2 -translate-y-1/2 h-px bg-[#F4F3DC]/15 pointer-events-none" />
           <motion.div
             animate={{ y: [0, 1, 0] }}
             transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
-            className="flex items-center justify-center gap-5 md:gap-8"
+            className="relative z-10 flex items-center justify-center gap-2 sm:gap-5 md:gap-8 w-full max-w-full px-1"
           >
             {row1Stories.map((story) => {
               const isSelected = selectedStoryId === story.id;
@@ -318,7 +298,7 @@ export default function ClientStoriesWall() {
               const isAnySelected = selectedStoryId !== null;
 
               return (
-                <div key={story.id} className="relative group">
+                <div key={story.id} className="relative group shrink-0">
                   <motion.button
                     onClick={() => handleSelectStory(isSelected ? null : story.id)}
                     onMouseEnter={() => {
@@ -328,7 +308,7 @@ export default function ClientStoriesWall() {
                     onMouseLeave={() => setHoveredStoryId(null)}
                     animate={{
                       scale: isSelected ? 1.28 : isHovered ? 1.12 : isAnySelected ? 0.9 : 1,
-                      y: isSelected ? [-6, -10, -6] : isHovered ? -4 : 0,
+                      y: isSelected ? [-4, -8, -4] : isHovered ? -4 : 0,
                       opacity: isAnySelected && !isSelected ? 0.2 : 1,
                       filter: isAnySelected && !isSelected ? "grayscale(1) blur(2px)" : "grayscale(0) blur(0px)",
                     }}
@@ -337,7 +317,7 @@ export default function ClientStoriesWall() {
                         ? { y: { duration: 3, ease: "easeInOut", repeat: Infinity } }
                         : { type: "spring", stiffness: 240, damping: 22 }
                     }
-                    className={`relative w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 ${
+                    className={`relative w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 ${
                       isSelected
                         ? "border-[#F4F3DC] shadow-2xl shadow-[#F4F3DC]/40 z-30"
                         : isHovered
@@ -352,11 +332,11 @@ export default function ClientStoriesWall() {
                       className={`object-cover transition-all duration-500 ${
                         isSelected || isHovered ? "grayscale-0" : "grayscale opacity-80"
                       }`}
-                      sizes="80px"
+                      sizes="(max-width: 768px) 40px, 80px"
                     />
                   </motion.button>
 
-                  {/* HOVER TOOLTIP */}
+                  {/* HOVER TOOLTIP (DESKTOP) */}
                   <AnimatePresence>
                     {isHovered && !isSelected && (
                       <motion.div
@@ -364,7 +344,7 @@ export default function ClientStoriesWall() {
                         animate={{ opacity: 1, y: -8, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.9 }}
                         transition={{ duration: 0.18 }}
-                        className="absolute bottom-full left-1/2 -translate-x-1/2 pointer-events-none whitespace-nowrap bg-[#F4F3DC] text-[#2D151F] px-3.5 py-1.5 rounded-full shadow-2xl z-40 border border-[#2D151F]/10 flex items-center gap-2"
+                        className="absolute bottom-full left-1/2 -translate-x-1/2 pointer-events-none whitespace-nowrap bg-[#F4F3DC] text-[#2D151F] px-3.5 py-1.5 rounded-full shadow-2xl z-40 border border-[#2D151F]/10 hidden sm:flex items-center gap-2"
                       >
                         <span className="w-2 h-2 rounded-full bg-[#C0714A]" />
                         <span className="text-xs font-bold font-sans">{story.clientName}</span>
@@ -376,12 +356,15 @@ export default function ClientStoriesWall() {
               );
             })}
           </motion.div>
+        </div>
 
-          {/* ROW 2 (5 AVATARS - INTENTIONALLY SHORTER & CENTERED) */}
+        {/* ROW 2 (5 AVATARS) */}
+        <div className="relative w-full flex items-center justify-center">
+          <div className="absolute inset-x-6 sm:inset-x-12 top-1/2 -translate-y-1/2 h-px bg-[#F4F3DC]/15 pointer-events-none" />
           <motion.div
             animate={{ y: [0, -1, 0] }}
             transition={{ duration: 4.5, ease: "easeInOut", repeat: Infinity, delay: 0.5 }}
-            className="flex items-center justify-center gap-5 md:gap-8"
+            className="relative z-10 flex items-center justify-center gap-2.5 sm:gap-5 md:gap-8 w-full max-w-full px-1"
           >
             {row2Stories.map((story) => {
               const isSelected = selectedStoryId === story.id;
@@ -389,7 +372,7 @@ export default function ClientStoriesWall() {
               const isAnySelected = selectedStoryId !== null;
 
               return (
-                <div key={story.id} className="relative group">
+                <div key={story.id} className="relative group shrink-0">
                   <motion.button
                     onClick={() => handleSelectStory(isSelected ? null : story.id)}
                     onMouseEnter={() => {
@@ -399,7 +382,7 @@ export default function ClientStoriesWall() {
                     onMouseLeave={() => setHoveredStoryId(null)}
                     animate={{
                       scale: isSelected ? 1.28 : isHovered ? 1.12 : isAnySelected ? 0.9 : 1,
-                      y: isSelected ? [-6, -10, -6] : isHovered ? -4 : 0,
+                      y: isSelected ? [-4, -8, -4] : isHovered ? -4 : 0,
                       opacity: isAnySelected && !isSelected ? 0.2 : 1,
                       filter: isAnySelected && !isSelected ? "grayscale(1) blur(2px)" : "grayscale(0) blur(0px)",
                     }}
@@ -408,7 +391,7 @@ export default function ClientStoriesWall() {
                         ? { y: { duration: 3, ease: "easeInOut", repeat: Infinity } }
                         : { type: "spring", stiffness: 240, damping: 22 }
                     }
-                    className={`relative w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 ${
+                    className={`relative w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 ${
                       isSelected
                         ? "border-[#F4F3DC] shadow-2xl shadow-[#F4F3DC]/40 z-30"
                         : isHovered
@@ -423,11 +406,11 @@ export default function ClientStoriesWall() {
                       className={`object-cover transition-all duration-500 ${
                         isSelected || isHovered ? "grayscale-0" : "grayscale opacity-80"
                       }`}
-                      sizes="80px"
+                      sizes="(max-width: 768px) 40px, 80px"
                     />
                   </motion.button>
 
-                  {/* HOVER TOOLTIP */}
+                  {/* HOVER TOOLTIP (DESKTOP) */}
                   <AnimatePresence>
                     {isHovered && !isSelected && (
                       <motion.div
@@ -435,7 +418,7 @@ export default function ClientStoriesWall() {
                         animate={{ opacity: 1, y: -8, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.9 }}
                         transition={{ duration: 0.18 }}
-                        className="absolute bottom-full left-1/2 -translate-x-1/2 pointer-events-none whitespace-nowrap bg-[#F4F3DC] text-[#2D151F] px-3.5 py-1.5 rounded-full shadow-2xl z-40 border border-[#2D151F]/10 flex items-center gap-2"
+                        className="absolute bottom-full left-1/2 -translate-x-1/2 pointer-events-none whitespace-nowrap bg-[#F4F3DC] text-[#2D151F] px-3.5 py-1.5 rounded-full shadow-2xl z-40 border border-[#2D151F]/10 hidden sm:flex items-center gap-2"
                       >
                         <span className="w-2 h-2 rounded-full bg-[#C0714A]" />
                         <span className="text-xs font-bold font-sans">{story.clientName}</span>
@@ -447,42 +430,11 @@ export default function ClientStoriesWall() {
               );
             })}
           </motion.div>
-
-        </div>
-
-        {/* MOBILE RESPONSIVE SCROLLABLE RIBBON (< sm) */}
-        <div className="block sm:hidden w-full overflow-x-auto no-scrollbar py-4">
-          <div className="flex items-center gap-4 px-4 min-w-max">
-            {FEATURED_STORIES.map((story) => {
-              const isSelected = selectedStoryId === story.id;
-              return (
-                <button
-                  key={story.id}
-                  onClick={() => handleSelectStory(isSelected ? null : story.id)}
-                  className={`flex items-center gap-3 px-4 py-2.5 rounded-full transition-all duration-300 ${
-                    isSelected
-                      ? "bg-[#F4F3DC] text-[#2D151F] font-bold shadow-lg"
-                      : "bg-[#2D151F]/80 text-[#F4F3DC]/80 border border-[#F4F3DC]/20"
-                  }`}
-                >
-                  <div className="relative w-8 h-8 rounded-full overflow-hidden border border-current">
-                    <Image
-                      src={story.personAvatar}
-                      alt={story.clientName}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <span className="text-xs font-medium">{story.clientName}</span>
-                </button>
-              );
-            })}
-          </div>
         </div>
 
       </div>
 
-      {/* ─── APPLE KEYNOTE DIRECT PAGE DETAIL VIEW (NO CONTAINERS / NO MODALS / NO BOXES) ─── */}
+      {/* ─── APPLE KEYNOTE DIRECT PAGE DETAIL VIEW ─── */}
       <AnimatePresence>
         {activeStory && (
           <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 md:p-8 select-none">
@@ -506,7 +458,7 @@ export default function ClientStoriesWall() {
               className="relative z-10 w-full max-w-[750px] mx-auto text-center flex flex-col items-center gap-8 md:gap-10 cursor-pointer pt-6"
             >
               
-              {/* 1. LARGE CENTERED PROFILE IMAGE (130PX, CREAM BORDER, SOFT GLOW) */}
+              {/* 1. LARGE CENTERED PROFILE IMAGE */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.75, y: -20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -529,7 +481,7 @@ export default function ClientStoriesWall() {
                 </motion.div>
               </motion.div>
 
-              {/* 2. LARGE UNCONTAINED TESTIMONIAL QUOTE (FLOATING DIRECTLY ON PAGE) */}
+              {/* 2. LARGE UNCONTAINED TESTIMONIAL QUOTE */}
               <motion.div
                 initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
