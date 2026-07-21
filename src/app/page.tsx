@@ -2,7 +2,10 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import EngineeringEcosystem from "@/components/EngineeringEcosystem";
+import ImpactLedger from "@/components/ImpactLedger";
+import ClientStoriesWall from "@/components/ClientStoriesWall";
 import CapabilitiesWall from "@/components/CapabilitiesWall";
 import HeroSection from "@/components/HeroSection";
 import Lenis from "lenis";
@@ -247,63 +250,17 @@ export default function Home() {
         {/* 4. Webzio Engineering Ecosystem */}
         <EngineeringEcosystem />
 
-        {/* 5. Case Studies */}
-        <section className="bg-surface">
-          {/* Case 01 */}
-          <div className="group relative w-full h-auto md:h-screen border-b-3 border-on-background overflow-hidden flex flex-col md:flex-row">
-            <div className="w-full md:w-1/2 h-[350px] md:h-full bg-secondary-container relative overflow-hidden">
-              <Image
-                className="object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
-                src="/ernad-showcase.png"
-                alt="Ernad Beverages manufacturing ERP platform collage showing water bottling lines, automation dashboards, operator tablet interfaces, and industrial statistics."
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                priority
-              />
-              <div className="absolute inset-0 bg-on-background/20 mix-blend-multiply pointer-events-none"></div>
-            </div>
-            <div className="w-full md:w-1/2 h-auto md:h-full p-margin-mobile md:p-margin-desktop flex flex-col justify-between gap-8 md:gap-0">
-              <div>
-                <span className="font-label-mono text-label-mono mb-4 md:mb-8 block text-[#2D151F]/60 text-left">
-                  01 / ERNAD BEVERAGES
-                </span>
-                <h4 className="font-headline-lg text-headline-lg-mobile md:text-headline-md leading-none mb-8 md:mb-12 text-left">
-                  MANUFACTURING
-                  <br />
-                  ERP
-                  <br />
-                  PLATFORM
-                </h4>
-                <div className="flex gap-8 sm:gap-16 text-left">
-                  <div>
-                    <span className="block font-label-mono text-label-mono opacity-60 mb-2">
-                      PRODUCTION
-                    </span>
-                    <span className="font-headline-md text-xl sm:text-2xl md:text-4xl font-bold block">
-                      MONITORING
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block font-label-mono text-label-mono opacity-60 mb-2">
-                      INVENTORY
-                    </span>
-                    <span className="font-headline-md text-xl sm:text-2xl md:text-4xl font-bold block">
-                      CONTROL
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <button className="w-fit px-12 py-6 border-3 border-on-background font-label-mono hover:bg-on-background hover:text-primary-container transition-all self-start md:self-end mt-8 md:mt-0 cursor-pointer">
-                EXPLORE PROJECT
-              </button>
-            </div>
-          </div>
-        </section>
+        {/* 5. Impact Ledger — Verified Engineering Archive */}
+        <ImpactLedger />
 
-
+        {/* 6. Living Wall of Client Stories */}
+        <ClientStoriesWall />
 
         {/* 7. Project Entry (Invitation) */}
-        <section className="bg-on-background text-primary-container py-20 md:py-48 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative">
+        <section
+          className="bg-on-background text-primary-container py-20 md:py-48 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative z-10"
+          style={{ borderTop: "1px solid #FFFFFF" }}
+        >
           {/* Floating Background Text */}
           <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none opacity-[0.02]">
             <span className="font-display-hero text-[26vw] md:text-[22vw] whitespace-nowrap">
