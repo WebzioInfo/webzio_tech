@@ -457,11 +457,11 @@ function DesktopServiceCard({
       whileHover={
         !isAnySelected
           ? {
-              y: -16,
-              scale: 1.03,
-              zIndex: 50,
-              transition: { type: "spring", stiffness: 320, damping: 20 },
-            }
+            y: -16,
+            scale: 1.03,
+            zIndex: 50,
+            transition: { type: "spring", stiffness: 320, damping: 20 },
+          }
           : undefined
       }
       transition={{ type: "spring", stiffness: 260, damping: 24 }}
@@ -605,7 +605,7 @@ function MobileFanCard({
 
 export default function ServicesPage() {
   const [selectedService, setSelectedService] = useState<WebzioDeskService | null>(null);
-  
+
   const stageRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -646,7 +646,7 @@ export default function ServicesPage() {
 
   return (
     <div className="bg-[#F4F1EA] text-[#2D151F] selection:bg-[#2D151F] selection:text-[#F4F1EA] relative min-h-screen overflow-x-hidden">
-      
+
       {/* Microscopic Registration Overlay */}
       <div className="fixed inset-0 pointer-events-none z-0 select-none opacity-[0.03]">
         <span className="absolute top-6 left-6 font-mono text-[10px] text-[#2D151F]">++ HIGH EXPRESSION BLOOM ENGINE</span>
@@ -659,10 +659,7 @@ export default function ServicesPage() {
 
       {/* ─── INTRO HERO HEADER ─── */}
       <section className="relative z-10 pt-36 md:pt-44 pb-4 sm:pb-8 px-6 sm:px-12 max-w-6xl mx-auto flex flex-col gap-5 text-center items-center">
-        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.25em] text-[#C0714A] font-semibold">
-          <span className="w-2.5 h-2.5 bg-[#C0714A] rounded-full animate-pulse" />
-          <span>HANDCRAFTED DRAFTING DESK // 8 SERVICES</span>
-        </div>
+
 
         <h1
           className="text-[52px] sm:text-8xl md:text-9xl font-serif font-light tracking-tight text-[#2D151F] leading-[0.95] sm:leading-[0.88] text-center"
@@ -678,7 +675,7 @@ export default function ServicesPage() {
 
       {/* ─── CARD STAGES ─── */}
       <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 pt-3 sm:pt-4">
-        
+
         {/* Desktop / Tablet Absolute Stage (768px+) */}
         <div ref={stageRef} className="hidden md:block relative h-[760px] w-full">
           {DESK_SERVICES.map((service) => (
