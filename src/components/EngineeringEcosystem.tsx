@@ -231,18 +231,14 @@ export const TECH_MODULES: TechModule[] = [
   { id: "supabase", name: "Supabase", category: "DATABASE", brandColor: "#3ECF8E", tagline: "Realtime Postgres Platform", deps: ["postgresql", "nextjs"], iconSvg: Icons.supabase },
 
   // Cloud
-  { id: "aws", name: "AWS", category: "CLOUD", brandColor: "#FF9900", tagline: "Global Cloud Infrastructure", deps: ["railway", "postgresql", "python"], iconSvg: Icons.aws },
-  { id: "railway", name: "Railway", category: "CLOUD", brandColor: "#0B0D0E", tagline: "Instant Infrastructure Deploy", deps: ["nodejs", "fastapi", "postgresql"], iconSvg: Icons.railway },
+  { id: "aws", name: "AWS", category: "CLOUD", brandColor: "#FF9900", tagline: "Global Cloud Infrastructure", deps: ["postgresql", "python", "vercel"], iconSvg: Icons.aws },
   { id: "vercel", name: "Vercel", category: "CLOUD", brandColor: "#000000", tagline: "Global Edge Network", deps: ["nextjs", "astro", "tailwind"], iconSvg: Icons.vercel },
 
   // AI
-  { id: "openai", name: "OpenAI", category: "AI", brandColor: "#10A37F", tagline: "GPT-4o & Embeddings", deps: ["aimodels", "llms", "rag", "aiagents", "python"], iconSvg: Icons.openai },
-  { id: "claude", name: "Claude", category: "AI", brandColor: "#D97757", tagline: "Anthropic Reasoning Engine", deps: ["aimodels", "llms", "rag", "aiagents", "python"], iconSvg: Icons.claude },
-  { id: "gemini", name: "Gemini", category: "AI", brandColor: "#8E75FF", tagline: "Multimodal Neural Net", deps: ["aimodels", "llms", "rag", "aiagents", "python"], iconSvg: Icons.gemini },
-  { id: "aimodels", name: "AI Models", category: "AI", brandColor: "#C0714A", tagline: "Custom Fine-Tuned Weights", deps: ["llms", "rag", "aiagents"], iconSvg: Icons.aimodels },
-  { id: "llms", name: "LLMs", category: "AI", brandColor: "#C0714A", tagline: "Large Language Foundations", deps: ["aimodels", "rag", "aiagents"], iconSvg: Icons.llms },
+  { id: "openai", name: "OpenAI", category: "AI", brandColor: "#10A37F", tagline: "GPT-4o & Embeddings", deps: ["llms", "rag", "aiagents", "python"], iconSvg: Icons.openai },
+  { id: "llms", name: "LLMs", category: "AI", brandColor: "#C0714A", tagline: "Large Language Foundations", deps: ["rag", "aiagents"], iconSvg: Icons.llms },
   { id: "rag", name: "RAG", category: "AI", brandColor: "#C0714A", tagline: "Vector Retrieval Systems", deps: ["llms", "aiagents", "postgresql"], iconSvg: Icons.rag },
-  { id: "aiagents", name: "AI Agents", category: "AI", brandColor: "#C0714A", tagline: "Autonomous Task Executing", deps: ["aimodels", "llms", "python", "fastapi"], iconSvg: Icons.aiagents },
+  { id: "aiagents", name: "AI Agents", category: "AI", brandColor: "#C0714A", tagline: "Autonomous Task Executing", deps: ["llms", "python", "fastapi"], iconSvg: Icons.aiagents },
 ];
 
 const CATEGORIES: { label: string; value: Category }[] = [
@@ -527,7 +523,7 @@ export default function EngineeringEcosystem() {
         {/* ─── Bottom Status Hairline ─── */}
         <div className="flex flex-col md:flex-row items-center justify-between border-t border-[#2D151F]/15 pt-6 font-label-mono text-xs text-[#2D151F]/60 font-semibold gap-4">
           <div className="flex items-center gap-4">
-            <span>31 ACTIVE MODULES</span>
+            <span>27 ACTIVE CURATED MODULES</span>
             <span>|</span>
             <span>HOVER ANY MODULE TO REVEAL DEPENDENCY GRAPH</span>
           </div>

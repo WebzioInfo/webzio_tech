@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
 
 /* ─────────────────────────────────────────────────────────────
    WEBZIO ARCHITECTURAL EDITORIAL CLIENT GALLERY — APPLE KEYNOTE DETAIL VIEW
@@ -162,6 +162,40 @@ export default function ClientStoriesWall() {
   const [hoveredStoryId, setHoveredStoryId] = useState<string | null>(null);
   const [isUserInteracted, setIsUserInteracted] = useState(false);
 
+  // Scroll-driven top curve morphing interpolation across full section journey
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // Physical weight spring-smoothed scroll progress (continuous, weighted, zero jitter)
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 18,
+    mass: 0.1,
+  });
+
+  // 1. Continuous 0-100% curve morph progression (2.8x deeper architectural sweep)
+  // viewBox: 0 0 1440 280
+  // 0.0 -> Y=260 (almost flat top)
+  // 0.25 -> Y=180 (slight organic bend)
+  // 0.50 -> Y=100 (rich architectural curve)
+  // 0.75 -> Y=40 (deep sweeping arc)
+  // 0.95-1.0 -> Y=0 (2.8x deeper max architectural arc)
+  const curveY = useTransform(
+    smoothProgress,
+    [0, 0.25, 0.5, 0.75, 0.95, 1.0],
+    [260, 180, 100, 40, 0, 0]
+  );
+  const pathD = useTransform(
+    curveY,
+    (y) => `M 0 280 Q 720 ${y} 1440 280 L 1440 290 L 0 290 Z`
+  );
+
+  // 2. Crest Highlight Stroke Opacity (glides softly during continuous transition)
+  const highlightOpacity = useTransform(smoothProgress, [0, 0.25, 0.6, 0.9], [0, 0.6, 0.6, 0]);
+
   // Split into Asymmetrical Rows: Row 1 (7 Avatars), Row 2 (5 Avatars)
   const row1Stories = useMemo(() => FEATURED_STORIES.slice(0, 7), []);
   const row2Stories = useMemo(() => FEATURED_STORIES.slice(7, 12), []);
@@ -195,22 +229,6 @@ export default function ClientStoriesWall() {
     setSelectedStoryId(FEATURED_STORIES[nextIdx].id);
   }, [activeIndex]);
 
-  // 10-Second Idle Autoplay
-  useEffect(() => {
-    if (isUserInteracted) return;
-
-    const interval = setInterval(() => {
-      setSelectedStoryId((current) => {
-        if (!current) return FEATURED_STORIES[0].id;
-        const currentIdx = FEATURED_STORIES.findIndex((s) => s.id === current);
-        const nextIdx = (currentIdx + 1) % FEATURED_STORIES.length;
-        return FEATURED_STORIES[nextIdx].id;
-      });
-    }, 10000);
-
-    return () => clearInterval(interval);
-  }, [isUserInteracted]);
-
   // Global ESC Key Listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -229,9 +247,31 @@ export default function ClientStoriesWall() {
 
   return (
     <section
-      className="relative z-10 w-full min-h-screen bg-[#2D151F] text-[#F4F3DC] py-24 md:py-32 px-4 md:px-8 overflow-hidden select-none"
-      style={{ borderBottom: "1px solid #FFFFFF" }}
+      ref={sectionRef}
+      className="relative z-10 w-full min-h-screen bg-[#2D151F] text-[#F4F3DC] py-24 md:py-32 px-4 md:px-8 select-none"
     >
+      {/* ─── SCROLL-DRIVEN ARCHITECTURAL OVERLAY CURVE (EXTENDS UPWARD OVER TECH STACK) ─── */}
+      <div className="absolute top-0 inset-x-0 w-full overflow-hidden leading-none pointer-events-none -translate-y-[99.5%] z-20">
+        <svg
+          viewBox="0 0 1440 280"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-32 sm:h-48 md:h-64 lg:h-72 block text-[#2D151F]"
+          preserveAspectRatio="none"
+        >
+          {/* Main Filled Maroon Curve */}
+          <motion.path d={pathD} fill="currentColor" />
+
+          {/* Faint Crest Highlight Light Glide */}
+          <motion.path
+            d={pathD}
+            fill="none"
+            stroke="rgba(244,243,220,0.22)"
+            strokeWidth="1.5"
+            style={{ opacity: highlightOpacity }}
+          />
+        </svg>
+      </div>
       {/* ─── SUBTLE ATMOSPHERIC STAR DUST BACKGROUND ─── */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.03]"
@@ -245,7 +285,7 @@ export default function ClientStoriesWall() {
       <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-4 mb-8">
         <div className="flex items-center gap-3 font-label-mono text-xs uppercase tracking-widest text-[#F4F3DC]/70">
           <span className="w-2 h-2 rounded-full bg-[#C0714A] animate-pulse" />
-          <span>CLIENT STORIES // TRUSTED BY BUILDERS</span>
+          <span>ENGINEERING PARTNERSHIPS // VERIFIED OUTCOMES</span>
         </div>
 
         <h2

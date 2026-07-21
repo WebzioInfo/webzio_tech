@@ -27,7 +27,7 @@ export default function HeroSection() {
           </span>
 
           {/* Logo */}
-          <a href="#" className="hero-nav__logo" aria-label="Webzio Home">
+          <a href="/" className="hero-nav__logo" aria-label="Webzio Home">
             <Image
               src={logoImg}
               alt="Webzio International"
@@ -38,14 +38,14 @@ export default function HeroSection() {
 
           {/* Desktop Links */}
           <ul className="hero-nav__links">
-            <li><a href="#">Work</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Technology</a></li>
-            <li><a href="#">Company</a></li>
+            <li><a href="/#capabilities">Work</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/#ecosystem">Technology</a></li>
+            <li><a href="/#testimonials">Company</a></li>
           </ul>
 
           {/* Integrated CTA Pill */}
-          <a href="#" className="hero-nav__cta">
+          <a href="/#contact" className="hero-nav__cta">
             <span>Start Project</span>
             <svg className="hero-nav__cta-arrow" viewBox="0 0 16 16" fill="none">
               <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
@@ -67,12 +67,12 @@ export default function HeroSection() {
         {/* Mobile Menu Dropdown */}
         <div className={`hero-nav__mobile-menu ${mobileMenuOpen ? "hero-nav__mobile-menu--open" : ""}`}>
           <ul>
-            <li><a href="#" onClick={() => setMobileMenuOpen(false)}>Work</a></li>
-            <li><a href="#" onClick={() => setMobileMenuOpen(false)}>Services</a></li>
-            <li><a href="#" onClick={() => setMobileMenuOpen(false)}>Technology</a></li>
-            <li><a href="#" onClick={() => setMobileMenuOpen(false)}>Company</a></li>
+            <li><a href="/#capabilities" onClick={() => setMobileMenuOpen(false)}>Work</a></li>
+            <li><a href="/services" onClick={() => setMobileMenuOpen(false)}>Services</a></li>
+            <li><a href="/#ecosystem" onClick={() => setMobileMenuOpen(false)}>Technology</a></li>
+            <li><a href="/#testimonials" onClick={() => setMobileMenuOpen(false)}>Company</a></li>
           </ul>
-          <a href="#" className="hero-nav__mobile-cta" onClick={() => setMobileMenuOpen(false)}>
+          <a href="/#contact" className="hero-nav__mobile-cta" onClick={() => setMobileMenuOpen(false)}>
             Start Project
           </a>
         </div>

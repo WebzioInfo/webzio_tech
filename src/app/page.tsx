@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import EngineeringEcosystem from "@/components/EngineeringEcosystem";
-import ImpactLedger from "@/components/ImpactLedger";
 import ClientStoriesWall from "@/components/ClientStoriesWall";
 import CapabilitiesWall from "@/components/CapabilitiesWall";
 import HeroSection from "@/components/HeroSection";
@@ -250,17 +249,11 @@ export default function Home() {
         {/* 4. Webzio Engineering Ecosystem */}
         <EngineeringEcosystem />
 
-        {/* 5. Impact Ledger — Verified Engineering Archive */}
-        <ImpactLedger />
-
-        {/* 6. Living Wall of Client Stories */}
+        {/* 5. Living Wall of Client Stories */}
         <ClientStoriesWall />
 
         {/* 7. Project Entry (Invitation) */}
-        <section
-          className="bg-on-background text-primary-container py-20 md:py-48 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative z-10"
-          style={{ borderTop: "1px solid #FFFFFF" }}
-        >
+        <section className="bg-on-background text-primary-container py-20 md:py-48 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative z-10">
           {/* Floating Background Text */}
           <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none opacity-[0.02]">
             <span className="font-display-hero text-[26vw] md:text-[22vw] whitespace-nowrap">
