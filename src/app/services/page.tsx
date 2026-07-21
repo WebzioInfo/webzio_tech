@@ -5,21 +5,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useScroll, useVelocity, MotionValue } from "framer-motion";
 import Lenis from "lenis";
+import InternalNavbar from "@/components/InternalNavbar";
 import logoImg from "../../../public/webzio-logo.png";
 import "@/components/HeroSection.css";
 
 /* ─────────────────────────────────────────────────────────────
-   WEBZIO SERVICES 2.0 — HIGH-EXPRACTION "FLOWER BLOOM" ENGINE
+   WEBZIO SERVICES 2.0 — HIGH-EXPRESSION "FLOWER BLOOM" ENGINE
    
    Aesthetics: Apple Vision Pro, Linear.app, VisionOS, Nothing.tech, Stripe Sessions, Awwwards.
    Palette: Drafting Cream (#F4F1EA), Deep Maroon (#2D151F), CAD Rust (#C0714A).
    
-   Mobile Apple Wallet Architecture:
-   - Mobile Breakpoint: max-width: 767px (lg:hidden grid fallback replaced with premium wallet deck).
-   - Apple Wallet Card Deck: Sticky pile layout where cards stack with calculated vertical offsets (top: 120px + index * 28px).
-   - Scroll-Driven Compression: cards compress and scale subtly (0.95 -> 1.0) and straighten rotation (±2° -> ±0.5°) as they move up.
-   - Reduced mobile Hero: Heading 52px, line-height 0.95, description 18px leading 1.7 max-width 320px, 48px spacing below hero.
-   - 100% Preserved: Desktop (768px+) scatter composition, GPU flower bloom, hover animations, and card layouts are completely untouched.
+   Internal Page Dynamic Island Architecture:
+   - Dedicated floating Dynamic Island navigation (<InternalNavbar />) for all internal pages.
+   - Deep Maroon body (#2D151F), cream CTA button, subtle backdrop blur, and large border radius pill layout.
+   - Smooth entrance spring animation (opacity: 0 -> 1, translateY: -20px -> 0, scale: 0.96 -> 1).
+   - Scroll-reactive scale compression (1 -> 0.96) with elevated shadow on scroll down.
+   - Active page indicator tag layoutId animation.
+   - 100% Preserved: Homepage navigation remains completely untouched inside HeroSection.tsx.
    ───────────────────────────────────────────────────────────── */
 
 export interface WebzioDeskService {
@@ -43,6 +45,9 @@ export interface WebzioDeskService {
   bloomX: number;
   bloomY: number;
   bloomRotate: number;
+  fanX: number;
+  fanY: number;
+  fanRotate: number;
   iconType: "ai" | "cloud" | "backend" | "mobile" | "commerce" | "automation" | "erp" | "brand";
 }
 
@@ -75,6 +80,9 @@ const DESK_SERVICES: WebzioDeskService[] = [
     bloomX: -36,
     bloomY: -44,
     bloomRotate: -0.8,
+    fanX: -26,
+    fanY: -30,
+    fanRotate: -1.2,
     iconType: "ai",
   },
   {
@@ -105,6 +113,9 @@ const DESK_SERVICES: WebzioDeskService[] = [
     bloomX: 32,
     bloomY: -40,
     bloomRotate: 0.9,
+    fanX: 24,
+    fanY: -28,
+    fanRotate: 1.0,
     iconType: "cloud",
   },
   {
@@ -135,6 +146,9 @@ const DESK_SERVICES: WebzioDeskService[] = [
     bloomX: -46,
     bloomY: -16,
     bloomRotate: -0.7,
+    fanX: -32,
+    fanY: -10,
+    fanRotate: -0.8,
     iconType: "backend",
   },
   {
@@ -165,6 +179,9 @@ const DESK_SERVICES: WebzioDeskService[] = [
     bloomX: -16,
     bloomY: -32,
     bloomRotate: 0.6,
+    fanX: -8,
+    fanY: -32,
+    fanRotate: 0.6,
     iconType: "mobile",
   },
   {
@@ -195,6 +212,9 @@ const DESK_SERVICES: WebzioDeskService[] = [
     bloomX: 42,
     bloomY: -20,
     bloomRotate: -0.9,
+    fanX: 30,
+    fanY: -12,
+    fanRotate: -0.9,
     iconType: "erp",
   },
   {
@@ -225,6 +245,9 @@ const DESK_SERVICES: WebzioDeskService[] = [
     bloomX: -38,
     bloomY: 36,
     bloomRotate: 0.8,
+    fanX: -24,
+    fanY: 26,
+    fanRotate: 0.7,
     iconType: "automation",
   },
   {
@@ -255,6 +278,9 @@ const DESK_SERVICES: WebzioDeskService[] = [
     bloomX: -4,
     bloomY: 38,
     bloomRotate: -0.6,
+    fanX: -4,
+    fanY: 30,
+    fanRotate: -0.7,
     iconType: "brand",
   },
   {
@@ -285,6 +311,9 @@ const DESK_SERVICES: WebzioDeskService[] = [
     bloomX: 38,
     bloomY: 32,
     bloomRotate: 0.8,
+    fanX: 26,
+    fanY: 24,
+    fanRotate: 0.6,
     iconType: "commerce",
   },
 ];
@@ -487,90 +516,94 @@ function DesktopServiceCard({
   );
 }
 
-/* ─── MOBILE CARD (max-width: 767px) WITH APPLE WALLET STACK EXPERIENCES ─── */
-function MobileWalletCard({
+/* ─── MOBILE CARD (max-width: 767px) WITH PREMIUM FAN STACK ─── */
+function MobileFanCard({
   service,
   index,
+  isAnySelected,
+  scrollYProgress,
   onSelect,
 }: {
   service: WebzioDeskService;
   index: number;
+  isAnySelected: boolean;
+  scrollYProgress: MotionValue<number>;
   onSelect: () => void;
 }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  
-  // Track scroll relative to the individual card viewport entry
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "start start"],
-  });
+  // Layer Depth Factor (Top layer cards bloom 100%, lower layer cards bloom 40-60%)
+  const depthFactor = 0.40 + (service.deskZIndex / 12) * 0.60;
 
-  // Scroll compression: scales card from 0.95 -> 1.0 and settles rotation angle
-  const scale = useTransform(scrollYProgress, [0.5, 0.95], [0.95, 1.0]);
-  const rotate = useTransform(scrollYProgress, [0.5, 0.95], [service.deskRotation * 0.4, service.deskRotation * 0.15]);
+  // Scroll Fan progress: Opens when scrolling down, relaxes back when scroll stops
+  const fanProgress = useTransform(scrollYProgress, [0.15, 0.5, 0.85], [0, 1, 0]);
 
-  const springScale = useSpring(scale, { stiffness: 100, damping: 24 });
-  const springRotate = useSpring(rotate, { stiffness: 100, damping: 24 });
+  // Translate vectors along custom fan offsets (20px to 35px spread)
+  const rawX = useTransform(fanProgress, [0, 1], [0, service.fanX * depthFactor]);
+  const rawY = useTransform(fanProgress, [0, 1], [0, service.fanY * depthFactor]);
+  const rawRotate = useTransform(fanProgress, [0, 1], [0, service.fanRotate]);
 
-  // Calculated top offset for overlapping Wallet Pass stacks
-  const topStickyOffset = 120 + index * 28;
+  // Spring physics for calm, heavy physical paper fanning (No bounce, no snapping)
+  const springX = useSpring(rawX, { stiffness: 90, damping: 28 });
+  const springY = useSpring(rawY, { stiffness: 90, damping: 28 });
+  const springRotate = useSpring(rawRotate, { stiffness: 90, damping: 28 });
+
+  // Stacking z-index aligns to the predefined desk hierarchy
+  const zIndex = service.deskZIndex;
+
+  // Combine resting rotations with scroll fanning rotation
+  const finalRotation = (service.deskRotation * 0.4) + springRotate.get();
 
   return (
-    <div
-      ref={containerRef}
-      className="sticky w-full"
+    <motion.div
+      onClick={onSelect}
+      animate={{
+        scale: isAnySelected ? 0.94 : 1.0,
+        opacity: isAnySelected ? 0.30 : 1.0,
+      }}
+      transition={{ type: "spring", stiffness: 260, damping: 24 }}
       style={{
-        top: `${topStickyOffset}px`,
-        zIndex: index + 1,
+        x: springX,
+        y: springY,
+        rotate: finalRotation,
+        zIndex: zIndex,
         willChange: "transform",
       }}
+      className="absolute w-[310px] rounded-3xl bg-[#FAF8F3] text-[#2D151F] border border-[#2D151F]/15 p-6 flex flex-col justify-between gap-5 cursor-pointer select-none shadow-xl"
     >
-      <motion.div
-        onClick={onSelect}
-        style={{
-          scale: springScale,
-          rotate: springRotate,
-          transformStyle: "preserve-3d",
-        }}
-        className="w-full rounded-[28px] bg-[#FAF8F3] text-[#2D151F] border border-[#2D151F]/15 p-6 flex flex-col justify-between gap-5 cursor-pointer select-none shadow-xl transition-shadow duration-300"
-      >
-        <div
-          className="absolute top-0 left-6 right-6 h-[2px] rounded-full opacity-40"
-          style={{ backgroundColor: service.accentColor }}
-        />
-        <div className="flex items-center justify-between">
-          <ServiceIcon type={service.iconType} color={service.accentColor} />
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[#2D151F]/40 font-semibold">
-            SERVICE // {service.num}
-          </span>
-        </div>
-        <div className="flex flex-col gap-1">
-          <h3 className="text-2xl font-serif font-light text-[#2D151F] tracking-tight leading-snug">
-            {service.title}
-          </h3>
-          <p className="font-mono text-[10px] text-[#C0714A] font-semibold uppercase tracking-wider">
-            {service.tagline}
-          </p>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          {service.capabilities.map((cap, idx) => (
-            <div key={idx} className="flex items-center gap-2 text-xs font-sans text-[#2D151F]/80">
-              <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: service.accentColor }} />
-              <span>{cap}</span>
-            </div>
-          ))}
-        </div>
-        <div className="flex items-center justify-between pt-2.5 border-t border-[#2D151F]/10 font-mono text-[10px] uppercase tracking-widest text-[#2D151F]/60 font-bold">
-          <span>EXPLORE SERVICE</span>
-          <span className="text-[#C0714A]">INSPECT →</span>
-        </div>
-      </motion.div>
-    </div>
+      <div
+        className="absolute top-0 left-6 right-6 h-[2px] rounded-full opacity-40"
+        style={{ backgroundColor: service.accentColor }}
+      />
+      <div className="flex items-center justify-between">
+        <ServiceIcon type={service.iconType} color={service.accentColor} />
+        <span className="font-mono text-[10px] uppercase tracking-widest text-[#2D151F]/40 font-semibold">
+          SERVICE // {service.num}
+        </span>
+      </div>
+      <div className="flex flex-col gap-1">
+        <h3 className="text-2xl font-serif font-light text-[#2D151F] tracking-tight leading-snug">
+          {service.title}
+        </h3>
+        <p className="font-mono text-[10px] text-[#C0714A] font-semibold uppercase tracking-wider">
+          {service.tagline}
+        </p>
+      </div>
+      <div className="flex flex-col gap-1.5">
+        {service.capabilities.map((cap, idx) => (
+          <div key={idx} className="flex items-center gap-2 text-xs font-sans text-[#2D151F]/80">
+            <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: service.accentColor }} />
+            <span>{cap}</span>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center justify-between pt-2.5 border-t border-[#2D151F]/10 font-mono text-[10px] uppercase tracking-widest text-[#2D151F]/60 font-bold">
+        <span>EXPLORE SERVICE</span>
+        <span className="text-[#C0714A]">INSPECT →</span>
+      </div>
+    </motion.div>
   );
 }
 
 export default function ServicesPage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<WebzioDeskService | null>(null);
   
   const stageRef = useRef<HTMLDivElement>(null);
@@ -616,68 +649,16 @@ export default function ServicesPage() {
       
       {/* Microscopic Registration Overlay */}
       <div className="fixed inset-0 pointer-events-none z-0 select-none opacity-[0.03]">
-        <span className="absolute top-6 left-6 font-mono text-[10px] text-[#2D151F]">+ HIGH EXPRESSION BLOOM ENGINE</span>
+        <span className="absolute top-6 left-6 font-mono text-[10px] text-[#2D151F]">++ HIGH EXPRESSION BLOOM ENGINE</span>
         <span className="absolute top-6 right-6 font-mono text-[10px] text-[#2D151F]">SPEC-2026 +</span>
         <span className="absolute bottom-6 left-6 font-mono text-[10px] text-[#2D151F]">SCALE 1:1 +</span>
       </div>
 
-      {/* ─── Notch Navigation ─── */}
-      <nav className="hero-nav fixed top-0 inset-x-0 z-50">
-        <div className="hero-nav__notch">
-          <span className="hero-nav__fillet hero-nav__fillet--left" aria-hidden="true">
-            <svg viewBox="0 0 25 25" width="25" height="25" className="hero-nav__fillet-svg" shapeRendering="geometricPrecision">
-              <path d="M 25 0 L 25 25 C 25 11.2 13.8 0 0 0 Z" fill="#2D151F" />
-            </svg>
-          </span>
-          <span className="hero-nav__fillet hero-nav__fillet--right" aria-hidden="true">
-            <svg viewBox="0 0 25 25" width="25" height="25" className="hero-nav__fillet-svg" shapeRendering="geometricPrecision">
-              <path d="M 0 0 L 0 25 C 0 11.2 11.2 0 25 0 Z" fill="#2D151F" />
-            </svg>
-          </span>
-
-          <Link href="/" className="hero-nav__logo" aria-label="Webzio Home">
-            <Image src={logoImg} alt="Webzio International" priority className="hero-nav__logo-img" />
-          </Link>
-
-          <ul className="hero-nav__links">
-            <li><Link href="/#capabilities">Work</Link></li>
-            <li><Link href="/services" className="text-[#C0714A]">Services</Link></li>
-            <li><Link href="/#ecosystem">Technology</Link></li>
-            <li><Link href="/#testimonials">Company</Link></li>
-          </ul>
-
-          <Link href="/#contact" className="hero-nav__cta">
-            <span>Start Project</span>
-            <svg className="hero-nav__cta-arrow" viewBox="0 0 16 16" fill="none">
-              <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
-
-          <button
-            className={`hero-nav__hamburger ${mobileMenuOpen ? "hero-nav__hamburger--open" : ""}`}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            <span />
-            <span />
-          </button>
-        </div>
-
-        <div className={`hero-nav__mobile-menu ${mobileMenuOpen ? "hero-nav__mobile-menu--open" : ""}`}>
-          <ul>
-            <li><Link href="/#capabilities" onClick={() => setMobileMenuOpen(false)}>Work</Link></li>
-            <li><Link href="/services" onClick={() => setMobileMenuOpen(false)}>Services</Link></li>
-            <li><Link href="/#ecosystem" onClick={() => setMobileMenuOpen(false)}>Technology</Link></li>
-            <li><Link href="/#testimonials" onClick={() => setMobileMenuOpen(false)}>Company</Link></li>
-          </ul>
-          <Link href="/#contact" className="hero-nav__mobile-cta" onClick={() => setMobileMenuOpen(false)}>
-            Start Project
-          </Link>
-        </div>
-      </nav>
+      {/* ─── Dedicated Internal Floating Dynamic Island Navigation ─── */}
+      <InternalNavbar />
 
       {/* ─── INTRO HERO HEADER ─── */}
-      <section className="relative z-10 pt-36 md:pt-44 pb-8 px-6 sm:px-12 max-w-6xl mx-auto flex flex-col gap-5 text-center items-center">
+      <section className="relative z-10 pt-36 md:pt-44 pb-4 sm:pb-8 px-6 sm:px-12 max-w-6xl mx-auto flex flex-col gap-5 text-center items-center">
         <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.25em] text-[#C0714A] font-semibold">
           <span className="w-2.5 h-2.5 bg-[#C0714A] rounded-full animate-pulse" />
           <span>HANDCRAFTED DRAFTING DESK // 8 SERVICES</span>
@@ -696,8 +677,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ─── CARD STAGES ─── */}
-      {/* Spacer between Hero and Cards is 48px on mobile */}
-      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 pt-12 sm:pt-4">
+      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 pt-3 sm:pt-4">
         
         {/* Desktop / Tablet Absolute Stage (768px+) */}
         <div ref={stageRef} className="hidden md:block relative h-[760px] w-full">
@@ -721,13 +701,15 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        {/* Mobile Apple Wallet Stack Stage (max-width: 767px) */}
-        <div className="md:hidden flex flex-col gap-28 px-4 relative max-w-sm mx-auto">
+        {/* Mobile Premium Fan Stack Stage (max-width: 767px) */}
+        <div className="md:hidden relative h-[520px] w-full max-w-[340px] mx-auto flex items-center justify-center pt-8">
           {DESK_SERVICES.map((service, index) => (
-            <MobileWalletCard
+            <MobileFanCard
               key={service.id}
               service={service}
               index={index}
+              isAnySelected={selectedService !== null}
+              scrollYProgress={scrollYProgress}
               onSelect={() => setSelectedService(service)}
             />
           ))}
@@ -800,7 +782,7 @@ export default function ServicesPage() {
 
                 {/* What We Deliver - Clean 2-Column Checklist */}
                 <div className="flex flex-col gap-2.5 pt-1">
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#2D151F]/50 font-bold">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#2D151F]/50 font-bold">
                     WHAT WE DELIVER
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -815,7 +797,7 @@ export default function ServicesPage() {
 
                 {/* Perfect For */}
                 <div className="flex flex-col gap-1 pt-1">
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#2D151F]/50 font-bold">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#2D151F]/50 font-bold">
                     PERFECT FOR
                   </span>
                   <p className="text-sm sm:text-base text-[#2D151F]/80 font-sans font-light leading-relaxed">
