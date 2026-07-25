@@ -8,7 +8,11 @@ import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-
 import logoImg from "../../public/webzio-logo.png";
 import "./HeroSection.css";
 
-export default function InternalNavbar() {
+interface InternalNavbarProps {
+  active?: "work" | "about" | "services" | "contact" | string;
+}
+
+export default function InternalNavbar({ active }: InternalNavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
@@ -16,18 +20,15 @@ export default function InternalNavbar() {
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    if (latest > 30) {
-      setIsScrolled(true);
-    } else {
-      setIsScrolled(false);
-    }
+    setIsScrolled(latest > 30);
   });
 
+  // Strict External Navigation Links: Work | About | Services | Contact
   const navLinks = [
-    { label: "Work", href: "/#capabilities" },
-    { label: "Services", href: "/services" },
-    { label: "Technology", href: "/#ecosystem" },
-    { label: "Company", href: "/#testimonials" },
+    { id: "work", label: "Work", href: "/work" },
+    { id: "about", label: "About", href: "/about" },
+    { id: "services", label: "Services", href: "/services" },
+    { id: "contact", label: "Contact", href: "/contact" },
   ];
 
   return (
@@ -51,7 +52,7 @@ export default function InternalNavbar() {
             : "shadow-xl shadow-[#2D151F]/25 bg-[#2D151F]"
         }`}
       >
-        {/* Exact Homepage Webzio Logo Asset */}
+        {/* Webzio Logo */}
         <Link href="/" className="hero-nav__logo" aria-label="Webzio Home">
           <Image
             src={logoImg}
@@ -61,20 +62,23 @@ export default function InternalNavbar() {
           />
         </Link>
 
-        {/* Exact Homepage Navigation Links & Typography */}
+        {/* External Pages Desktop Links: Work | About | Services | Contact */}
         <ul className="hero-nav__links hidden md:flex items-center gap-8">
           {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isLinkActive = active
+              ? active === link.id
+              : (pathname === link.href || (link.href !== "/" && pathname?.startsWith(link.href)));
+
             return (
-              <li key={link.label} className="relative">
+              <li key={link.id} className="relative">
                 <Link
                   href={link.href}
                   className={`transition-colors duration-200 block py-1.5 px-3 rounded-full ${
-                    isActive ? "!color-[#F4F3DC] font-semibold" : ""
+                    isLinkActive ? "!text-[#F4F3DC] font-semibold" : ""
                   }`}
                 >
                   {link.label}
-                  {isActive && (
+                  {isLinkActive && (
                     <motion.span
                       layoutId="activePill"
                       className="absolute inset-0 rounded-full bg-[#FAF8F3]/15 border border-[#FAF8F3]/20 -z-10"
@@ -87,12 +91,18 @@ export default function InternalNavbar() {
           })}
         </ul>
 
-        {/* Exact Homepage CTA Button Pill */}
+        {/* CTA Button Pill: Start Project */}
         <div className="hidden md:block shrink-0">
           <Link href="/#contact" className="hero-nav__cta">
             <span>Start Project</span>
             <svg className="hero-nav__cta-arrow" viewBox="0 0 16 16" fill="none">
-              <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M3.5 8h9M9 4.5L12.5 8 9 11.5"
+                stroke="currentColor"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </Link>
         </div>
@@ -101,13 +111,14 @@ export default function InternalNavbar() {
         <button
           className={`hero-nav__hamburger md:hidden ${mobileMenuOpen ? "hero-nav__hamburger--open" : ""}`}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle Menu"
+          aria-label="Toggle menu"
+          aria-expanded={mobileMenuOpen}
         >
           <span />
           <span />
         </button>
 
-        {/* Mobile Dynamic Island Expanded Dropdown Menu */}
+        {/* Mobile Menu Dropdown */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -119,14 +130,17 @@ export default function InternalNavbar() {
             >
               <ul className="flex flex-col gap-2">
                 {navLinks.map((link) => {
-                  const isActive = pathname === link.href;
+                  const isLinkActive = active
+                    ? active === link.id
+                    : (pathname === link.href || (link.href !== "/" && pathname?.startsWith(link.href)));
+
                   return (
-                    <li key={link.label}>
+                    <li key={link.id}>
                       <Link
                         href={link.href}
                         onClick={() => setMobileMenuOpen(false)}
                         className={`block px-4 py-2.5 rounded-2xl font-mono text-xs uppercase tracking-widest transition-colors ${
-                          isActive
+                          isLinkActive
                             ? "bg-[#FAF8F3]/15 text-[#FAF8F3] font-bold"
                             : "text-[#FAF8F3]/80 hover:bg-[#FAF8F3]/10 hover:text-[#FAF8F3]"
                         }`}
@@ -137,6 +151,7 @@ export default function InternalNavbar() {
                   );
                 })}
               </ul>
+
               <Link
                 href="/#contact"
                 onClick={() => setMobileMenuOpen(false)}
@@ -144,7 +159,13 @@ export default function InternalNavbar() {
               >
                 <span>Start Project</span>
                 <svg className="hero-nav__cta-arrow" viewBox="0 0 16 16" fill="none">
-                  <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M3.5 8h9M9 4.5L12.5 8 9 11.5"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </Link>
             </motion.div>

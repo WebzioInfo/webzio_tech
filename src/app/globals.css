@@ -442,3 +442,72 @@ html.lenis body {
   animation: logo-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   animation-delay: 200ms;
 }
+
+/* ─── Work Showcase 3D Perspective & Motion Engine ─── */
+.perspective-1200 {
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+}
+
+.perspective-1500 {
+  perspective: 1500px;
+  perspective-origin: 50% 50%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.swipe-card-glow {
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7), 0 0 60px 0 rgba(192, 113, 74, 0.25);
+}
+
+.side-panel-blur {
+  filter: blur(6px) brightness(0.55);
+}
+
+.active-panel-sharp {
+  filter: blur(0px) brightness(1);
+}
+
+.swipe-card-border-glow {
+  position: relative;
+}
+
+.swipe-card-border-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(250, 248, 243, 0.4), rgba(192, 113, 74, 0.3), rgba(45, 21, 31, 0.1));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.5deg); }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.animate-shimmer {
+  animation: shimmer-sweep 2.5s ease-in-out infinite;
+}
+
+

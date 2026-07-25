@@ -29,11 +29,11 @@ export default function Navbar() {
           <Image src={logoImg} alt="Webzio International" priority className="hero-nav__logo-img" />
         </Link>
 
-        {/* Desktop Links */}
+        {/* Homepage Desktop Links */}
         <ul className="hero-nav__links">
-          <li><Link href="/#capabilities">Work</Link></li>
+          <li><Link href="/work">Work</Link></li>
           <li><Link href="/services">Services</Link></li>
-          <li><Link href="/#ecosystem">Technology</Link></li>
+          <li><Link href="/about">About</Link></li>
           <li><Link href="/#testimonials">Company</Link></li>
         </ul>
 
@@ -60,7 +60,7 @@ export default function Navbar() {
       {/* Mobile Menu Dropdown */}
       <div className={`hero-nav__mobile-menu ${mobileMenuOpen ? "hero-nav__mobile-menu--open" : ""}`}>
         <ul>
-          <li><Link href="/#capabilities" onClick={() => setMobileMenuOpen(false)}>Work</Link></li>
+          <li><Link href="/work" onClick={() => setMobileMenuOpen(false)}>Work</Link></li>
           <li><Link href="/services" onClick={() => setMobileMenuOpen(false)}>Services</Link></li>
           <li><Link href="/#ecosystem" onClick={() => setMobileMenuOpen(false)}>Technology</Link></li>
           <li><Link href="/#testimonials" onClick={() => setMobileMenuOpen(false)}>Company</Link></li>
