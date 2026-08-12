@@ -229,7 +229,8 @@
   background-color: #2D151F;
   padding: 16px;
   box-sizing: border-box;
-  overflow: visible; /* Prevents creation of internal scroll containers */
+  overflow: visible;
+  /* Prevents creation of internal scroll containers */
 }
 
 /* ─── Hero Framed Canvas ─── */
@@ -245,7 +246,8 @@
   align-items: center;
   padding: 60px 32px 48px 32px;
   box-sizing: border-box;
-  overflow: visible; /* Complete removal of internal scrollbar at source */
+  overflow: visible;
+  /* Complete removal of internal scrollbar at source */
 }
 
 /* Faint Subtle Background Grid Lines */
@@ -485,6 +487,7 @@
     opacity: 0;
     transform: translateY(14px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -496,6 +499,7 @@
     opacity: 0;
     transform: translateY(14px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -507,6 +511,7 @@
     opacity: 0;
     transform: translateY(-16px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -542,7 +547,7 @@
 /* EDITORIAL MOBILE HERO CONTENT RECOMPOSITION (< 767px) — Desktop >= 1024px 100% untouched */
 @media (max-width: 767px) {
   .hero-nav[data-variant="home"] {
-    position: fixed !important;
+    position: absolute !important;
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
@@ -557,10 +562,10 @@
 
   .hero-nav[data-variant="home"] .hero-nav__notch {
     height: 56px !important;
-    gap: 12px !important;
+    gap: 0px !important;
     padding: 8px 16px 8px 20px !important;
     border-radius: 0 0 22px 22px !important;
-    width: 100% !important;
+    width: 70% !important;
     justify-content: space-between !important;
     box-sizing: border-box !important;
     pointer-events: auto !important;
@@ -610,7 +615,8 @@
   }
 
   .hero {
-    padding: 92px 18px 40px 18px !important; /* Visible 24px+ cream gap below maroon notch navbar */
+    padding: 92px 18px 40px 18px !important;
+    /* Visible 24px+ cream gap below maroon notch navbar */
     min-height: calc(100svh - 16px) !important;
     min-height: calc(100dvh - 16px) !important;
     border-radius: 18px;
@@ -657,7 +663,8 @@
     justify-content: center !important;
     width: 100% !important;
     max-width: 100% !important;
-    margin-bottom: 16px !important; /* Intentional editorial gap between rows */
+    margin-bottom: 16px !important;
+    /* Intentional editorial gap between rows */
     gap: 0.2em 0.26em !important;
     box-sizing: border-box !important;
   }
@@ -752,6 +759,7 @@
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
+
   .hero__word,
   .hero__inline-cluster,
   .hero__arrow-inline-group,
