@@ -223,13 +223,13 @@ export default function ClientStoriesWall() {
   // Lock background & Lenis scrolling when testimonial modal is active
   useEffect(() => {
     if (activeStory) {
-      if (typeof window !== "undefined" && (window as any).lenis) {
+      if (typeof window !== "undefined" && typeof (window as any).lenis?.stop === "function") {
         (window as any).lenis.stop();
       }
       document.body.style.overflow = "hidden";
       document.documentElement.style.overflow = "hidden";
     } else {
-      if (typeof window !== "undefined" && (window as any).lenis) {
+      if (typeof window !== "undefined" && typeof (window as any).lenis?.start === "function") {
         (window as any).lenis.start();
       }
       document.body.style.overflow = "";
@@ -237,7 +237,7 @@ export default function ClientStoriesWall() {
     }
 
     return () => {
-      if (typeof window !== "undefined" && (window as any).lenis) {
+      if (typeof window !== "undefined" && typeof (window as any).lenis?.start === "function") {
         (window as any).lenis.start();
       }
       document.body.style.overflow = "";
