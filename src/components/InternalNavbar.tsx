@@ -32,7 +32,7 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
   ];
 
   return (
-    <div className="fixed top-5 sm:top-6 inset-x-0 z-50 pointer-events-none flex justify-center px-4 sm:px-6">
+    <div className="fixed top-[max(8px,env(safe-area-inset-top))] sm:top-6 inset-x-0 z-50 pointer-events-none flex justify-center px-4 sm:px-6">
       <motion.div
         initial={{ opacity: 0, y: -20, scale: 0.96 }}
         animate={{
@@ -46,7 +46,7 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
           damping: 24,
           mass: 0.8,
         }}
-        className={`pointer-events-auto relative w-full max-w-[860px] bg-[#2D151F] text-[#FAF8F3] rounded-full border border-[#FAF8F3]/15 px-4 sm:px-8 py-2.5 flex items-center justify-between transition-all duration-300 backdrop-blur-xl ${
+        className={`pointer-events-auto relative w-[calc(100vw-32px)] max-w-[390px] md:w-full md:max-w-[860px] h-[56px] md:h-auto bg-[#2D151F] text-[#FAF8F3] rounded-full border border-[#FAF8F3]/15 px-5 md:px-8 py-2.5 flex items-center justify-between transition-all duration-300 backdrop-blur-xl ${
           isScrolled
             ? "shadow-2xl shadow-[#2D151F]/45 bg-[#2D151F]/95 border-[#FAF8F3]/25"
             : "shadow-xl shadow-[#2D151F]/25 bg-[#2D151F]"

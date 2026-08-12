@@ -10,17 +10,17 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <nav className="hero-nav">
+    <nav className="hero-nav" data-variant="home">
       <div className="hero-nav__notch">
         {/* Smooth Continuous Transition Fillets */}
         <span className="hero-nav__fillet hero-nav__fillet--left" aria-hidden="true">
-          <svg viewBox="0 0 25 25" width="25" height="25" className="hero-nav__fillet-svg" shapeRendering="geometricPrecision">
-            <path d="M 25 0 L 25 25 C 25 11.2 13.8 0 0 0 Z" fill="#2D151F" />
+          <svg viewBox="0 0 52 30" width="52" height="30" className="hero-nav__fillet-svg" shapeRendering="geometricPrecision">
+            <path d="M 52 0 L 52 30 C 52 14 26 0 0 0 Z" fill="#2D151F" />
           </svg>
         </span>
         <span className="hero-nav__fillet hero-nav__fillet--right" aria-hidden="true">
-          <svg viewBox="0 0 25 25" width="25" height="25" className="hero-nav__fillet-svg" shapeRendering="geometricPrecision">
-            <path d="M 0 0 L 0 25 C 0 11.2 11.2 0 25 0 Z" fill="#2D151F" />
+          <svg viewBox="0 0 52 30" width="52" height="30" className="hero-nav__fillet-svg" shapeRendering="geometricPrecision">
+            <path d="M 0 0 L 0 30 C 0 14 26 0 52 0 Z" fill="#2D151F" />
           </svg>
         </span>
 
