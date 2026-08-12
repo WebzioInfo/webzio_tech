@@ -187,7 +187,7 @@ export default function Home() {
 
       <main className="bg-[#2D151F]">
         {/* 2. Manifesto Section — Direct Continuation of Hero (#2D151F Continuous Canvas) */}
-        <section ref={manifestoRef} className="py-20 md:py-36 px-margin-mobile md:px-margin-desktop bg-[#2D151F] text-[#F5F1E8] relative overflow-hidden">
+        <section ref={manifestoRef} className="pt-10 pb-20 md:py-36 px-margin-mobile md:px-margin-desktop bg-[#2D151F] text-[#F5F1E8] relative overflow-hidden">
           {/* Subtle architectural hairline divider */}
           <div className="w-full h-px bg-[#F5F1E8]/10 mb-16 md:mb-28" aria-hidden="true" />
 

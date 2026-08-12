@@ -44,7 +44,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F1EA] text-[#2D151F] selection:bg-[#2D151F] selection:text-[#F4F1EA] font-inter overflow-x-hidden">
+    <div className="min-h-screen bg-[#F4F3DC] text-[#2D151F] selection:bg-[#2D151F] selection:text-[#F4F3DC] font-inter overflow-x-hidden">
       {/* Reused Webzio Dynamic Island Navigation */}
       <InternalNavbar active="contact" />
 

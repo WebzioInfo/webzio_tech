@@ -645,7 +645,7 @@ export default function ServicesPage() {
   }, []);
 
   return (
-    <div className="bg-[#F4F1EA] text-[#2D151F] selection:bg-[#2D151F] selection:text-[#F4F1EA] relative min-h-screen overflow-x-hidden">
+    <div className="bg-[#F4F3DC] text-[#2D151F] selection:bg-[#2D151F] selection:text-[#F4F3DC] relative min-h-screen overflow-x-hidden">
 
       {/* Microscopic Registration Overlay */}
       <div className="fixed inset-0 pointer-events-none z-0 select-none opacity-[0.03]">

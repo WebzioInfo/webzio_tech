@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 export default function DocHero() {
   return (
-    <section className="relative w-full bg-[#FFFFFF] text-[#2D151F] pt-32 sm:pt-40 pb-16 px-margin-mobile md:px-margin-desktop">
+    <section className="relative w-full bg-[#F4F3DC] text-[#2D151F] pt-32 sm:pt-40 pb-16 px-margin-mobile md:px-margin-desktop">
       <div className="max-w-4xl mx-auto flex flex-col gap-6">
         
         {/* Small Mono Label */}

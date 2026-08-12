@@ -205,7 +205,7 @@ export default function ImpactLedger() {
   }, [activeRecordIndex]);
 
   return (
-    <section className="relative w-full min-h-screen bg-[#F2EEE4] text-[#2D151F] py-24 md:py-36 px-margin-mobile md:px-margin-desktop overflow-hidden border-b-3 border-[#2D151F]">
+    <section className="relative w-full min-h-screen bg-[#F4F3DC] text-[#2D151F] py-24 md:py-36 px-margin-mobile md:px-margin-desktop overflow-hidden border-b-3 border-[#2D151F]">
       
       {/* ─── Architectural Hairline Grid & Noise Background ─── */}
       <div

@@ -33,7 +33,7 @@ export default function CapabilitiesWall() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-screen bg-[#F2EEE4] text-[#2D151F] overflow-hidden border-b-3 border-[#2D151F]"
+      className="relative w-full h-screen bg-[#F4F3DC] text-[#2D151F] overflow-hidden border-b-3 border-[#2D151F]"
     >
       <style>{`
         @import url('https://api.fontshare.com/v2/css?f[]=satoshi@700,800,900&display=swap');

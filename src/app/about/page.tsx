@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#2D151F] selection:bg-[#2D151F] selection:text-[#FAF8F3] font-inter overflow-x-hidden">
+    <div className="min-h-screen bg-[#F4F3DC] text-[#2D151F] selection:bg-[#2D151F] selection:text-[#FAF8F3] font-inter overflow-x-hidden">
       {/* Dynamic Island Floating Pill Navigation */}
       <InternalNavbar active="about" />
 

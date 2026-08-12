@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 export default function DocPhilosophy() {
   return (
-    <section className="relative w-full bg-[#FFFFFF] text-[#2D151F] py-16 px-margin-mobile md:px-margin-desktop border-t border-[#2D151F]/10">
+    <section className="relative w-full bg-[#F4F3DC] text-[#2D151F] py-16 px-margin-mobile md:px-margin-desktop border-t border-[#2D151F]/10">
       <div className="max-w-4xl mx-auto flex flex-col gap-10">
         
         {/* Large Section Title */}
