@@ -280,7 +280,7 @@ export default function ClientStoriesWall() {
 
       {/* ─── SCALED HORIZONTAL GALLERY FOR ALL SCREEN SIZES (FLOATING AVATARS) ─── */}
       <div className="relative z-10 max-w-6xl mx-auto mt-6 sm:mt-8 md:mt-12 flex flex-col gap-4 sm:gap-5 items-center justify-center w-full">
-        
+
         {/* ROW 1 (7 AVATARS) */}
         <div className="relative w-full flex items-center justify-center">
           <motion.div
@@ -313,21 +313,19 @@ export default function ClientStoriesWall() {
                         ? { y: { duration: 3, ease: "easeInOut", repeat: Infinity } }
                         : { type: "spring", stiffness: 240, damping: 22 }
                     }
-                    className={`relative w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 shadow-md ${
-                      isSelected
+                    className={`relative w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 shadow-md ${isSelected
                         ? "border-[#F4F3DC] shadow-2xl shadow-[#F4F3DC]/40 z-30"
                         : isHovered
-                        ? "border-[#F4F3DC]/80 shadow-xl shadow-black/60 z-20"
-                        : "border-[#F4F3DC]/30 shadow-lg shadow-black/40 z-10"
-                    }`}
+                          ? "border-[#F4F3DC]/80 shadow-xl shadow-black/60 z-20"
+                          : "border-[#F4F3DC]/30 shadow-lg shadow-black/40 z-10"
+                      }`}
                   >
                     <Image
                       src={story.personAvatar}
                       alt={story.clientName}
                       fill
-                      className={`object-cover transition-all duration-500 ${
-                        isSelected || isHovered ? "grayscale-0" : "grayscale opacity-85"
-                      }`}
+                      className={`object-cover transition-all duration-500 ${isSelected || isHovered ? "grayscale-0" : "grayscale opacity-85"
+                        }`}
                       sizes="(max-width: 768px) 40px, 80px"
                     />
                   </motion.button>
@@ -386,21 +384,19 @@ export default function ClientStoriesWall() {
                         ? { y: { duration: 3, ease: "easeInOut", repeat: Infinity } }
                         : { type: "spring", stiffness: 240, damping: 22 }
                     }
-                    className={`relative w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 shadow-md ${
-                      isSelected
+                    className={`relative w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 shadow-md ${isSelected
                         ? "border-[#F4F3DC] shadow-2xl shadow-[#F4F3DC]/40 z-30"
                         : isHovered
-                        ? "border-[#F4F3DC]/80 shadow-xl shadow-black/60 z-20"
-                        : "border-[#F4F3DC]/30 shadow-lg shadow-black/40 z-10"
-                    }`}
+                          ? "border-[#F4F3DC]/80 shadow-xl shadow-black/60 z-20"
+                          : "border-[#F4F3DC]/30 shadow-lg shadow-black/40 z-10"
+                      }`}
                   >
                     <Image
                       src={story.personAvatar}
                       alt={story.clientName}
                       fill
-                      className={`object-cover transition-all duration-500 ${
-                        isSelected || isHovered ? "grayscale-0" : "grayscale opacity-85"
-                      }`}
+                      className={`object-cover transition-all duration-500 ${isSelected || isHovered ? "grayscale-0" : "grayscale opacity-85"
+                        }`}
                       sizes="(max-width: 768px) 40px, 80px"
                     />
                   </motion.button>
@@ -433,7 +429,7 @@ export default function ClientStoriesWall() {
       <AnimatePresence>
         {activeStory && (
           <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 md:p-8 select-none font-sans">
-            
+
             {/* BACKDROP BLUR & DARK MAROON VIGNETTE OVERLAY */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -452,7 +448,7 @@ export default function ClientStoriesWall() {
               onClick={() => handleSelectStory(null)}
               className="relative z-10 w-full max-w-[750px] mx-auto text-center flex flex-col items-center gap-8 md:gap-10 cursor-pointer pt-6"
             >
-              
+
               {/* 1. LARGE CENTERED PROFILE IMAGE */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.75, y: -20 }}

@@ -351,16 +351,16 @@ export default function EngineeringEcosystem() {
           <div className="flex items-center justify-between font-label-mono text-xs uppercase tracking-widest text-[#2D151F]/70 font-semibold">
             <div className="flex items-center gap-3">
               <span className="w-2.5 h-2.5 rounded-full bg-[#C0714A] animate-pulse" />
-              <span>WEBZIO / OS — STACK INTELLIGENCE</span>
+              <span>WEBZIO STACK</span>
             </div>
-            <span>STABLE ENGINE V.2026</span>
+
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
             <div className="md:col-span-8">
               <h2
-                className="font-headline-lg text-4xl sm:text-6xl md:text-7xl lg:text-[88px] font-black uppercase tracking-tighter leading-none text-[#2D151F]"
-                style={{ fontFamily: "'General Sans', 'Geist', 'Satoshi', sans-serif" }}
+                className="text-4xl sm:text-6xl md:text-7xl lg:text-[88px] font-semibold uppercase leading-none text-[#2D151F]"
+                style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, letterSpacing: "-0.045em" }}
               >
                 ENGINEERING
                 <br />
@@ -378,14 +378,14 @@ export default function EngineeringEcosystem() {
         </div>
 
         {/* ─── Swiss Minimalist Category Filter Pills ─── */}
-        <div className="flex flex-wrap items-center gap-2.5 md:gap-3">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 md:gap-3">
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.value;
             return (
               <button
                 key={cat.value}
                 onClick={() => setSelectedCategory(cat.value)}
-                className={`relative px-4 py-2 rounded-full font-label-mono text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer select-none border ${isActive
+                className={`relative px-2.5 py-1 sm:px-4 sm:py-2 rounded-full font-label-mono text-[10px] sm:text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer select-none border ${isActive
                   ? "bg-[#2D151F] text-[#F2EEE4] border-[#2D151F] shadow-sm"
                   : "bg-transparent text-[#2D151F]/70 border-[#2D151F]/20 hover:border-[#2D151F] hover:text-[#2D151F]"
                   }`}
@@ -432,10 +432,10 @@ export default function EngineeringEcosystem() {
             ))}
           </svg>
 
-          {/* ─── Module Grid Composition ─── */}
+          {/* ─── Module Grid Composition (3 Columns on Mobile, 6 Columns on Desktop) ─── */}
           <motion.div
             layout
-            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 md:gap-4 z-10 relative"
+            className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3.5 md:gap-4 z-10 relative"
           >
             <AnimatePresence mode="popLayout">
               {filteredModules.map((module, i) => {
@@ -461,7 +461,7 @@ export default function EngineeringEcosystem() {
                     }}
                     onMouseEnter={() => setHoveredId(module.id)}
                     onMouseLeave={() => setHoveredId(null)}
-                    className={`group relative p-4 md:p-5 rounded-xl border transition-all duration-300 cursor-pointer flex flex-col justify-between h-36 md:h-40 select-none ${isHovered
+                    className={`group relative p-2.5 sm:p-4 md:p-5 rounded-lg sm:rounded-xl border transition-all duration-300 cursor-pointer flex flex-col justify-between h-28 sm:h-36 md:h-40 select-none ${isHovered
                       ? "bg-white border-[#2D151F] shadow-xl z-30"
                       : isDependencyHighlighted
                         ? "bg-[#2D151F]/10 border-[#C0714A] z-20"
@@ -472,7 +472,7 @@ export default function EngineeringEcosystem() {
                     <div className="flex items-start justify-between">
                       {/* Monochrome to Brand Color Transition */}
                       <div
-                        className="transition-all duration-300 transform group-hover:scale-110"
+                        className="transition-all duration-300 transform group-hover:scale-110 scale-90 sm:scale-100 origin-top-left"
                         style={{
                           color: isHovered ? module.brandColor : "#2D151F",
                         }}
@@ -480,7 +480,7 @@ export default function EngineeringEcosystem() {
                         {module.iconSvg}
                       </div>
 
-                      <span className="font-label-mono text-[10px] text-[#2D151F]/50 font-bold tracking-wider uppercase">
+                      <span className="font-label-mono text-[8px] sm:text-[10px] text-[#2D151F]/50 font-bold tracking-wider uppercase">
                         {module.category}
                       </span>
                     </div>
@@ -488,12 +488,12 @@ export default function EngineeringEcosystem() {
                     {/* Bottom Row: Name & Tagline */}
                     <div>
                       <h3
-                        className="font-headline-md text-base md:text-lg font-bold text-[#2D151F] tracking-tight group-hover:translate-x-1 transition-transform duration-300"
+                        className="font-headline-md text-xs sm:text-base md:text-lg font-semibold sm:font-bold text-[#2D151F] tracking-tight group-hover:translate-x-1 transition-transform duration-300 truncate"
                         style={{ fontFamily: "'General Sans', 'Geist', 'Satoshi', sans-serif" }}
                       >
                         {module.name}
                       </h3>
-                      <p className="font-label-mono text-[11px] text-[#2D151F]/70 font-medium truncate mt-0.5">
+                      <p className="font-label-mono text-[9px] sm:text-[11px] text-[#2D151F]/70 font-medium truncate mt-0.5">
                         {module.tagline}
                       </p>
                     </div>
@@ -502,7 +502,7 @@ export default function EngineeringEcosystem() {
                     {isHovered && (
                       <motion.div
                         layoutId="activeModuleBorder"
-                        className="absolute inset-0 rounded-xl border-2 pointer-events-none"
+                        className="absolute inset-0 rounded-lg sm:rounded-xl border-2 pointer-events-none"
                         style={{ borderColor: module.brandColor }}
                       />
                     )}

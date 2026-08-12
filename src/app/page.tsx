@@ -311,14 +311,7 @@ export default function Home() {
           <p className="text-on-primary-fixed-variant font-label-mono text-xs md:text-sm">
             ©2024 WEBZIO TECH. ALL RIGHTS RESERVED. BEYOND THE LINE.
           </p>
-          <div className="flex gap-4 items-center justify-center">
-            <span className="material-symbols-outlined text-primary-container">
-              sensors
-            </span>
-            <span className="font-label-mono text-primary-container text-xs md:text-sm">
-              V.01-ALPHA-CORE
-            </span>
-          </div>
+
         </div>
       </footer>
     </>

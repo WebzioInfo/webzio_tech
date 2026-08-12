@@ -11,32 +11,31 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 /* ─────────────────────────────────────────────────────────────
-   GLOBAL INTELLIGENCE MATRIX — SYNCHRONIZED 3D SPATIAL SYSTEM
+   GLOBAL INTELLIGENCE MATRIX — 3D GLOBE NAVIGATION SYSTEM
    
-   Visual Refinement Architecture:
-   - Hierarchy: 1. WEB SOLUTIONS -> 2. Service Labels -> 3. Supporting Wireframe
-   - Reduced wireframe density (18x12 grid) for a clean, elegant visual stage
-   - 20–30% larger service label typography for enhanced readability
-   - 3D-to-2D camera projection into DOM Overlay Layer (z-index 20)
-   - Soft depth model: Front = 1.0 opacity / scale 1.0; Rear MINIMUM 0.30 opacity
+   Visual Benchmark (Matching Reference):
+   - Large centered wireframe globe (42-48vw desktop).
+   - Delicate, thin, low-density grid lines (30-40% fewer lines).
+   - ONE CLEAN FRONT-FACING SERVICE LABEL visible at a time.
+   - Smooth continuous auto-rotation with drag interaction.
+   - Zero UI blocking & zero overflow.
    ───────────────────────────────────────────────────────────── */
 
 const SERVICES = [
-  { title: "WEB DEVELOPMENT", phi: 0.700, theta: -0.800 }, // Upper-left perimeter
-  { title: "AI SOLUTIONS", phi: 0.700, theta: 0.800 }, // Upper-right perimeter
-  { title: "E-COMMERCE", phi: 1.571, theta: 1.850 }, // Mid-right perimeter
-  { title: "ERP", phi: 2.300, theta: 0.900 }, // Lower-right perimeter
-  { title: "SEO", phi: 2.300, theta: -0.900 }, // Lower-left perimeter
-  { title: "CLOUD DEPLOYMENT", phi: 1.571, theta: -1.850 }, // Mid-left perimeter
-  { title: "AI AUTOMATIONS", phi: 2.600, theta: 0.000 }, // Bottom-center perimeter
+  { title: "WEB DEVELOPMENT", phi: 0.85, theta: -0.75 },
+  { title: "AI SOLUTIONS", phi: 0.85, theta: 0.75 },
+  { title: "E-COMMERCE", phi: 1.57, theta: 0.00 },
+  { title: "ERP", phi: 2.25, theta: 0.80 },
+  { title: "SEO", phi: 2.25, theta: -0.80 },
+  { title: "CLOUD DEPLOYMENT", phi: 1.57, theta: 2.20 },
+  { title: "AI AUTOMATIONS", phi: 1.57, theta: -2.20 },
 ];
 
-// Pre-allocated static vectors for 60fps calculations
+// Pre-allocated vector instances for 60fps frame loop calculation
 const _camPos = new THREE.Vector3();
 const _worldPos = new THREE.Vector3();
 const _normal = new THREE.Vector3();
 const _camDir = new THREE.Vector3();
-const _vTitle = new THREE.Vector3();
 const _vProj = new THREE.Vector3();
 
 function springLerp(
@@ -60,7 +59,7 @@ function generateFibonacciSphere(count: number, radius: number): Float32Array {
   for (let i = 0; i < count; i++) {
     const theta = (2 * Math.PI * i) / gr;
     const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
-    const r = radius * (1 + (Math.random() - 0.5) * 0.005);
+    const r = radius * (1 + (Math.random() - 0.5) * 0.003);
     positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
     positions[i * 3 + 1] = r * Math.cos(phi);
     positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
@@ -69,22 +68,20 @@ function generateFibonacciSphere(count: number, radius: number): Float32Array {
 }
 
 interface GlobeSceneProps {
-  activeIndexRef: MutableRefObject<number>;
   mouseRef: MutableRefObject<{ x: number; y: number }>;
   isDraggingRef: MutableRefObject<boolean>;
+  autoRotateRef: MutableRefObject<boolean>;
   manualRotRef: MutableRefObject<{ rx: number; ry: number }>;
   dragVelocityRef: MutableRefObject<{ rx: number; ry: number }>;
-  titleDomRef: React.RefObject<HTMLDivElement | null>;
   labelDomRefs: React.MutableRefObject<(HTMLDivElement | null)[]>;
 }
 
 function GlobeScene({
-  activeIndexRef,
   mouseRef,
   isDraggingRef,
+  autoRotateRef,
   manualRotRef,
   dragVelocityRef,
-  titleDomRef,
   labelDomRefs,
 }: GlobeSceneProps) {
   const globeRef = useRef<THREE.Group>(null);
@@ -96,7 +93,6 @@ function GlobeScene({
     const handleContextLost = (e: Event) => {
       e.preventDefault();
     };
-
     canvasEl.addEventListener("webglcontextlost", handleContextLost, false);
     return () => {
       canvasEl.removeEventListener("webglcontextlost", handleContextLost);
@@ -105,26 +101,31 @@ function GlobeScene({
 
   const isDesktop = size.width >= 1024;
   const isTablet = size.width >= 768 && size.width < 1024;
-  const isSmallMobile = size.width < 420;
 
-  // Refined Globe Radius for 40-45vw Desktop Proportion and Clean Breathing Room
-  const radius = isDesktop ? 2.65 : isTablet ? 2.25 : isSmallMobile ? 1.25 : 1.40;
-  // Lighter Particle Cloud Density
-  const particleCount = isDesktop || isTablet ? 1800 : 900;
+  // Globe size target: ~42-48vw width on desktop (radius = 2.45)
+  const radius = isDesktop ? 2.45 : isTablet ? 1.95 : 1.40;
+  const particleCount = isDesktop || isTablet ? 600 : 350;
 
   const spring = useRef({
-    rx: 0, ry: 0,
-    vx: { v: 0 }, vy: { v: 0 },
-    mx: 0, my: 0,
-    vmx: { v: 0 }, vmy: { v: 0 },
+    rx: 0,
+    ry: 0,
+    vx: { v: 0 },
+    vy: { v: 0 },
+    mx: 0,
+    my: 0,
+    vmx: { v: 0 },
+    vmy: { v: 0 },
   });
+
+  // Smooth lerp state for individual label opacities
+  const currentOpacities = useRef<number[]>(SERVICES.map(() => 0));
 
   const particlePositions = useMemo(
     () => generateFibonacciSphere(particleCount, radius),
     [particleCount, radius]
   );
 
-  // 3D Spherical Service Positions
+  // 3D Spherical Positions for Services
   const servicePositions = useMemo(() => {
     return SERVICES.map((s) => {
       const x = radius * Math.sin(s.phi) * Math.cos(s.theta);
@@ -138,234 +139,140 @@ function GlobeScene({
     return servicePositions.map((p) => [p.x, p.y, p.z] as [number, number, number]);
   }, [servicePositions]);
 
-  // Arc connections (Light Accent Lines)
-  const arcObjects = useMemo(() => {
-    const connections = [
-      [0, 1], [1, 3], [3, 5], [5, 6], [6, 4], [4, 2], [2, 0], [0, 6],
-    ];
-    return connections.map(([a, b]) => {
-      const p1 = servicePositions[a].clone().normalize();
-      const p2 = servicePositions[b].clone().normalize();
-      const pts: THREE.Vector3[] = [];
-      for (let i = 0; i <= 48; i++) {
-        const t = i / 48;
-        const pt = new THREE.Vector3().lerpVectors(p1, p2, t);
-        pt.normalize().multiplyScalar(
-          radius * (1 + 0.07 * Math.sin(Math.PI * t))
-        );
-        pts.push(pt);
-      }
-      const geom = new THREE.BufferGeometry().setFromPoints(pts);
-      const mat = new THREE.LineBasicMaterial({
-        color: "#2D151F",
-        transparent: true,
-        opacity: 0.10,
-        depthWrite: false,
-      });
-      const line = new THREE.Line(geom, mat);
-      line.renderOrder = 3;
-      return line;
-    });
-  }, [servicePositions, radius]);
-
-  useEffect(() => {
-    return () => {
-      arcObjects.forEach((line) => {
-        line.geometry.dispose();
-        if (Array.isArray(line.material)) {
-          line.material.forEach((m) => m.dispose());
-        } else {
-          line.material.dispose();
-        }
-      });
-    };
-  }, [arcObjects]);
-
   useFrame((state, delta) => {
     const globe = globeRef.current;
     if (!globe) return;
+
     const dt = Math.min(delta, 0.05);
     const s = spring.current;
     const mouse = mouseRef.current;
 
-    // Unified 3D Rotation Physics
+    // Continuous rotation physics (~0.14 - 0.18 rad/s)
     if (isDraggingRef.current) {
       s.rx = springLerp(s.rx, manualRotRef.current.rx, s.vx, dt);
       s.ry = springLerp(s.ry, manualRotRef.current.ry, s.vy, dt);
     } else {
-      dragVelocityRef.current.rx *= 0.90;
-      dragVelocityRef.current.ry *= 0.90;
+      dragVelocityRef.current.rx *= 0.92;
+      dragVelocityRef.current.ry *= 0.92;
       manualRotRef.current.rx += dragVelocityRef.current.rx;
       manualRotRef.current.ry += dragVelocityRef.current.ry;
 
-      // Continuous Slow Auto-Rotation (Always Active)
-      manualRotRef.current.ry += 0.0018 * dt;
+      // Noticeable, elegant continuous auto-rotation speed (0.12 rad/sec)
+      if (autoRotateRef.current) {
+        manualRotRef.current.ry += 0.12 * dt;
+      }
 
-      // Subtle Wave Tilt
-      const targetTilt = Math.sin(state.clock.elapsedTime * 0.3) * 0.07;
-      manualRotRef.current.rx = THREE.MathUtils.lerp(manualRotRef.current.rx, targetTilt, dt * 1.5);
+      // Gentle natural tilt wave
+      const targetTilt = Math.sin(state.clock.elapsedTime * 0.2) * 0.04;
+      manualRotRef.current.rx = THREE.MathUtils.lerp(
+        manualRotRef.current.rx,
+        targetTilt,
+        dt * 1.2
+      );
 
       s.rx = springLerp(s.rx, manualRotRef.current.rx, s.vx, dt);
       s.ry = springLerp(s.ry, manualRotRef.current.ry, s.vy, dt);
     }
 
     // Microscopic Mouse Parallax
-    s.mx = springLerp(s.mx, mouse.y * 0.004, s.vmx, dt);
-    s.my = springLerp(s.my, mouse.x * 0.004, s.vmy, dt);
+    s.mx = springLerp(s.mx, mouse.y * 0.002, s.vmx, dt);
+    s.my = springLerp(s.my, mouse.x * 0.002, s.vmy, dt);
 
-    // Apply shared 3D rotation matrix to Globe
-    globe.rotation.set(
-      s.rx + s.mx,
-      s.ry + s.my,
-      0,
-      "YXZ"
-    );
-
+    globe.rotation.set(s.rx + s.mx, s.ry + s.my, 0, "YXZ");
     _camPos.copy(camera.position);
 
     // ─────────────────────────────────────────────────────────────
-    // 3D PROJECTION TO 2D OVERLAY (WEB SOLUTIONS & 7 SERVICES)
+    // ONE FRONT-MOST SERVICE LABEL SELECTION & 3D DOM PROJECTION
     // ─────────────────────────────────────────────────────────────
     const containerW = size.width;
     const containerH = size.height;
 
-    // 1. Project WEB SOLUTIONS Wordmark Title
-    // Positioned at the front center of the globe sphere
-    _vTitle.set(0, 0, radius * 1.02);
-    _vTitle.applyEuler(globe.rotation);
-    _vTitle.add(globe.position);
-
-    _vProj.copy(_vTitle).project(camera);
-    const titleScreenX = (_vProj.x * 0.5 + 0.5) * containerW;
-    const titleScreenY = (-_vProj.y * 0.5 + 0.5) * containerH;
-
-    _normal.copy(_vTitle).sub(globe.position).normalize();
-    _camDir.copy(_camPos).sub(_vTitle).normalize();
-    const titleDot = _normal.dot(_camDir);
-
-    if (titleDomRef.current) {
-      const titleOpacity = Math.max(0.40, (titleDot + 1) / 2);
-      const titleScale = 0.85 + 0.15 * Math.max(0, titleDot);
-      const titleZIndex = Math.round(100 + titleDot * 50);
-
-      titleDomRef.current.style.transform = `translate3d(${titleScreenX.toFixed(2)}px, ${titleScreenY.toFixed(2)}px, 0px) translate(-50%, -50%) scale(${titleScale.toFixed(3)})`;
-      titleDomRef.current.style.opacity = `${titleOpacity.toFixed(3)}`;
-      titleDomRef.current.style.zIndex = `${titleZIndex}`;
-    }
-
-    // 2. Project 7 Service Data Markers
     let maxDot = -1;
-    let maxDotIdx = 0;
+    let frontIndex = -1;
 
-    const rawServiceData: { x: number; y: number; dot: number; index: number }[] = [];
+    const serviceDots: number[] = [];
+    const serviceScreens: { x: number; y: number }[] = [];
 
     servicePositions.forEach((pos, i) => {
       _worldPos.copy(pos).applyEuler(globe.rotation).add(globe.position);
       _normal.copy(_worldPos).sub(globe.position).normalize();
       _camDir.copy(_camPos).sub(_worldPos).normalize();
-      const dot = _normal.dot(_camDir);
 
-      if (dot > maxDot) {
-        maxDot = dot;
-        maxDotIdx = i;
-      }
+      const dot = _normal.dot(_camDir);
+      serviceDots.push(dot);
 
       _vProj.copy(_worldPos).project(camera);
       const sx = (_vProj.x * 0.5 + 0.5) * containerW;
       const sy = (-_vProj.y * 0.5 + 0.5) * containerH;
+      serviceScreens.push({ x: sx, y: sy });
 
-      rawServiceData.push({ x: sx, y: sy, dot, index: i });
+      if (dot > maxDot) {
+        maxDot = dot;
+        frontIndex = i;
+      }
+    });
 
-      // Node point mesh opacity in 3D canvas
+    // Update Node Mesh dots on 3D canvas
+    servicePositions.forEach((_, i) => {
       const nodeMesh = nodeMeshRefs.current[i];
       if (nodeMesh && nodeMesh.material) {
-        const nodeT = Math.max(0, Math.min(1, (dot + 1) / 2));
-        (nodeMesh.material as THREE.Material).opacity = 0.25 + 0.65 * nodeT;
+        const mat = nodeMesh.material as THREE.Material;
+        const isFront = i === frontIndex && maxDot > 0.35;
+        const targetMatOpacity = isFront ? Math.min(1, (maxDot - 0.35) * 2.5) : 0.08;
+        mat.opacity = THREE.MathUtils.lerp(mat.opacity, targetMatOpacity, dt * 10);
       }
     });
 
-    activeIndexRef.current = maxDotIdx;
-
-    // 3. Collision Avoidance & Central Title Exclusion Pass
-    const adjustedPositions = rawServiceData.map((p) => ({ ...p }));
-
-    // Central Exclusion Zone around WEB SOLUTIONS
-    const titleHW = isDesktop ? 170 : isTablet ? 140 : 100;
-    const titleHH = isDesktop ? 48 : isTablet ? 40 : 30;
-
-    adjustedPositions.forEach((p) => {
-      const dx = p.x - titleScreenX;
-      const dy = p.y - titleScreenY;
-
-      if (Math.abs(dx) < titleHW && Math.abs(dy) < titleHH) {
-        const pushY = (titleHH - Math.abs(dy)) * 1.15 * (dy >= 0 ? 1 : -1);
-        const pushX = (titleHW - Math.abs(dx)) * 0.25 * (dx >= 0 ? 1 : -1);
-        p.y += pushY;
-        p.x += pushX;
-      }
-    });
-
-    // Inter-service label collision resolution
-    const minDistX = isDesktop ? 135 : isTablet ? 110 : 85;
-    const minDistY = isDesktop ? 34 : isTablet ? 28 : 24;
-
-    for (let i = 0; i < adjustedPositions.length; i++) {
-      for (let j = i + 1; j < adjustedPositions.length; j++) {
-        const a = adjustedPositions[i];
-        const b = adjustedPositions[j];
-        const dx = Math.abs(a.x - b.x);
-        const dy = Math.abs(a.y - b.y);
-
-        if (dx < minDistX && dy < minDistY) {
-          const overlapY = (minDistY - dy) / 2;
-          if (a.y <= b.y) {
-            a.y -= overlapY;
-            b.y += overlapY;
-          } else {
-            a.y += overlapY;
-            b.y -= overlapY;
-          }
-        }
-      }
-    }
-
-    // 4. Update Service Label DOM Elements with Soft Depth Rules
-    adjustedPositions.forEach((p) => {
-      const dom = labelDomRefs.current[p.index];
+    // SINGLE LABEL VISIBILITY RULE:
+    // Only the front-most service label (`frontIndex` where `maxDot > 0.35`) fades in to 1.0 opacity.
+    // All other labels fade out to 0.0 opacity.
+    SERVICES.forEach((_, i) => {
+      const dom = labelDomRefs.current[i];
       if (!dom) return;
 
-      // t ranges from 0.0 (rear hemisphere) to 1.0 (front center)
-      const t = Math.max(0, Math.min(1, (p.dot + 1) / 2));
+      const isFront = i === frontIndex && maxDot > 0.35;
+      const targetOpacity = isFront ? Math.min(1, Math.pow((maxDot - 0.35) / 0.55, 0.75)) : 0;
 
-      // SOFT DEPTH MODEL:
-      // Front (dot=1.0) -> opacity 1.0, scale 1.0
-      // Side  (dot=0.0) -> opacity ~0.75, scale ~0.93
-      // Rear  (dot=-1.0) -> MINIMUM opacity 0.30 (NEVER 0!), scale ~0.86
-      const opacity = 0.30 + 0.70 * Math.pow(t, 0.75);
-      const scale = 0.86 + 0.14 * t;
-      const zIndex = Math.round(100 + p.dot * 50);
+      // Smooth interpolation for elegant motion transitions
+      const curOpacity = THREE.MathUtils.lerp(
+        currentOpacities.current[i],
+        targetOpacity,
+        dt * 8
+      );
+      currentOpacities.current[i] = curOpacity;
 
-      dom.style.transform = `translate3d(${p.x.toFixed(2)}px, ${p.y.toFixed(2)}px, 0px) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
-      dom.style.opacity = `${opacity.toFixed(3)}`;
-      dom.style.zIndex = `${zIndex}`;
+      if (curOpacity <= 0.005) {
+        dom.style.opacity = "0";
+        dom.style.visibility = "hidden";
+      } else {
+        const { x, y } = serviceScreens[i];
+        const dot = serviceDots[i];
+        const scale = 0.92 + 0.08 * Math.max(0, dot);
+        const zIndex = Math.round(100 + dot * 50);
+
+        dom.style.visibility = "visible";
+        dom.style.opacity = `${curOpacity.toFixed(3)}`;
+        dom.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0px) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        dom.style.zIndex = `${zIndex}`;
+      }
     });
   });
 
   return (
-    <group ref={globeRef} position={[0, 0.10, 0]}>
-      {/* ─── REFINED WIREFRAME SPHERE: Reduced Density (18x12 grid) & Lighter Opacity (0.11) ─── */}
+    <group ref={globeRef} position={[0, 0, 0]}>
+      {/* ─── DELICATE LOW-DENSITY WIREFRAME SPHERE (14x10 Grid - 35% Fewer Lines) ─── */}
       <mesh renderOrder={1}>
-        <sphereGeometry args={[radius, 18, 12]} />
+        <sphereGeometry args={[radius, 14, 10]} />
         <meshBasicMaterial
           wireframe
           color="#2D151F"
           transparent
-          opacity={0.11}
+          opacity={0.075}
           depthWrite={false}
         />
       </mesh>
 
-      {/* ─── LIGHTER PARTICLE DOT CLOUD ─── */}
+      {/* ─── SUBTLE PARTICLE CLOUD ─── */}
       <points renderOrder={2}>
         <bufferGeometry>
           <bufferAttribute
@@ -375,20 +282,15 @@ function GlobeScene({
         </bufferGeometry>
         <pointsMaterial
           color="#2D151F"
-          size={0.015}
+          size={0.011}
           sizeAttenuation
           transparent
-          opacity={0.25}
+          opacity={0.15}
           depthWrite={false}
         />
       </points>
 
-      {/* Arc Connections */}
-      {arcObjects.map((arc, i) => (
-        <primitive key={`arc-${i}`} object={arc} />
-      ))}
-
-      {/* Terracotta Node Points */}
+      {/* ─── TERRACOTTA NODE ACCENT DOTS ─── */}
       {servicePositionArrays.map((pos, i) => (
         <mesh
           key={`node-${i}`}
@@ -396,48 +298,51 @@ function GlobeScene({
             nodeMeshRefs.current[i] = el;
           }}
           position={pos}
-          renderOrder={4}
+          renderOrder={3}
         >
           <sphereGeometry args={[0.035, 8, 8]} />
           <meshBasicMaterial
             color="#C0714A"
             transparent
-            opacity={0.45}
+            opacity={0.08}
             depthWrite={false}
           />
         </mesh>
       ))}
 
-      <directionalLight position={[5, 3, 5]} intensity={0.4} color="#F5E6D3" />
-      <ambientLight intensity={0.15} color="#F2EEE4" />
+      <ambientLight intensity={0.2} color="#F4F3DC" />
     </group>
   );
 }
 
 interface AbstractGlobeProps {
-  activeIndexRef: MutableRefObject<number>;
   mouseRef: MutableRefObject<{ x: number; y: number }>;
+  autoRotate: boolean;
 }
 
 const AbstractGlobe = React.memo(function AbstractGlobe({
-  activeIndexRef,
   mouseRef,
+  autoRotate,
 }: AbstractGlobeProps) {
   const [isMounted, setIsMounted] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
   const isDraggingRef = useRef(false);
+  const autoRotateRef = useRef(autoRotate);
   const manualRotRef = useRef({ rx: 0, ry: 0 });
   const dragVelocityRef = useRef({ rx: 0, ry: 0 });
   const dragStartRef = useRef({ x: 0, y: 0, rx: 0, ry: 0 });
 
-  const titleDomRef = useRef<HTMLDivElement | null>(null);
   const labelDomRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  useEffect(() => {
+    autoRotateRef.current = autoRotate;
+  }, [autoRotate]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
     isDraggingRef.current = true;
@@ -480,7 +385,7 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
       try {
         (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
       } catch {
-        // ignore if pointer uncaptured
+        // pointer release fallback
       }
     }
   };
@@ -489,12 +394,9 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
 
   return (
     <div
-      className={`relative w-full h-full select-none transition-transform duration-500 ease-out ${isDragging
-        ? "cursor-grabbing"
-        : isHovered
-          ? "cursor-grab scale-[1.005]"
-          : "cursor-grab"
-        }`}
+      className={`relative w-full h-full select-none transition-transform duration-500 ease-out ${
+        isDragging ? "cursor-grabbing" : isHovered ? "cursor-grab scale-[1.005]" : "cursor-grab"
+      }`}
       style={{ touchAction: "pan-y" }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -510,7 +412,7 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
       }}
       aria-label="Interactive 3D Globe Capabilities Navigator"
     >
-      {/* LAYER 1: 3D Canvas Visual Layer (Lighter Wireframe Globe, Particles, Nodes, Arcs) */}
+      {/* LAYER 1: 3D Canvas Visual Layer */}
       <div className="absolute inset-0 pointer-events-auto" style={{ zIndex: 10 }}>
         <Canvas
           dpr={[1, Math.min(typeof window !== "undefined" ? window.devicePixelRatio : 1, 2)]}
@@ -524,36 +426,32 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
           style={{ background: "transparent" }}
         >
           <GlobeScene
-            activeIndexRef={activeIndexRef}
             mouseRef={mouseRef}
             isDraggingRef={isDraggingRef}
+            autoRotateRef={autoRotateRef}
             manualRotRef={manualRotRef}
             dragVelocityRef={dragVelocityRef}
-            titleDomRef={titleDomRef}
             labelDomRefs={labelDomRefs}
           />
         </Canvas>
       </div>
 
-      {/* LAYER 2: 3D-Projected DOM Overlay Layer (Guaranteed Above Canvas) */}
+      {/* LAYER 2: 3D-Projected Single Front Label DOM Overlay Layer */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 20 }}>
-        {/* Central Wordmark Title: WEB SOLUTIONS */}
-
-
-        {/* 7 Synchronized 3D Service Labels (~25% Larger Typography) */}
         {SERVICES.map((service, i) => (
           <div
             key={service.title}
             ref={(el) => {
               labelDomRefs.current[i] = el;
             }}
-            className="absolute top-0 left-0 font-mono text-[12px] sm:text-sm md:text-base lg:text-[17px] font-extrabold tracking-[0.14em] uppercase text-[#2D151F] whitespace-nowrap select-none flex items-center gap-2 drop-shadow-sm"
+            className="absolute top-0 left-0 font-sans text-xs sm:text-sm md:text-base lg:text-[17px] font-semibold tracking-[0.12em] uppercase text-[#2D151F] whitespace-nowrap select-none flex items-center gap-2.5 drop-shadow-sm"
             style={{
               pointerEvents: "none",
               willChange: "transform, opacity",
+              opacity: 0,
             }}
           >
-            <span className="w-2 h-2 rounded-full bg-[#C0714A] inline-block shrink-0" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#C0714A] inline-block shrink-0" />
             <span>{service.title}</span>
           </div>
         ))}
@@ -563,4 +461,3 @@ const AbstractGlobe = React.memo(function AbstractGlobe({
 });
 
 export default AbstractGlobe;
-
