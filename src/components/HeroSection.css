@@ -588,12 +588,18 @@
     left: calc(100% - 0.5px) !important;
   }
 
-  .hero-nav[data-variant="home"] .hero-nav__links {
+  .hero-nav__links,
+  .hero-nav__cta {
     display: none !important;
   }
 
-  .hero-nav[data-variant="home"] .hero-nav__cta {
-    display: none !important;
+  @media (min-width: 768px) {
+    .hero-nav__links {
+      display: flex !important;
+    }
+    .hero-nav__cta {
+      display: inline-flex !important;
+    }
   }
 
   .hero-nav[data-variant="home"] .hero-nav__hamburger {

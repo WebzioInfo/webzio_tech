@@ -23,12 +23,11 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
     setIsScrolled(latest > 30);
   });
 
-  // Strict External Navigation Links: Work | About | Services | Contact
+  // Strict External Navigation Links: Work | About | Services
   const navLinks = [
     { id: "work", label: "Work", href: "/work" },
     { id: "about", label: "About", href: "/about" },
     { id: "services", label: "Services", href: "/services" },
-    { id: "contact", label: "Contact", href: "/contact" },
   ];
 
   return (
@@ -62,7 +61,7 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
           />
         </Link>
 
-        {/* External Pages Desktop Links: Work | About | Services | Contact */}
+        {/* External Pages Desktop Links: Work | About | Services | Company ▾ */}
         <ul className="hero-nav__links hidden md:flex items-center gap-8">
           {navLinks.map((link) => {
             const isLinkActive = active
@@ -89,11 +88,29 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
               </li>
             );
           })}
+
+          {/* Company Dropdown */}
+          <li className="relative group">
+            <span className="flex items-center gap-1 cursor-pointer py-1.5 px-3 rounded-full text-[#FAF8F3]/80 hover:text-[#FAF8F3] transition-colors">
+              <span>Company</span>
+              <svg className="w-3 h-3 transition-transform duration-200 group-hover:rotate-180 opacity-70" viewBox="0 0 12 12" fill="none">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-36 bg-[#2D151F] border border-[#FAF8F3]/15 rounded-2xl p-2 shadow-2xl backdrop-blur-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 flex flex-col gap-1 z-50">
+              <Link href="/careers" className="block px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3] hover:bg-[#FAF8F3]/10 rounded-xl transition-colors">
+                Careers
+              </Link>
+              <Link href="/aquzio" className="block px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3] hover:bg-[#FAF8F3]/10 rounded-xl transition-colors">
+                Aquzio
+              </Link>
+            </div>
+          </li>
         </ul>
 
         {/* CTA Button Pill: Start Project */}
         <div className="hidden md:block shrink-0">
-          <Link href="/#contact" className="hero-nav__cta">
+          <Link href="/contact" className="hero-nav__cta">
             <span>Start Project</span>
             <svg className="hero-nav__cta-arrow" viewBox="0 0 16 16" fill="none">
               <path
@@ -109,15 +126,21 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
 
         {/* Mobile Hamburger Toggle */}
         <button
-          className={`flex md:hidden flex-col justify-center gap-[5px] w-9 h-9 p-1.5 bg-transparent border-0 cursor-pointer shrink-0 ${
-            mobileMenuOpen ? "hero-nav__hamburger--open" : ""
-          }`}
+          className="flex md:hidden flex-col justify-center items-center gap-[5px] w-9 h-9 p-1 bg-transparent border-0 cursor-pointer shrink-0 z-10"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
           aria-expanded={mobileMenuOpen}
         >
-          <span className="block w-full h-[2px] bg-[#F4F3DC] rounded-full transition-all duration-300" />
-          <span className="block w-full h-[2px] bg-[#F4F3DC] rounded-full transition-all duration-300" />
+          <span
+            className={`block w-5 h-[2px] bg-[#F4F3DC] rounded-full transition-all duration-300 ${
+              mobileMenuOpen ? "rotate-45 translate-y-[3.5px]" : ""
+            }`}
+          />
+          <span
+            className={`block w-5 h-[2px] bg-[#F4F3DC] rounded-full transition-all duration-300 ${
+              mobileMenuOpen ? "-rotate-45 -translate-y-[3.5px]" : ""
+            }`}
+          />
         </button>
 
         {/* Mobile Menu Dropdown */}
@@ -152,10 +175,32 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
                     </li>
                   );
                 })}
+
+                <li className="flex flex-col gap-1 px-4 py-2">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#FAF8F3]/50 font-bold">
+                    Company
+                  </span>
+                  <div className="flex flex-col gap-1 pl-3 border-l border-[#FAF8F3]/15 mt-1">
+                    <Link
+                      href="/careers"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block py-1.5 font-mono text-xs uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3]"
+                    >
+                      Careers
+                    </Link>
+                    <Link
+                      href="/aquzio"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block py-1.5 font-mono text-xs uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3]"
+                    >
+                      Aquzio
+                    </Link>
+                  </div>
+                </li>
               </ul>
 
               <Link
-                href="/#contact"
+                href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className="hero-nav__cta justify-center w-full"
               >

@@ -34,11 +34,26 @@ export default function Navbar() {
           <li><Link href="/work">Work</Link></li>
           <li><Link href="/services">Services</Link></li>
           <li><Link href="/about">About</Link></li>
-          <li><Link href="/#testimonials">Company</Link></li>
+          <li className="relative group">
+            <span className="flex items-center gap-1 cursor-pointer text-[#FAF8F3]/80 hover:text-[#FAF8F3] font-medium text-[13px] tracking-wide py-1.5 transition-colors">
+              <span>Company</span>
+              <svg className="w-3 h-3 transition-transform duration-200 group-hover:rotate-180 opacity-70" viewBox="0 0 12 12" fill="none">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-36 bg-[#2D151F] border border-[#FAF8F3]/15 rounded-2xl p-2 shadow-2xl backdrop-blur-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 flex flex-col gap-1 z-50">
+              <Link href="/careers" className="block px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3] hover:bg-[#FAF8F3]/10 rounded-xl transition-colors">
+                Careers
+              </Link>
+              <Link href="/aquzio" className="block px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3] hover:bg-[#FAF8F3]/10 rounded-xl transition-colors">
+                Aquzio
+              </Link>
+            </div>
+          </li>
         </ul>
 
         {/* Integrated CTA Pill */}
-        <Link href="/#contact" className="hero-nav__cta">
+        <Link href="/contact" className="hero-nav__cta">
           <span>Start Project</span>
           <svg className="hero-nav__cta-arrow" viewBox="0 0 16 16" fill="none">
             <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
@@ -62,10 +77,20 @@ export default function Navbar() {
         <ul>
           <li><Link href="/work" onClick={() => setMobileMenuOpen(false)}>Work</Link></li>
           <li><Link href="/services" onClick={() => setMobileMenuOpen(false)}>Services</Link></li>
-          <li><Link href="/#ecosystem" onClick={() => setMobileMenuOpen(false)}>Technology</Link></li>
-          <li><Link href="/#testimonials" onClick={() => setMobileMenuOpen(false)}>Company</Link></li>
+          <li><Link href="/about" onClick={() => setMobileMenuOpen(false)}>About</Link></li>
+          <li className="flex flex-col gap-1 py-1">
+            <span className="text-[10px] uppercase tracking-widest text-[#FAF8F3]/50 font-mono font-semibold px-1">Company</span>
+            <div className="flex flex-col gap-1 pl-3 border-l border-[#FAF8F3]/15">
+              <Link href="/careers" onClick={() => setMobileMenuOpen(false)} className="text-xs text-[#FAF8F3]/80 hover:text-[#FAF8F3]">
+                Careers
+              </Link>
+              <Link href="/aquzio" onClick={() => setMobileMenuOpen(false)} className="text-xs text-[#FAF8F3]/80 hover:text-[#FAF8F3]">
+                Aquzio
+              </Link>
+            </div>
+          </li>
         </ul>
-        <Link href="/#contact" className="hero-nav__mobile-cta" onClick={() => setMobileMenuOpen(false)}>
+        <Link href="/contact" className="hero-nav__mobile-cta" onClick={() => setMobileMenuOpen(false)}>
           Start Project
         </Link>
       </div>
