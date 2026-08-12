@@ -96,6 +96,7 @@ export default function Home() {
       wheelMultiplier: 1,
       touchMultiplier: 1.2,
     });
+    (window as any).lenis = lenis;
 
     // Synchronize Lenis with GSAP ScrollTrigger
     gsap.registerPlugin(ScrollTrigger);
@@ -153,6 +154,7 @@ export default function Home() {
         el.removeEventListener("mouseleave", leaveHandler);
       });
       ctx.revert();
+      delete (window as any).lenis;
       lenis.destroy();
       cancelAnimationFrame(rafId);
       document.body.style.cursor = "default";
@@ -232,7 +234,7 @@ export default function Home() {
         <ClientStoriesWall />
 
         {/* 7. Project Entry / Contact CTA Section */}
-        <section className="bg-[#2D151F] text-[#F4F3DC] pt-12 md:pt-20 pb-20 md:pb-32 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative z-10 border-t border-[#F4F3DC]/10 font-sans">
+        <section className="bg-[#2D151F] text-[#F4F3DC] mt-14 md:mt-24 pt-12 md:pt-20 pb-20 md:pb-32 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative z-10 border-t border-[#F4F3DC]/10 font-sans">
           {/* Floating Background Text */}
           <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none opacity-[0.025] select-none">
             <span className="font-mono text-[24vw] font-bold tracking-tighter uppercase text-[#F4F3DC]">

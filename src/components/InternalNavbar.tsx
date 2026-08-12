@@ -109,13 +109,15 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
 
         {/* Mobile Hamburger Toggle */}
         <button
-          className={`hero-nav__hamburger md:hidden ${mobileMenuOpen ? "hero-nav__hamburger--open" : ""}`}
+          className={`flex md:hidden flex-col justify-center gap-[5px] w-9 h-9 p-1.5 bg-transparent border-0 cursor-pointer shrink-0 ${
+            mobileMenuOpen ? "hero-nav__hamburger--open" : ""
+          }`}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
           aria-expanded={mobileMenuOpen}
         >
-          <span />
-          <span />
+          <span className="block w-full h-[2px] bg-[#F4F3DC] rounded-full transition-all duration-300" />
+          <span className="block w-full h-[2px] bg-[#F4F3DC] rounded-full transition-all duration-300" />
         </button>
 
         {/* Mobile Menu Dropdown */}

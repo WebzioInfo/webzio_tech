@@ -517,57 +517,68 @@ function DesktopServiceCard({
 }
 
 /* ─── MOBILE CARD (max-width: 767px) WITH PREMIUM FAN STACK ─── */
-function MobileFanCard({
+/* ─── MOBILE CARD (max-width: 767px) WITH PINNED REVERSIBLE MOVEMENT STACK ─── */
+function MobileScrollCard({
   service,
   index,
+  total,
   isAnySelected,
   scrollYProgress,
   onSelect,
 }: {
   service: WebzioDeskService;
   index: number;
+  total: number;
   isAnySelected: boolean;
   scrollYProgress: MotionValue<number>;
   onSelect: () => void;
 }) {
-  // Layer Depth Factor (Top layer cards bloom 100%, lower layer cards bloom 40-60%)
-  const depthFactor = 0.40 + (service.deskZIndex / 12) * 0.60;
+  const numSteps = total - 1; // 7 transitions for 8 cards
+  const start = index / numSteps;
+  const end = (index + 1) / numSteps;
+  const isFinalCard = index === total - 1;
 
-  // Scroll Fan progress: Opens when scrolling down, relaxes back when scroll stops
-  const fanProgress = useTransform(scrollYProgress, [0.15, 0.5, 0.85], [0, 1, 0]);
+  // Alternate direction: Even indices fly RIGHT (+115%), Odd indices fly LEFT (-115%)
+  const flyX = index % 2 === 0 ? "115%" : "-115%";
+  const flyRotate = index % 2 === 0 ? 6 : -6;
 
-  // Translate vectors along custom fan offsets (20px to 35px spread)
-  const rawX = useTransform(fanProgress, [0, 1], [0, service.fanX * depthFactor]);
-  const rawY = useTransform(fanProgress, [0, 1], [0, service.fanY * depthFactor]);
-  const rawRotate = useTransform(fanProgress, [0, 1], [0, service.fanRotate]);
+  const rawX = useTransform(
+    scrollYProgress,
+    [start, end],
+    isFinalCard ? ["0%", "0%"] : ["0%", flyX]
+  );
+  const rawRotate = useTransform(
+    scrollYProgress,
+    [start, end],
+    isFinalCard ? [index % 2 === 0 ? -2 : 2, index % 2 === 0 ? -2 : 2] : [index % 2 === 0 ? -2 : 2, flyRotate]
+  );
+  const rawOpacity = useTransform(
+    scrollYProgress,
+    [start, end - 0.03, end],
+    isFinalCard ? [1, 1, 1] : [1, 1, 0]
+  );
 
-  // Spring physics for calm, heavy physical paper fanning (No bounce, no snapping)
-  const springX = useSpring(rawX, { stiffness: 90, damping: 28 });
-  const springY = useSpring(rawY, { stiffness: 90, damping: 28 });
-  const springRotate = useSpring(rawRotate, { stiffness: 90, damping: 28 });
+  const springX = useSpring(rawX, { stiffness: 100, damping: 24 });
+  const springRotate = useSpring(rawRotate, { stiffness: 100, damping: 24 });
+  const springOpacity = useSpring(rawOpacity, { stiffness: 100, damping: 24 });
 
-  // Stacking z-index aligns to the predefined desk hierarchy
-  const zIndex = service.deskZIndex;
-
-  // Combine resting rotations with scroll fanning rotation
-  const finalRotation = (service.deskRotation * 0.4) + springRotate.get();
+  const zIndex = total - index;
 
   return (
     <motion.div
       onClick={onSelect}
       animate={{
         scale: isAnySelected ? 0.94 : 1.0,
-        opacity: isAnySelected ? 0.30 : 1.0,
       }}
       transition={{ type: "spring", stiffness: 260, damping: 24 }}
       style={{
-        x: springX,
-        y: springY,
-        rotate: finalRotation,
+        x: isFinalCard ? "0%" : springX,
+        rotate: isFinalCard ? (index % 2 === 0 ? -2 : 2) : springRotate,
+        opacity: isFinalCard ? 1 : springOpacity,
         zIndex: zIndex,
-        willChange: "transform",
+        willChange: "transform, opacity",
       }}
-      className="absolute w-[310px] rounded-3xl bg-[#FAF8F3] text-[#2D151F] border border-[#2D151F]/15 p-6 flex flex-col justify-between gap-5 cursor-pointer select-none shadow-xl"
+      className="absolute w-[300px] sm:w-[330px] rounded-3xl bg-[#FAF8F3] text-[#2D151F] border border-[#2D151F]/15 p-6 flex flex-col justify-between gap-5 cursor-pointer select-none shadow-md shadow-[#2D151F]/10"
     >
       <div
         className="absolute top-0 left-6 right-6 h-[2px] rounded-full opacity-40"
@@ -612,6 +623,14 @@ export default function ServicesPage() {
     offset: ["start end", "end start"],
   });
 
+  const mobileStageRef = useRef<HTMLDivElement>(null);
+  const mobileProgress = useMotionValue(0);
+  const smoothMobileProgress = useSpring(mobileProgress, { stiffness: 120, damping: 26 });
+
+  const isLockedRef = useRef(false);
+  const touchStartYRef = useRef(0);
+  const lenisRef = useRef<Lenis | null>(null);
+
   // Close on ESC key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -630,6 +649,7 @@ export default function ServicesPage() {
       smoothWheel: true,
       syncTouch: false,
     });
+    lenisRef.current = lenis;
 
     let rafId: number;
     function raf(time: number) {
@@ -641,8 +661,111 @@ export default function ServicesPage() {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        touchStartYRef.current = e.touches[0].clientY;
+      }
+    };
+
+    const processScrollDelta = (deltaY: number, e: Event) => {
+      if (window.innerWidth >= 768) return;
+      if (!mobileStageRef.current) return;
+
+      const rect = mobileStageRef.current.getBoundingClientRect();
+      const currentProg = mobileProgress.get();
+      const totalCards = DESK_SERVICES.length;
+      const numSteps = totalCards - 1; // 7 transitions for 8 cards
+      const stepSize = 1 / numSteps;
+
+      // Lock position: stage top positioned neatly ~85px from viewport top (below navbar)
+      const targetTop = 85;
+      const isNearLockPosition = rect.top <= 160 && rect.top >= 20;
+
+      // Short gesture delta per card transition (approx 140px of gesture)
+      const STEP_SWIPE_PX = 140;
+
+      if (!isLockedRef.current) {
+        if (deltaY > 0 && currentProg < 1 && isNearLockPosition) {
+          isLockedRef.current = true;
+          if (lenisRef.current) lenisRef.current.stop();
+          const currentScroll = window.scrollY || window.pageYOffset;
+          const targetScroll = currentScroll + (rect.top - targetTop);
+          window.scrollTo({ top: targetScroll, behavior: "instant" as ScrollBehavior });
+        } else if (deltaY < 0 && currentProg > 0 && isNearLockPosition) {
+          isLockedRef.current = true;
+          if (lenisRef.current) lenisRef.current.stop();
+          const currentScroll = window.scrollY || window.pageYOffset;
+          const targetScroll = currentScroll + (rect.top - targetTop);
+          window.scrollTo({ top: targetScroll, behavior: "instant" as ScrollBehavior });
+        }
+      }
+
+      if (isLockedRef.current) {
+        if (e.cancelable) e.preventDefault();
+
+        // Calculate progress change for this gesture step
+        const progressDelta = (deltaY / STEP_SWIPE_PX) * stepSize;
+        const nextProgress = Math.max(0, Math.min(1, currentProg + progressDelta));
+        const currentStepIndex = Math.round(currentProg * numSteps);
+
+        if (deltaY > 0) {
+          // Scrolling down: target is next step index boundary
+          const nextTargetStep = Math.min(numSteps, currentStepIndex + 1);
+          const targetProgress = nextTargetStep * stepSize;
+
+          if (nextProgress >= targetProgress) {
+            // Reached next focused card step! Settle card & IMMEDIATELY RELEASE LOCK
+            mobileProgress.set(targetProgress);
+            isLockedRef.current = false;
+            if (lenisRef.current) lenisRef.current.start();
+          } else {
+            mobileProgress.set(nextProgress);
+          }
+        } else if (deltaY < 0) {
+          // Scrolling up: target is previous step index boundary
+          const prevTargetStep = Math.max(0, currentStepIndex - 1);
+          const targetProgress = prevTargetStep * stepSize;
+
+          if (nextProgress <= targetProgress) {
+            // Reached previous focused card step! Settle card & IMMEDIATELY RELEASE LOCK
+            mobileProgress.set(targetProgress);
+            isLockedRef.current = false;
+            if (lenisRef.current) lenisRef.current.start();
+          } else {
+            mobileProgress.set(nextProgress);
+          }
+        }
+      }
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        const currentY = e.touches[0].clientY;
+        const deltaY = touchStartYRef.current - currentY;
+        touchStartYRef.current = currentY;
+        processScrollDelta(deltaY, e);
+      }
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      processScrollDelta(e.deltaY, e);
+    };
+
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: false });
+    window.addEventListener("wheel", handleWheel, { passive: false });
+
+    return () => {
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("wheel", handleWheel);
+    };
+  }, [mobileProgress]);
 
   return (
     <div className="bg-[#F4F3DC] text-[#2D151F] selection:bg-[#2D151F] selection:text-[#F4F3DC] relative min-h-screen overflow-x-hidden">
@@ -655,26 +778,22 @@ export default function ServicesPage() {
       </div>
 
       {/* ─── Dedicated Internal Floating Dynamic Island Navigation ─── */}
-      <InternalNavbar />
+      <InternalNavbar active="services" />
 
       {/* ─── INTRO HERO HEADER ─── */}
-      <section className="relative z-10 pt-36 md:pt-44 pb-4 sm:pb-8 px-6 sm:px-12 max-w-6xl mx-auto flex flex-col gap-5 text-center items-center">
+      <section className="relative z-10 pt-28 sm:pt-36 md:pt-44 pb-2 sm:pb-4 px-6 sm:px-12 max-w-6xl mx-auto flex flex-col gap-3 sm:gap-5 text-center items-center">
 
-
-        <h1
-          className="text-[52px] sm:text-8xl md:text-9xl font-serif font-light tracking-tight text-[#2D151F] leading-[0.95] sm:leading-[0.88] text-center"
-          style={{ fontFamily: '"Cormorant Garamond", "Instrument Serif", "Canela", Georgia, serif' }}
-        >
+        <h1 className="font-sans text-4xl sm:text-7xl md:text-8xl font-normal text-[#2D151F] tracking-[-0.035em] leading-[1.04] text-center">
           Our Services
         </h1>
 
-        <p className="text-[18px] sm:text-xl md:text-2xl leading-[1.7] sm:leading-relaxed text-[#2D151F]/80 font-sans font-light max-w-[320px] sm:max-w-2xl text-center">
+        <p className="font-sans text-base sm:text-lg text-[#2D151F]/75 font-normal leading-relaxed max-w-2xl text-center">
           An organic collection of physical service documents laid out on an engineering drafting desk. Select any sheet to inspect full deliverables.
         </p>
       </section>
 
       {/* ─── CARD STAGES ─── */}
-      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 pt-3 sm:pt-4">
+      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 pt-0 sm:pt-4">
 
         {/* Desktop / Tablet Absolute Stage (768px+) */}
         <div ref={stageRef} className="hidden md:block relative h-[760px] w-full">
@@ -698,18 +817,21 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        {/* Mobile Premium Fan Stack Stage (max-width: 767px) */}
-        <div className="md:hidden relative h-[520px] w-full max-w-[340px] mx-auto flex items-center justify-center pt-8">
-          {DESK_SERVICES.map((service, index) => (
-            <MobileFanCard
-              key={service.id}
-              service={service}
-              index={index}
-              isAnySelected={selectedService !== null}
-              scrollYProgress={scrollYProgress}
-              onSelect={() => setSelectedService(service)}
-            />
-          ))}
+        {/* Mobile Interactive Scroll-Locked Stack Stage (max-width: 767px) */}
+        <div ref={mobileStageRef} className="md:hidden relative w-full my-4 flex justify-center items-center px-4">
+          <div className="relative w-full max-w-[320px] sm:max-w-[340px] h-[440px] flex items-center justify-center">
+            {DESK_SERVICES.map((service, index) => (
+              <MobileScrollCard
+                key={service.id}
+                service={service}
+                index={index}
+                total={DESK_SERVICES.length}
+                isAnySelected={selectedService !== null}
+                scrollYProgress={smoothMobileProgress}
+                onSelect={() => setSelectedService(service)}
+              />
+            ))}
+          </div>
         </div>
 
       </main>

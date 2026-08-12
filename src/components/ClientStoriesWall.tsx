@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
 
@@ -212,6 +213,37 @@ export default function ClientStoriesWall() {
     const nextIdx = direction === "next" ? (activeIndex + 1) % total : (activeIndex - 1 + total) % total;
     setSelectedStoryId(FEATURED_STORIES[nextIdx].id);
   }, [activeIndex]);
+
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Lock background & Lenis scrolling when testimonial modal is active
+  useEffect(() => {
+    if (activeStory) {
+      if (typeof window !== "undefined" && (window as any).lenis) {
+        (window as any).lenis.stop();
+      }
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+    } else {
+      if (typeof window !== "undefined" && (window as any).lenis) {
+        (window as any).lenis.start();
+      }
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    }
+
+    return () => {
+      if (typeof window !== "undefined" && (window as any).lenis) {
+        (window as any).lenis.start();
+      }
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    };
+  }, [activeStory]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -425,76 +457,83 @@ export default function ClientStoriesWall() {
 
       </div>
 
-      {/* ─── DETAIL VIEW MODAL ─── */}
-      <AnimatePresence>
-        {activeStory && (
-          <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 md:p-8 select-none font-sans">
-
-            {/* BACKDROP BLUR & DARK MAROON VIGNETTE OVERLAY */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              onClick={() => handleSelectStory(null)}
-              className="absolute inset-0 bg-[#2D151F]/80 backdrop-blur-[16px] cursor-pointer"
-              style={{
-                backgroundImage: `radial-gradient(circle at center, transparent 35%, rgba(45,21,31,0.92) 100%)`,
-              }}
-            />
-
-            {/* UNCONTAINED FLOATING DETAIL CONTENT */}
-            <div
-              onClick={() => handleSelectStory(null)}
-              className="relative z-10 w-full max-w-[750px] mx-auto text-center flex flex-col items-center gap-8 md:gap-10 cursor-pointer pt-6"
-            >
-
-              {/* 1. LARGE CENTERED PROFILE IMAGE */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.75, y: -20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.75, y: -15 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="relative"
-              >
+      {/* ─── DETAIL VIEW MODAL (PORTAL TO DOCUMENT.BODY) ─── */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {activeStory && (
+              <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 select-none font-sans overflow-hidden">
+                {/* BACKDROP BLUR & DARK MAROON VIGNETTE OVERLAY */}
                 <motion.div
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
-                  className="relative w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full overflow-hidden border-2 md:border-3 border-[#F4F3DC] shadow-2xl shadow-[#F4F3DC]/40"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={() => handleSelectStory(null)}
+                  onTouchMove={(e) => e.preventDefault()}
+                  className="fixed inset-0 bg-[#2D151F]/85 backdrop-blur-[16px] cursor-pointer z-0"
+                  style={{
+                    backgroundImage: `radial-gradient(circle at center, transparent 35%, rgba(45,21,31,0.95) 100%)`,
+                  }}
+                />
+
+                {/* MODAL CONTENT CONTAINER */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, y: 12 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative z-10 w-full max-w-[750px] max-h-[calc(100dvh-32px)] overflow-y-auto mx-auto text-center flex flex-col items-center gap-6 sm:gap-8 md:gap-10 p-6 sm:p-8 md:p-10 rounded-3xl bg-[#2D151F]/95 border border-[#F4F3DC]/15 shadow-2xl"
                 >
-                  <Image
-                    src={activeStory.personAvatar}
-                    alt={activeStory.personName}
-                    fill
-                    className="object-cover"
-                    priority
-                  />
+                  {/* CLOSE BUTTON */}
+                  <button
+                    onClick={() => handleSelectStory(null)}
+                    className="absolute top-4 right-4 sm:top-6 sm:right-6 w-9 h-9 rounded-full bg-[#F4F3DC]/10 text-[#F4F3DC] hover:bg-[#F4F3DC]/20 flex items-center justify-center transition-all cursor-pointer border border-[#F4F3DC]/20 z-20"
+                    aria-label="Close testimonial"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-5 h-5 fill-none stroke-current stroke-2 stroke-linecap-round stroke-linejoin-round">
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  </button>
+
+                  {/* 1. LARGE CENTERED PROFILE IMAGE */}
+                  <div className="relative pt-2 sm:pt-4">
+                    <motion.div
+                      animate={{ y: [0, -6, 0] }}
+                      transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
+                      className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full overflow-hidden border-2 md:border-3 border-[#F4F3DC] shadow-2xl shadow-[#F4F3DC]/40 mx-auto"
+                    >
+                      <Image
+                        src={activeStory.personAvatar}
+                        alt={activeStory.personName}
+                        fill
+                        className="object-cover"
+                        priority
+                      />
+                    </motion.div>
+                  </div>
+
+                  {/* 2. LARGE UNCONTAINED TESTIMONIAL QUOTE (INTER FONT) */}
+                  <div className="max-w-[700px] mx-auto text-center px-2">
+                    <blockquote className="text-xl sm:text-2xl md:text-3xl text-[#F4F3DC] font-medium leading-relaxed tracking-tight">
+                      &ldquo;{activeStory.testimonial}&rdquo;
+                    </blockquote>
+
+                    <div className="mt-6 flex flex-col items-center gap-1">
+                      <span className="text-sm sm:text-base font-semibold text-[#F4F3DC]">{activeStory.personName}</span>
+                      <span className="text-xs sm:text-sm text-[#F4F3DC]/70 font-medium">
+                        {activeStory.personRole} // {activeStory.clientName} ({activeStory.country})
+                      </span>
+                    </div>
+                  </div>
                 </motion.div>
-              </motion.div>
-
-              {/* 2. LARGE UNCONTAINED TESTIMONIAL QUOTE (INTER FONT) */}
-              <motion.div
-                initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-                className="max-w-[700px] mx-auto text-center px-4"
-              >
-                <blockquote className="text-xl sm:text-2xl md:text-3xl text-[#F4F3DC] font-medium leading-relaxed tracking-tight">
-                  &ldquo;{activeStory.testimonial}&rdquo;
-                </blockquote>
-
-                <div className="mt-6 flex flex-col items-center gap-1">
-                  <span className="text-sm font-semibold text-[#F4F3DC]">{activeStory.personName}</span>
-                  <span className="text-xs text-[#F4F3DC]/70 font-medium">{activeStory.personRole} // {activeStory.clientName} ({activeStory.country})</span>
-                </div>
-              </motion.div>
-
-            </div>
-
-          </div>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }
