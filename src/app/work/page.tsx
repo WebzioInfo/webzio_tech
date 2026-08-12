@@ -1,320 +1,369 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
 import InternalNavbar from "@/components/InternalNavbar";
 
-export interface ProjectIndexItem {
+export interface ProjectItem {
   id: string;
   num: string;
-  client: string;
   title: string;
-  domain: string;
-  challenge: string;
-  solution: string;
-  metricLabel: string;
-  metricValue: string;
-  techStack: string[];
+  subtitle: string;
+  client: string;
+  category: string;
   year: string;
+  summary: string;
+  builtFor: string;
+  solution: string;
+  impactLabel: string;
+  impactValue: string;
+  image: string;
+  secondaryImage?: string;
+  theme: "light" | "dark";
 }
 
-const PROJECTS: ProjectIndexItem[] = [
+const PROJECTS: ProjectItem[] = [
   {
     id: "kenby-erp",
     num: "01",
+    title: "Kenby Operations System",
+    subtitle: "Business Operations & Inventory",
     client: "Ernad Beverages",
-    title: "Kenby ERP Orchestration",
-    domain: "Enterprise Infrastructure",
-    challenge: "Beverage manufacturing telemetry was fragmented across physical logs and high-latency spreadsheets, stalling real-time inventory decisions.",
-    solution: "We engineered a real-time reactive ERP platform centralizing inventory, automated batch tracking, and millisecond-accurate dispatch pipelines.",
-    metricLabel: "Traceability",
-    metricValue: "99.9% Batch Accuracy",
-    techStack: ["Next.js", "Node.js", "PostgreSQL", "Docker", "AWS Edge"],
+    category: "Business Operations",
     year: "2026",
+    summary: "An integrated business platform that brings bottling tracking, inventory management, and daily dispatch into one place.",
+    builtFor: "Beverage Manufacturing & Distribution",
+    solution: "We replaced manual spreadsheets with a live operational platform that connects factory floors, warehouse stock, and delivery teams in real time.",
+    impactLabel: "Dispatch Precision",
+    impactValue: "99.9% Order Accuracy",
+    image: "/kenby-erp.png",
+    secondaryImage: "/ernad-showcase.png",
+    theme: "dark",
   },
   {
     id: "billaura",
     num: "02",
-    client: "BillAura Technologies",
     title: "BillAura Financial Engine",
-    domain: "SaaS & Cloud Routing",
-    challenge: "B2B client billing systems experienced database locks and query timeouts during monthly high-throughput invoice cycles.",
-    solution: "We restructured their database layer and built a distributed task queue utilizing Go to parallelize invoice calculations.",
-    metricLabel: "Throughput Speed",
-    metricValue: "300% Invoicing Speedup",
-    techStack: ["React", "TypeScript", "Go", "GraphQL", "Kubernetes"],
+    subtitle: "Billing & Invoicing Automation",
+    client: "BillAura Technologies",
+    category: "Financial Systems",
     year: "2026",
+    summary: "A high-speed financial management platform that automates client invoicing, payment reconciliation, and monthly reporting.",
+    builtFor: "High-Volume B2B Enterprises",
+    solution: "We rebuilt their core billing pipeline to eliminate system lockups during peak invoice cycles, keeping financial records instant and accurate.",
+    impactLabel: "Billing Speedup",
+    impactValue: "300% Faster Cycles",
+    image: "/billaura-accounting.png",
+    theme: "light",
   },
   {
     id: "adotzee",
     num: "03",
+    title: "Adotzee Online Admissions",
+    subtitle: "Student Admissions & Enrollment",
     client: "Adotzee Education",
-    title: "Adotzee Smart Admits",
-    domain: "AI Integration Systems",
-    challenge: "University applicants faced slow verification timelines due to manually audited eligibility protocols.",
-    solution: "We deployed automated eligibility parsing pipelines using intelligent heuristic engines to decrease evaluation times.",
-    metricLabel: "Conversions",
-    metricValue: "120k+ Successful Admits",
-    techStack: ["Next.js", "ASP.NET Core", "SQL Server", "AI Engine"],
+    category: "Education Platform",
     year: "2025",
+    summary: "An online student application portal that helps applicants discover programs, submit records, and receive instant feedback.",
+    builtFor: "Higher Education Institutions",
+    solution: "We streamlined the application review workflow with automated verification tools, drastically reducing evaluation wait times.",
+    impactLabel: "Student Enrollment",
+    impactValue: "120,000+ Students",
+    image: "/adotzee-platform.png",
+    theme: "dark",
   },
   {
     id: "ramzi-green",
     num: "04",
+    title: "Ramzi Online Storefront",
+    subtitle: "Digital Storefront & Commerce",
     client: "Ramzi Green Living",
-    title: "Ramzi Headless Store",
-    domain: "Full-Stack Web Architectures",
-    challenge: "Traditional e-commerce platforms restricted customization and created loading latency under spikes in social traffic.",
-    solution: "We developed a headless e-commerce store with statically generated pages and edge-cached product catalogs.",
-    metricLabel: "Core Web Vital",
-    metricValue: "60ms Time-to-First-Byte",
-    techStack: ["Next.js", "Shopify GraphQL API", "TailwindCSS", "Stripe"],
+    category: "E-Commerce",
     year: "2025",
+    summary: "A modern online storefront crafted for sustainable lifestyle products with zero-lag product browsing and instant checkout.",
+    builtFor: "Sustainable Consumer Retail",
+    solution: "We designed a high-end visual store experience optimized for mobile shoppers and social media shopping campaigns.",
+    impactLabel: "Page Load Speed",
+    impactValue: "Instant 60ms Load",
+    image: "/ramzi-green.png",
+    theme: "light",
   },
   {
     id: "aquora-erp",
     num: "05",
-    client: "Aquora Water Systems",
-    title: "Aquora Dispatch Telemetry",
-    domain: "Mobile Logistics Platforms",
-    challenge: "Massive water distribution fleets suffered from inefficient route scheduling and offline telemetry sync issues.",
-    solution: "We built a React Native app with local-first offline syncing and dynamically updated routing algorithms.",
-    metricLabel: "Efficiency",
-    metricValue: "40% Fuel Cost Reduction",
-    techStack: ["React Native", "Node.js", "PostgreSQL", "Google Maps API"],
+    title: "Aquzio ERP",
+    subtitle: "Water Manufacturing ERP",
+    client: "Mineral manufactures",
+    category: "Water Manufacturing ERP",
     year: "2026",
+    summary: "A complete business management system built for packaged drinking-water manufacturers to manage their day-to-day operations from one place.",
+    builtFor: "Packaged Drinking Water Manufacturers",
+    solution: "Aquora helps water manufacturing companies manage stock, production, raw materials, sales, accounts, customers, and daily manufacturing operations through one connected system.",
+    impactLabel: "Operational Impact",
+    impactValue: "Connected Operations",
+    image: "/aquora-erp.png",
+    theme: "dark",
   },
   {
     id: "tidymimo",
     num: "06",
+    title: "Tidymimo B2B Portal",
+    subtitle: "Wholesale Ordering & Supplies",
     client: "Tidymimo Hygiene Co.",
-    title: "Tidymimo Procurement Portal",
-    domain: "Full-Stack Web Architectures",
-    challenge: "B2B purchasers experienced friction navigating inventory catalogs and tracking complex order manifests.",
-    solution: "We designed a streamlined, decoupled procurement portal integrated directly with real-time stock systems.",
-    metricLabel: "Procurement Volume",
-    metricValue: "12M+ Units Dispatched",
-    techStack: ["Next.js", "Payload CMS", "TailwindCSS", "Razorpay"],
+    category: "B2B Procurement",
     year: "2025",
+    summary: "A streamlined B2B ordering portal connecting commercial buyers directly with real-time warehouse stock and order tracking.",
+    builtFor: "Hygiene & Commercial Supply",
+    solution: "We simplified complex B2B wholesale purchasing into a clean, 3-click ordering workflow with automated reorder reminders.",
+    impactLabel: "Units Dispatched",
+    impactValue: "12M+ Dispatched",
+    image: "/tidymimo-ecommerce.png",
+    theme: "light",
   },
-];
 
-const DIRECTIVES = [
-  {
-    id: "01",
-    label: "Zero Ornamental Debt",
-    desc: "We write clean, strictly typed code and design purposeful interfaces. No decoration, no visual bloat, zero architectural compromise.",
-  },
-  {
-    id: "02",
-    label: "Latency is a Flaw",
-    desc: "Performance is not optional. We deploy lightweight edge workers, optimized database indices, and sub-50ms APIs.",
-  },
-  {
-    id: "03",
-    label: "Decoupled Architecture",
-    desc: "Systems are engineered to fail gracefully. We split complex monoliths into modular, scalable, and independent services.",
-  },
-  {
-    id: "04",
-    label: "Uncompromising Detail",
-    desc: "From strict type verification to responsive fluid layout ratios, we audit every execution parameter.",
-  },
 ];
 
 export default function WorkPage() {
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
+  const [activeModalProject, setActiveModalProject] = useState<ProjectItem | null>(null);
+
+  // Main Page Scroll Tracking
+  const containerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="min-h-screen bg-[#F4F3DC] text-[#2D151F] selection:bg-[#2D151F] selection:text-[#FAF8F3] font-inter overflow-x-hidden">
-      {/* Dynamic Island Navigation Component */}
+    <div
+      ref={containerRef}
+      className="min-h-screen bg-[#F4F3DC] text-[#2D151F] selection:bg-[#2D151F] selection:text-[#FAF8F3] font-sans overflow-x-hidden"
+    >
+      {/* Dynamic Navbar */}
       <InternalNavbar active="work" />
 
-      {/* Statement Header Section */}
-      <header className="relative w-full pt-36 sm:pt-48 pb-20 px-margin-mobile md:px-margin-desktop border-b border-[#2D151F]/10">
-        <div className="max-w-4xl mx-auto flex flex-col gap-6">
-          <span className="font-label-mono text-xs uppercase tracking-[0.25em] text-[#C0714A] font-bold">
-            TRACK RECORD
-          </span>
-          <h1 className="font-display-hero text-4xl sm:text-6xl md:text-7xl font-black text-[#2D151F] leading-[1.04] tracking-tight">
-            We build systems <br />
-            <span className="font-serif italic font-normal text-[#C0714A]">that execute with clarity.</span>
-          </h1>
-          <p className="font-body-lg text-body-lg text-[#2D151F]/80 leading-relaxed font-normal max-w-2xl pt-2">
-            No placeholder images. No cosmetic grids. The strength of Webzio software is proven in code execution, high system reliability, and measurable performance results.
-          </p>
+      {/* =========================================================
+          SECTION 01 — REFINED HERO (Matching Homepage Aesthetics)
+         ========================================================= */}
+      <header className="relative w-full pt-36 sm:pt-48 pb-16 sm:pb-24 px-margin-mobile md:px-margin-desktop bg-[#F4F3DC]">
+        <div className="max-w-6xl mx-auto flex flex-col gap-6">
+
+          {/* Subtle Homepage Kicker */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="flex items-center gap-3"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#C0714A]" />
+            <span className="font-sans text-[11px] uppercase tracking-[0.2em] font-semibold text-[#2D151F]/50">
+              SELECTED WORK
+            </span>
+          </motion.div>
+
+          {/* Refined Homepage Headline (font-weight: 400-500, clamp scale) */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="font-sans text-[clamp(2.5rem,5.5vw,5.5rem)] font-normal text-[#2D151F] tracking-[-0.035em] leading-[1.02] max-w-4xl"
+          >
+            A collection of digital experiences built for{" "}
+            <span className="font-medium text-[#C0714A]">real businesses.</span>
+          </motion.h1>
+
+          {/* Supporting Text */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="font-sans text-base sm:text-lg text-[#2D151F]/70 font-normal leading-relaxed max-w-2xl pt-2"
+          >
+            We design and engineer business systems, custom software, and online platforms tailored around how modern teams operate and grow.
+          </motion.p>
+
+          <div className="flex items-center gap-4 pt-4 text-xs text-[#2D151F]/45 font-medium tracking-wide">
+            <span>08 FEATURED PROJECTS</span>
+            <span>•</span>
+            <span>SCROLL DOWN TO UNFOLD THE STACK ↓</span>
+          </div>
+
         </div>
       </header>
 
-      {/* Interactive Work Index (Text-Only Editorial List) */}
-      <main className="w-full py-16 px-margin-mobile md:px-margin-desktop">
-        <div className="max-w-4xl mx-auto flex flex-col">
-          
-          {/* Section Header */}
-          <div className="pb-8 border-b border-[#2D151F]/10 mb-8 flex justify-between items-end">
-            <span className="font-label-mono text-[10px] uppercase tracking-widest text-[#2D151F]/50 font-bold">
-              [ CASE STUDIES INDEX ]
-            </span>
-            <span className="font-label-mono text-[10px] uppercase tracking-widest text-[#2D151F]/50 hidden sm:inline">
-              SELECT ITEM TO UNLOCK DATA
-            </span>
-          </div>
-
-          {/* List Flow */}
-          <div className="flex flex-col">
-            {PROJECTS.map((project, idx) => {
-              const isHovered = hoveredIdx === idx;
-              const isExpanded = expandedIdx === idx;
-
-              return (
-                <div
-                  key={project.id}
-                  onMouseEnter={() => setHoveredIdx(idx)}
-                  onMouseLeave={() => setHoveredIdx(null)}
-                  onClick={() => setExpandedIdx(isExpanded ? null : idx)}
-                  className="border-b border-[#2D151F]/10 py-8 cursor-pointer transition-all duration-300 relative group"
-                >
-                  {/* Hover Accent Bar */}
-                  <div className="absolute top-0 left-0 w-1.5 h-full bg-[#C0714A] origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-300" />
-
-                  {/* Header Row */}
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pl-4">
-                    <div className="flex items-baseline gap-4">
-                      <span className="font-label-mono text-xs font-bold text-[#C0714A]">
-                        {project.num}
-                      </span>
-                      <h2 className="font-display-hero text-2xl sm:text-4xl font-extrabold text-[#2D151F] group-hover:text-[#C0714A] transition-colors duration-300">
-                        {project.title}
-                      </h2>
-                    </div>
-
-                    <div className="flex items-center gap-4 text-right">
-                      <span className="font-label-mono text-xs uppercase tracking-wider text-[#2D151F]/50">
-                        {project.domain}
-                      </span>
-                      <span className="font-label-mono text-xs text-[#2D151F]/30">{project.year}</span>
-                    </div>
-                  </div>
-
-                  {/* Expandable Case Narrative Panel */}
-                  <AnimatePresence initial={false}>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden pl-4 pr-4"
-                      >
-                        <div className="pt-6 grid grid-cols-1 md:grid-cols-12 gap-8 text-[#2D151F]">
-                          
-                          {/* Narrative Columns */}
-                          <div className="md:col-span-8 flex flex-col gap-4">
-                            <div>
-                              <span className="font-label-mono text-[10px] text-[#2D151F]/50 uppercase tracking-widest block mb-1">
-                                CHALLENGE
-                              </span>
-                              <p className="font-body-md text-sm text-[#2D151F]/80 leading-relaxed font-normal">
-                                {project.challenge}
-                              </p>
-                            </div>
-                            <div>
-                              <span className="font-label-mono text-[10px] text-[#2D151F]/50 uppercase tracking-widest block mb-1">
-                                SOLUTION
-                              </span>
-                              <p className="font-body-md text-sm text-[#2D151F]/80 leading-relaxed font-normal">
-                                {project.solution}
-                              </p>
-                            </div>
-                          </div>
-
-                          {/* Metric & Tech Stack */}
-                          <div className="md:col-span-4 flex flex-col gap-6 border-t md:border-t-0 md:border-l border-[#2D151F]/10 pt-6 md:pt-0 md:pl-6">
-                            <div>
-                              <span className="font-label-mono text-[10px] text-[#C0714A] uppercase tracking-widest block mb-1 font-bold">
-                                KEY METRIC
-                              </span>
-                              <span className="font-display-hero text-2xl font-bold text-[#2D151F]">
-                                {project.metricValue}
-                              </span>
-                            </div>
-
-                            <div>
-                              <span className="font-label-mono text-[10px] text-[#2D151F]/50 uppercase tracking-widest block mb-1">
-                                INFRASTRUCTURE
-                              </span>
-                              <div className="flex flex-wrap gap-1">
-                                {project.techStack.map((tech) => (
-                                  <span
-                                    key={tech}
-                                    className="font-label-mono text-[10px] text-[#2D151F]/70 bg-[#2D151F]/5 px-2 py-0.5 rounded"
-                                  >
-                                    {tech}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-                          </div>
-
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                </div>
-              );
-            })}
-          </div>
-
+      {/* =========================================================
+          SECTION 02 — PHYSICAL STACKED PROJECT CARDS SYSTEM
+         ========================================================= */}
+      <main className="w-full relative pb-32">
+        <div className="max-w-6xl mx-auto px-margin-mobile md:px-margin-desktop flex flex-col gap-12 sm:gap-20">
+          {PROJECTS.map((project, idx) => (
+            <StackedProjectCard
+              key={project.id}
+              project={project}
+              index={idx}
+              total={PROJECTS.length}
+              onOpenModal={() => setActiveModalProject(project)}
+            />
+          ))}
         </div>
       </main>
 
-      {/* Engineering Principles / Capabilities List */}
-      <section className="w-full py-20 px-margin-mobile md:px-margin-desktop border-t border-b border-[#2D151F]/10">
-        <div className="max-w-4xl mx-auto flex flex-col gap-12">
-          <span className="font-label-mono text-xs uppercase tracking-[0.25em] text-[#C0714A] font-bold">
-            ENGINEERING PRINCIPLES
-          </span>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-12">
-            {DIRECTIVES.map((directive) => (
-              <div key={directive.id} className="flex flex-col gap-2">
-                <div className="flex items-center gap-3">
-                  <span className="font-label-mono text-xs text-[#C0714A] font-bold">{directive.id}</span>
-                  <h3 className="font-display-hero text-lg font-bold text-[#2D151F]">{directive.label}</h3>
+      {/* =========================================================
+          INTERACTIVE CASE STUDY MODAL
+         ========================================================= */}
+      <AnimatePresence>
+        {activeModalProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveModalProject(null)}
+            className="fixed inset-0 z-50 bg-[#2D151F]/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 overflow-y-auto"
+          >
+            <motion.div
+              initial={{ scale: 0.94, y: 20, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.94, y: 20, opacity: 0 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl bg-[#F4F3DC] text-[#2D151F] rounded-[28px] overflow-hidden shadow-2xl border border-[#2D151F]/15 my-auto max-h-[90vh] flex flex-col font-sans"
+            >
+              {/* Modal Header */}
+              <div className="p-6 sm:p-8 border-b border-[#2D151F]/10 flex items-center justify-between bg-[#FAF8F3]">
+                <div>
+                  <span className="font-sans text-xs font-semibold text-[#C0714A] uppercase tracking-wider">
+                    PROJECT CASE STUDY — {activeModalProject.num}
+                  </span>
+                  <h3 className="font-sans text-2xl sm:text-3xl font-medium text-[#2D151F] tracking-[-0.03em]">
+                    {activeModalProject.title}
+                  </h3>
                 </div>
-                <p className="font-body-md text-xs text-[#2D151F]/70 leading-relaxed font-normal">
-                  {directive.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Text-Focused CTA Inquiry Trigger */}
-      <section className="w-full py-24 sm:py-36 bg-[#FFFFFF] text-[#2D151F] text-center px-margin-mobile md:px-margin-desktop">
-        <div className="max-w-4xl mx-auto flex flex-col items-center gap-8">
-          <span className="font-label-mono text-xs uppercase tracking-[0.25em] text-[#C0714A] font-bold bg-[#C0714A]/10 px-3 py-1 rounded-full">
-            INQUIRY
+                <button
+                  onClick={() => setActiveModalProject(null)}
+                  className="w-9 h-9 rounded-full bg-[#2D151F] text-[#FAF8F3] flex items-center justify-center font-medium text-base hover:bg-[#C0714A] transition-colors"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-6 sm:p-10 overflow-y-auto space-y-8">
+
+                {/* Main Screenshot */}
+                <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#2D151F] border border-[#2D151F]/10 shadow-md">
+                  <Image
+                    src={activeModalProject.image}
+                    alt={activeModalProject.title}
+                    fill
+                    className="object-cover object-top"
+                  />
+                </div>
+
+                {/* Key Metrics */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 p-6 rounded-2xl bg-[#2D151F]/5 border border-[#2D151F]/10">
+                  <div>
+                    <span className="font-sans text-[10px] uppercase tracking-wider text-[#C0714A] font-semibold block mb-1">
+                      CLIENT
+                    </span>
+                    <span className="font-sans text-base font-medium text-[#2D151F]">
+                      {activeModalProject.client}
+                    </span>
+                  </div>
+
+                  <div>
+                    <span className="font-sans text-[10px] uppercase tracking-wider text-[#C0714A] font-semibold block mb-1">
+                      INDUSTRY
+                    </span>
+                    <span className="font-sans text-base font-medium text-[#2D151F]">
+                      {activeModalProject.builtFor}
+                    </span>
+                  </div>
+
+                  <div>
+                    <span className="font-sans text-[10px] uppercase tracking-wider text-[#C0714A] font-semibold block mb-1">
+                      KEY RESULT
+                    </span>
+                    <span className="font-sans text-base font-semibold text-[#C0714A]">
+                      {activeModalProject.impactValue}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Plain Language Narrative */}
+                <div className="space-y-3">
+                  <h4 className="font-sans text-lg font-medium text-[#2D151F] tracking-tight">
+                    Business Purpose & Custom Deliverable
+                  </h4>
+                  <p className="font-sans text-base text-[#2D151F]/80 leading-relaxed font-normal">
+                    {activeModalProject.summary}
+                  </p>
+                  <p className="font-sans text-sm text-[#2D151F]/75 leading-relaxed font-normal pt-1">
+                    {activeModalProject.solution}
+                  </p>
+                </div>
+
+                {/* Secondary Image if Available */}
+                {activeModalProject.secondaryImage && (
+                  <div className="space-y-3 pt-3 border-t border-[#2D151F]/10">
+                    <span className="font-sans text-[10px] uppercase tracking-wider text-[#2D151F]/50 font-semibold block">
+                      SYSTEM INTERFACE VIEW
+                    </span>
+                    <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#2D151F] border border-[#2D151F]/10">
+                      <Image
+                        src={activeModalProject.secondaryImage}
+                        alt={`${activeModalProject.title} Interface`}
+                        fill
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {/* Modal Footer CTA */}
+                <div className="pt-6 border-t border-[#2D151F]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <span className="font-sans text-xs text-[#2D151F]/60 font-medium">
+                    Looking to build something similar for your company?
+                  </span>
+
+                  <Link
+                    href="/#contact"
+                    onClick={() => setActiveModalProject(null)}
+                    className="inline-flex items-center gap-2.5 bg-[#2D151F] text-[#FAF8F3] px-6 py-3 rounded-full font-sans text-xs uppercase tracking-wider font-semibold hover:bg-[#C0714A] transition-colors"
+                  >
+                    <span>START A PROJECT</span>
+                    <span>→</span>
+                  </Link>
+                </div>
+
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* =========================================================
+          SECTION 03 — FINAL CLOSING CALL TO ACTION
+         ========================================================= */}
+      <section className="relative w-full py-28 sm:py-36 bg-[#FFFFFF] text-[#2D151F] px-margin-mobile md:px-margin-desktop border-t border-[#2D151F]/10 font-sans">
+        <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-6 relative z-10">
+
+          <span className="font-sans text-xs uppercase tracking-[0.2em] text-[#C0714A] font-semibold bg-[#C0714A]/10 px-4 py-1.5 rounded-full">
+            START A CONVERSATION
           </span>
 
-          <h2 className="font-display-hero text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#2D151F] tracking-tight leading-tight max-w-2xl">
-            Let&apos;s build software that quietly speaks for itself.
+          <h2 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-normal text-[#2D151F] tracking-[-0.035em] leading-[1.06] max-w-2xl">
+            Have something <br />
+            <span className="font-medium text-[#C0714A]">worth building?</span>
           </h2>
 
-          <p className="font-body-lg text-body-lg text-[#2D151F]/80 max-w-xl font-normal leading-relaxed">
-            Collaborate with our team of senior systems engineers and product designers to build your next scale-ready platform.
+          <p className="font-sans text-base sm:text-lg text-[#2D151F]/75 max-w-xl font-normal leading-relaxed">
+            Tell us what you&apos;re trying to build, improve or grow. We&apos;ll help you find the right digital solution for your business.
           </p>
 
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-8">
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-5">
             <Link
               href="/#contact"
-              className="group inline-flex items-center gap-3.5 bg-[#2D151F] text-[#FAF8F3] border-2 border-[#2D151F] px-8 py-3.5 rounded-full font-label-mono text-[13px] tracking-wide uppercase font-bold transition-all duration-300 hover:bg-[#8B4D62] hover:border-[#8B4D62] shadow-xl active:scale-95"
+              className="group inline-flex items-center gap-3.5 bg-[#2D151F] text-[#FAF8F3] border-2 border-[#2D151F] px-8 py-3.5 rounded-full font-sans text-xs tracking-wider uppercase font-semibold transition-all duration-300 hover:bg-[#C0714A] hover:border-[#C0714A] shadow-lg active:scale-95"
             >
-              <span>Get In Touch</span>
+              <span>START A PROJECT</span>
               <span className="w-5 h-5 rounded-full bg-[#FAF8F3] text-[#2D151F] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
                 <svg viewBox="0 0 16 16" className="w-3 h-3 fill-current">
                   <path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 8 8.22 4.28a.75.75 0 0 1 0-1.5H13a.75.75 0 0 1 0 1.5z" />
@@ -323,34 +372,163 @@ export default function WorkPage() {
               </span>
             </Link>
 
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2 bg-transparent text-[#2D151F] border-2 border-[#2D151F]/20 px-8 py-3.5 rounded-full font-label-mono text-[13px] tracking-wide uppercase font-semibold transition-all duration-300 hover:border-[#2D151F] hover:bg-[#2D151F]/5"
+            <Link
+              href="/services"
+              className="group inline-flex items-center justify-center gap-2 bg-transparent text-[#2D151F] border-2 border-[#2D151F]/20 px-8 py-3.5 rounded-full font-sans text-xs tracking-wider uppercase font-medium transition-all duration-300 hover:border-[#2D151F] hover:bg-[#2D151F]/5"
             >
-              <span>Browse Docs</span>
-            </a>
+              <span>EXPLORE SERVICES</span>
+            </Link>
           </div>
+
         </div>
 
         {/* Minimalist Footer Bar */}
-        <div className="max-w-4xl mx-auto mt-24 pt-12 border-t border-[#2D151F]/10 flex flex-col sm:flex-row items-center justify-between gap-6 font-label-mono text-xs text-[#2D151F]/60">
+        <div className="max-w-6xl mx-auto mt-24 pt-12 border-t border-[#2D151F]/10 flex flex-col sm:flex-row items-center justify-between gap-6 font-sans text-xs text-[#2D151F]/55">
           <div className="flex items-center gap-3">
             <Link href="/" className="inline-block">
-              <span className="font-bold tracking-widest text-[#2D151F]">WEBZIO INT.</span>
+              <span className="font-semibold text-[#2D151F] tracking-wider">WEBZIO INTERNATIONAL</span>
             </Link>
             <span>© {new Date().getFullYear()}</span>
           </div>
 
           <nav className="flex items-center gap-6">
-            <Link href="/work" className="text-[#2D151F] font-bold">Work</Link>
+            <Link href="/work" className="text-[#2D151F] font-semibold">Work</Link>
             <Link href="/about" className="hover:text-[#2D151F] transition-colors">About</Link>
             <Link href="/services" className="hover:text-[#2D151F] transition-colors">Services</Link>
-            <Link href="/#contact" className="hover:text-[#2D151F] transition-colors">Contact</Link>
+            <Link href="/contact" className="hover:text-[#2D151F] transition-colors">Contact</Link>
           </nav>
         </div>
       </section>
     </div>
+  );
+}
+
+/* =========================================================
+   STACKED PROJECT CARD COMPONENT (Physical Overlapping Sheet)
+   ========================================================= */
+interface StackedProjectCardProps {
+  project: ProjectItem;
+  index: number;
+  total: number;
+  onOpenModal: () => void;
+}
+
+function StackedProjectCard({
+  project,
+  index,
+  total,
+  onOpenModal,
+}: StackedProjectCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  // Scroll Progress for Stack Motion
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
+
+  // Layered Multi-Speed Displacements inside Panel
+  const panelY = useTransform(scrollYProgress, [0, 0.4, 0.8, 1], ["40px", "0px", "-20px", "-40px"]);
+  const panelScale = useTransform(scrollYProgress, [0.1, 0.4, 0.8, 1], [0.96, 1.0, 0.98, 0.95]);
+  const panelRotate = useTransform(scrollYProgress, [0.2, 0.5, 0.8], [index % 2 === 0 ? 0.8 : -0.8, 0, index % 2 === 0 ? -0.8 : 0.8]);
+
+  const isDark = project.theme === "dark";
+  const bgClass = isDark ? "bg-[#2D151F] text-[#F4F3DC]" : "bg-[#FFFFFF] text-[#2D151F]";
+  const borderClass = isDark ? "border-[#F4F3DC]/15" : "border-[#2D151F]/10";
+  const textMuted = isDark ? "text-[#F4F3DC]/70" : "text-[#2D151F]/70";
+
+  return (
+    <motion.div
+      ref={cardRef}
+      style={{
+        y: panelY,
+        scale: panelScale,
+        rotate: panelRotate,
+      }}
+      className={`sticky top-28 w-full min-h-[72vh] sm:min-h-[78vh] rounded-[28px] p-6 sm:p-12 shadow-2xl border ${borderClass} ${bgClass} flex flex-col justify-between overflow-hidden transition-all duration-300 group cursor-pointer`}
+      onClick={onOpenModal}
+    >
+      {/* Top Bar: Number & Project Name */}
+      <div className="flex items-start justify-between gap-4 border-b border-current/10 pb-6">
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-3">
+            <span className="font-sans text-xs font-semibold text-[#C0714A]">
+              PROJECT {project.num} / 0{total}
+            </span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C0714A]" />
+            <span className="font-sans text-xs opacity-50 uppercase tracking-wider">
+              {project.year}
+            </span>
+          </div>
+
+          <h2 className="font-sans text-2xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.035em] leading-tight">
+            {project.title}
+          </h2>
+        </div>
+
+        <span className={`font-sans text-[10px] uppercase tracking-wider px-3.5 py-1.5 rounded-full font-medium ${isDark ? "bg-[#F4F3DC]/10 text-[#F4F3DC]" : "bg-[#2D151F]/5 text-[#2D151F]"
+          }`}>
+          {project.category}
+        </span>
+      </div>
+
+      {/* Center Visual Canvas (Large Screenshot) */}
+      <div className="my-6 relative aspect-[16/9] sm:aspect-[21/9] w-full rounded-2xl overflow-hidden bg-black/20 border border-current/10 group-hover:shadow-xl transition-shadow duration-500">
+        <Image
+          src={project.image}
+          alt={project.title}
+          fill
+          sizes="(max-width: 1024px) 100vw, 80vw"
+          className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-103"
+        />
+
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+
+        <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+          <span className="font-sans text-[11px] uppercase tracking-wider bg-[#2D151F]/90 backdrop-blur-md text-[#F4F3DC] px-3.5 py-1.5 rounded-full font-semibold border border-[#F4F3DC]/15">
+            {project.client}
+          </span>
+
+          <span className="w-8 h-8 rounded-full bg-[#C0714A] text-[#FAF8F3] flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+            <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 fill-current">
+              <path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 8 8.22 4.28a.75.75 0 0 1 0-1.06z" />
+              <path d="M13 8H2.75a.75.75 0 0 1 0-1.5H13a.75.75 0 0 1 0 1.5z" />
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      {/* Bottom Row: Category & Plain Language Narrative */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end pt-4 border-t border-current/10 font-sans">
+
+        <div className="md:col-span-4 flex flex-col gap-1">
+          <span className="text-[10px] uppercase tracking-wider text-[#C0714A] font-semibold">
+            BUILT FOR
+          </span>
+          <span className="text-sm font-medium">
+            {project.builtFor}
+          </span>
+        </div>
+
+        <div className="md:col-span-5 flex flex-col gap-1">
+          <span className="text-[10px] uppercase tracking-wider text-[#C0714A] font-semibold">
+            BUSINESS SOLUTION
+          </span>
+          <p className={`text-xs sm:text-sm font-normal leading-relaxed ${textMuted}`}>
+            {project.summary}
+          </p>
+        </div>
+
+        <div className="md:col-span-3 flex flex-col items-start md:items-end gap-1">
+          <span className="text-[10px] uppercase tracking-wider text-[#C0714A] font-semibold">
+            OUTCOME
+          </span>
+          <span className="text-base sm:text-lg font-semibold text-[#C0714A]">
+            {project.impactValue}
+          </span>
+        </div>
+
+      </div>
+    </motion.div>
   );
 }
