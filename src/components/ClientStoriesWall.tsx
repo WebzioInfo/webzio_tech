@@ -266,7 +266,7 @@ export default function ClientStoriesWall() {
       <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-3 sm:gap-4 mb-6 sm:mb-8 font-sans">
         <div className="flex items-center gap-3 text-[10px] sm:text-xs uppercase tracking-[0.16em] text-[#F4F3DC]/70 font-medium">
           <span className="w-2 h-2 rounded-full bg-[#C0714A] animate-pulse" />
-          <span>CLIENT EXPERIENCES // TRUSTED BY BUSINESSES</span>
+          <span>CLIENT EXPERIENCES</span>
         </div>
 
         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[58px] font-semibold tracking-tight text-[#F4F3DC] leading-[1.12]">
@@ -314,10 +314,10 @@ export default function ClientStoriesWall() {
                         : { type: "spring", stiffness: 240, damping: 22 }
                     }
                     className={`relative w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 shadow-md ${isSelected
-                        ? "border-[#F4F3DC] shadow-2xl shadow-[#F4F3DC]/40 z-30"
-                        : isHovered
-                          ? "border-[#F4F3DC]/80 shadow-xl shadow-black/60 z-20"
-                          : "border-[#F4F3DC]/30 shadow-lg shadow-black/40 z-10"
+                      ? "border-[#F4F3DC] shadow-2xl shadow-[#F4F3DC]/40 z-30"
+                      : isHovered
+                        ? "border-[#F4F3DC]/80 shadow-xl shadow-black/60 z-20"
+                        : "border-[#F4F3DC]/30 shadow-lg shadow-black/40 z-10"
                       }`}
                   >
                     <Image
@@ -385,10 +385,10 @@ export default function ClientStoriesWall() {
                         : { type: "spring", stiffness: 240, damping: 22 }
                     }
                     className={`relative w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 shadow-md ${isSelected
-                        ? "border-[#F4F3DC] shadow-2xl shadow-[#F4F3DC]/40 z-30"
-                        : isHovered
-                          ? "border-[#F4F3DC]/80 shadow-xl shadow-black/60 z-20"
-                          : "border-[#F4F3DC]/30 shadow-lg shadow-black/40 z-10"
+                      ? "border-[#F4F3DC] shadow-2xl shadow-[#F4F3DC]/40 z-30"
+                      : isHovered
+                        ? "border-[#F4F3DC]/80 shadow-xl shadow-black/60 z-20"
+                        : "border-[#F4F3DC]/30 shadow-lg shadow-black/40 z-10"
                       }`}
                   >
                     <Image
