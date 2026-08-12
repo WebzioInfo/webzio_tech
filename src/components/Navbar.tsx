@@ -14,12 +14,12 @@ export default function Navbar() {
       <div className="hero-nav__notch">
         {/* Smooth Continuous Transition Fillets */}
         <span className="hero-nav__fillet hero-nav__fillet--left" aria-hidden="true">
-          <svg viewBox="0 0 52 30" width="52" height="30" className="hero-nav__fillet-svg" shapeRendering="geometricPrecision">
+          <svg viewBox="0 0 52 30" width="52" height="30" className="hero-nav__fillet-svg" shapeRendering="geometricPrecision" preserveAspectRatio="none">
             <path d="M 52 0 L 52 30 C 52 14 26 0 0 0 Z" fill="#2D151F" />
           </svg>
         </span>
         <span className="hero-nav__fillet hero-nav__fillet--right" aria-hidden="true">
-          <svg viewBox="0 0 52 30" width="52" height="30" className="hero-nav__fillet-svg" shapeRendering="geometricPrecision">
+          <svg viewBox="0 0 52 30" width="52" height="30" className="hero-nav__fillet-svg" shapeRendering="geometricPrecision" preserveAspectRatio="none">
             <path d="M 0 0 L 0 30 C 0 14 26 0 52 0 Z" fill="#2D151F" />
           </svg>
         </span>
