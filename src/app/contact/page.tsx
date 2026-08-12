@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import InternalNavbar from "@/components/InternalNavbar";
@@ -240,8 +241,15 @@ export default function ContactPage() {
       {/* Website Footer (Reused Homepage Design Exactly) */}
       <footer className="w-full py-12 md:py-margin-desktop px-margin-mobile md:px-margin-desktop flex flex-col gap-gutter bg-[#2D151F] border-t border-[#F4F1EA]/10 text-[#F4F1EA]">
         <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-8 md:gap-12">
-          <div className="font-display-hero text-center text-5xl uppercase tracking-tighter leading-none text-[#F4F1EA]">
-            WEBZIO
+          <div className="relative w-full max-w-[280px] sm:max-w-[420px] md:max-w-[550px] lg:max-w-[650px] flex items-center justify-center md:justify-start">
+            <Image
+              src="/webzio-footer-logo.png"
+              alt="Webzio"
+              width={650}
+              height={180}
+              className="w-full h-auto object-contain"
+              priority
+            />
           </div>
           <div className="flex flex-wrap justify-center gap-6 md:gap-8">
             <a

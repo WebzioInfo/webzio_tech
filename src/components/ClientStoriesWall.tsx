@@ -231,7 +231,7 @@ export default function ClientStoriesWall() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 w-full min-h-screen bg-[#2D151F] text-[#F4F3DC] py-10 md:py-32 px-4 md:px-8 select-none"
+      className="relative z-10 w-full bg-[#2D151F] text-[#F4F3DC] pt-10 sm:pt-16 md:pt-24 pb-6 sm:pb-8 md:pb-12 px-4 md:px-8 select-none"
     >
       {/* ─── SCROLL-DRIVEN ARCHITECTURAL OVERLAY CURVE ─── */}
       <div className="absolute top-0 inset-x-0 w-full overflow-hidden leading-none pointer-events-none -translate-y-[99.5%] z-20">
@@ -263,30 +263,26 @@ export default function ClientStoriesWall() {
       />
 
       {/* ─── SECTION EDITORIAL HEADER ─── */}
-      <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
-        <div className="flex items-center gap-3 font-label-mono text-[10px] sm:text-xs uppercase tracking-widest text-[#F4F3DC]/70">
+      <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-3 sm:gap-4 mb-6 sm:mb-8 font-sans">
+        <div className="flex items-center gap-3 text-[10px] sm:text-xs uppercase tracking-[0.16em] text-[#F4F3DC]/70 font-medium">
           <span className="w-2 h-2 rounded-full bg-[#C0714A] animate-pulse" />
-          <span>ENGINEERING PARTNERSHIPS // VERIFIED OUTCOMES</span>
+          <span>CLIENT EXPERIENCES // TRUSTED BY BUSINESSES</span>
         </div>
 
-        <h2
-          className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#F4F3DC]"
-          style={{ fontFamily: "'Playfair Display', 'Canela', 'Ivy Mode', 'Instrument Serif', serif" }}
-        >
-          Engineering Partnerships Across Global Leaders
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[58px] font-semibold tracking-tight text-[#F4F3DC] leading-[1.12]">
+          What our clients say<br className="hidden sm:block" /> about working with Webzio
         </h2>
 
-        <p className="text-sm sm:text-base md:text-lg text-[#F4F3DC]/65 max-w-2xl font-light leading-relaxed">
-          Select a partner to explore verified engineering case outcomes across bottling automation, diagnostics, smart grid OS, and fintech infrastructure.
+        <p className="text-sm sm:text-base md:text-[17px] text-[#F4F3DC]/75 max-w-[680px] font-normal leading-relaxed">
+          Real experiences from businesses we&apos;ve helped build, launch, automate and grow through technology.
         </p>
       </div>
 
-      {/* ─── SCALED HORIZONTAL TIMELINE GALLERY FOR ALL SCREEN SIZES ─── */}
-      <div className="relative z-10 max-w-6xl mx-auto mt-8 sm:mt-12 md:mt-16 flex flex-col gap-4 sm:gap-5 items-center justify-center w-full">
+      {/* ─── SCALED HORIZONTAL GALLERY FOR ALL SCREEN SIZES (FLOATING AVATARS) ─── */}
+      <div className="relative z-10 max-w-6xl mx-auto mt-6 sm:mt-8 md:mt-12 flex flex-col gap-4 sm:gap-5 items-center justify-center w-full">
         
         {/* ROW 1 (7 AVATARS) */}
         <div className="relative w-full flex items-center justify-center">
-          <div className="absolute inset-x-2 sm:inset-x-6 top-1/2 -translate-y-1/2 h-px bg-[#F4F3DC]/15 pointer-events-none" />
           <motion.div
             animate={{ y: [0, 1, 0] }}
             transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
@@ -317,12 +313,12 @@ export default function ClientStoriesWall() {
                         ? { y: { duration: 3, ease: "easeInOut", repeat: Infinity } }
                         : { type: "spring", stiffness: 240, damping: 22 }
                     }
-                    className={`relative w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 ${
+                    className={`relative w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 shadow-md ${
                       isSelected
                         ? "border-[#F4F3DC] shadow-2xl shadow-[#F4F3DC]/40 z-30"
                         : isHovered
-                        ? "border-[#F4F3DC]/70 shadow-xl shadow-black/50 z-20"
-                        : "border-[#F4F3DC]/25 z-10"
+                        ? "border-[#F4F3DC]/80 shadow-xl shadow-black/60 z-20"
+                        : "border-[#F4F3DC]/30 shadow-lg shadow-black/40 z-10"
                     }`}
                   >
                     <Image
@@ -330,7 +326,7 @@ export default function ClientStoriesWall() {
                       alt={story.clientName}
                       fill
                       className={`object-cover transition-all duration-500 ${
-                        isSelected || isHovered ? "grayscale-0" : "grayscale opacity-80"
+                        isSelected || isHovered ? "grayscale-0" : "grayscale opacity-85"
                       }`}
                       sizes="(max-width: 768px) 40px, 80px"
                     />
@@ -344,11 +340,11 @@ export default function ClientStoriesWall() {
                         animate={{ opacity: 1, y: -8, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.9 }}
                         transition={{ duration: 0.18 }}
-                        className="absolute bottom-full left-1/2 -translate-x-1/2 pointer-events-none whitespace-nowrap bg-[#F4F3DC] text-[#2D151F] px-3.5 py-1.5 rounded-full shadow-2xl z-40 border border-[#2D151F]/10 hidden sm:flex items-center gap-2"
+                        className="absolute bottom-full left-1/2 -translate-x-1/2 pointer-events-none whitespace-nowrap bg-[#F4F3DC] text-[#2D151F] px-3.5 py-1.5 rounded-full shadow-2xl z-40 border border-[#2D151F]/10 hidden sm:flex items-center gap-2 font-sans"
                       >
                         <span className="w-2 h-2 rounded-full bg-[#C0714A]" />
-                        <span className="text-xs font-bold font-sans">{story.clientName}</span>
-                        <span className="text-[10px] text-[#2D151F]/70 font-mono">({story.country})</span>
+                        <span className="text-xs font-semibold">{story.clientName}</span>
+                        <span className="text-[10px] text-[#2D151F]/70 font-medium">({story.country})</span>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -360,7 +356,6 @@ export default function ClientStoriesWall() {
 
         {/* ROW 2 (5 AVATARS) */}
         <div className="relative w-full flex items-center justify-center">
-          <div className="absolute inset-x-6 sm:inset-x-12 top-1/2 -translate-y-1/2 h-px bg-[#F4F3DC]/15 pointer-events-none" />
           <motion.div
             animate={{ y: [0, -1, 0] }}
             transition={{ duration: 4.5, ease: "easeInOut", repeat: Infinity, delay: 0.5 }}
@@ -391,12 +386,12 @@ export default function ClientStoriesWall() {
                         ? { y: { duration: 3, ease: "easeInOut", repeat: Infinity } }
                         : { type: "spring", stiffness: 240, damping: 22 }
                     }
-                    className={`relative w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 ${
+                    className={`relative w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 cursor-pointer transition-all duration-300 shadow-md ${
                       isSelected
                         ? "border-[#F4F3DC] shadow-2xl shadow-[#F4F3DC]/40 z-30"
                         : isHovered
-                        ? "border-[#F4F3DC]/70 shadow-xl shadow-black/50 z-20"
-                        : "border-[#F4F3DC]/25 z-10"
+                        ? "border-[#F4F3DC]/80 shadow-xl shadow-black/60 z-20"
+                        : "border-[#F4F3DC]/30 shadow-lg shadow-black/40 z-10"
                     }`}
                   >
                     <Image
@@ -404,7 +399,7 @@ export default function ClientStoriesWall() {
                       alt={story.clientName}
                       fill
                       className={`object-cover transition-all duration-500 ${
-                        isSelected || isHovered ? "grayscale-0" : "grayscale opacity-80"
+                        isSelected || isHovered ? "grayscale-0" : "grayscale opacity-85"
                       }`}
                       sizes="(max-width: 768px) 40px, 80px"
                     />
@@ -418,11 +413,11 @@ export default function ClientStoriesWall() {
                         animate={{ opacity: 1, y: -8, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.9 }}
                         transition={{ duration: 0.18 }}
-                        className="absolute bottom-full left-1/2 -translate-x-1/2 pointer-events-none whitespace-nowrap bg-[#F4F3DC] text-[#2D151F] px-3.5 py-1.5 rounded-full shadow-2xl z-40 border border-[#2D151F]/10 hidden sm:flex items-center gap-2"
+                        className="absolute bottom-full left-1/2 -translate-x-1/2 pointer-events-none whitespace-nowrap bg-[#F4F3DC] text-[#2D151F] px-3.5 py-1.5 rounded-full shadow-2xl z-40 border border-[#2D151F]/10 hidden sm:flex items-center gap-2 font-sans"
                       >
                         <span className="w-2 h-2 rounded-full bg-[#C0714A]" />
-                        <span className="text-xs font-bold font-sans">{story.clientName}</span>
-                        <span className="text-[10px] text-[#2D151F]/70 font-mono">({story.country})</span>
+                        <span className="text-xs font-semibold">{story.clientName}</span>
+                        <span className="text-[10px] text-[#2D151F]/70 font-medium">({story.country})</span>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -434,10 +429,10 @@ export default function ClientStoriesWall() {
 
       </div>
 
-      {/* ─── APPLE KEYNOTE DIRECT PAGE DETAIL VIEW ─── */}
+      {/* ─── DETAIL VIEW MODAL ─── */}
       <AnimatePresence>
         {activeStory && (
-          <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 md:p-8 select-none">
+          <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 md:p-8 select-none font-sans">
             
             {/* BACKDROP BLUR & DARK MAROON VIGNETTE OVERLAY */}
             <motion.div
@@ -481,7 +476,7 @@ export default function ClientStoriesWall() {
                 </motion.div>
               </motion.div>
 
-              {/* 2. LARGE UNCONTAINED TESTIMONIAL QUOTE */}
+              {/* 2. LARGE UNCONTAINED TESTIMONIAL QUOTE (INTER FONT) */}
               <motion.div
                 initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -489,12 +484,14 @@ export default function ClientStoriesWall() {
                 transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
                 className="max-w-[700px] mx-auto text-center px-4"
               >
-                <blockquote
-                  className="text-2xl sm:text-3xl md:text-4xl text-[#F4F3DC] font-medium leading-relaxed italic tracking-tight"
-                  style={{ fontFamily: "'Playfair Display', 'Canela', 'Cormorant Garamond', 'Instrument Serif', serif" }}
-                >
-                  "{activeStory.testimonial}"
+                <blockquote className="text-xl sm:text-2xl md:text-3xl text-[#F4F3DC] font-medium leading-relaxed tracking-tight">
+                  &ldquo;{activeStory.testimonial}&rdquo;
                 </blockquote>
+
+                <div className="mt-6 flex flex-col items-center gap-1">
+                  <span className="text-sm font-semibold text-[#F4F3DC]">{activeStory.personName}</span>
+                  <span className="text-xs text-[#F4F3DC]/70 font-medium">{activeStory.personRole} // {activeStory.clientName} ({activeStory.country})</span>
+                </div>
               </motion.div>
 
             </div>

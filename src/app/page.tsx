@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import EngineeringEcosystem from "@/components/EngineeringEcosystem";
 import ClientStoriesWall from "@/components/ClientStoriesWall";
@@ -70,12 +71,6 @@ function PremiumCTA({
 }
 
 export default function Home() {
-  // Email input and transmission status states
-  const [email, setEmail] = useState("");
-  const [transmissionStatus, setTransmissionStatus] = useState<
-    "idle" | "transmitting" | "success" | "error"
-  >("idle");
-
   const manifestoRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -164,22 +159,6 @@ export default function Home() {
     };
   }, []);
 
-  const handleTransmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !email.includes("@")) {
-      setTransmissionStatus("error");
-      setTimeout(() => setTransmissionStatus("idle"), 3000);
-      return;
-    }
-
-    setTransmissionStatus("transmitting");
-    setTimeout(() => {
-      setTransmissionStatus("success");
-      setEmail("");
-      setTimeout(() => setTransmissionStatus("idle"), 5000);
-    }, 1500);
-  };
-
   return (
     <>
       {/* 1. Premium Editorial Hero */}
@@ -252,57 +231,44 @@ export default function Home() {
         {/* 5. Living Wall of Client Stories */}
         <ClientStoriesWall />
 
-        {/* 7. Project Entry (Invitation) */}
-        <section className="bg-on-background text-primary-container py-10 md:py-48 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative z-10">
+        {/* 7. Project Entry / Contact CTA Section */}
+        <section className="bg-[#2D151F] text-[#F4F3DC] pt-12 md:pt-20 pb-20 md:pb-32 px-margin-mobile md:px-margin-desktop text-center overflow-hidden relative z-10 border-t border-[#F4F3DC]/10 font-sans">
           {/* Floating Background Text */}
-          <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none opacity-[0.02]">
-            <span className="font-display-hero text-[26vw] md:text-[22vw] whitespace-nowrap">
-              CONTACT
+          <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none opacity-[0.025] select-none">
+            <span className="font-mono text-[24vw] font-bold tracking-tighter uppercase text-[#F4F3DC]">
+              BUILD
             </span>
           </div>
-          <div className="relative z-10 max-w-4xl mx-auto">
-            <span className="font-label-mono text-label-mono uppercase tracking-[0.8em] mb-12 block">
-              Secure Initiation
-            </span>
-            <h2 className="font-headline-lg text-3xl sm:text-headline-lg-mobile md:text-[80px] mb-16 leading-none">
-              READY TO BREACH THE STATUS QUO?
+
+          <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center gap-5 md:gap-7">
+            {/* Eyebrow */}
+            <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-[#C0714A] font-semibold">
+              <span className="w-2 h-2 rounded-full bg-[#C0714A] animate-pulse" />
+              <span>LET&apos;S BUILD SOMETHING</span>
+            </div>
+
+            {/* Main Heading (Inter 600) */}
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-semibold text-[#F4F3DC] tracking-tight leading-[1.15]">
+              Have a project in mind?
             </h2>
 
-            <form
-              onSubmit={handleTransmit}
-              className="flex flex-col md:flex-row gap-6 justify-center items-center"
-            >
-              <div className="relative w-full md:w-96">
-                <input
-                  className="w-full bg-transparent border-b-3 border-primary-container p-6 font-label-mono text-xl focus:outline-none focus:border-tertiary transition-colors"
-                  placeholder="YOUR_IDENTITY@DOMAIN.SYS"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  disabled={transmissionStatus === "transmitting"}
-                />
-                {transmissionStatus === "success" && (
-                  <span className="absolute left-0 bottom-[-24px] text-xs font-label-mono text-green-400">
-                    [ TRANSMISSION SECURED. SECURE CHANNEL OPEN ]
-                  </span>
-                )}
-                {transmissionStatus === "error" && (
-                  <span className="absolute left-0 bottom-[-24px] text-xs font-label-mono text-error">
-                    [ TRANSMISSION ERROR: INVALID SECURE IDENTITY ]
-                  </span>
-                )}
-              </div>
-              <button
-                type="submit"
-                disabled={transmissionStatus === "transmitting"}
-                className="w-full md:w-auto px-16 py-6 bg-primary-container text-on-background font-headline-md text-xl hover:bg-tertiary hover:text-white transition-all transform hover:-translate-y-2 cursor-pointer disabled:opacity-50"
-              >
-                {transmissionStatus === "transmitting"
-                  ? "TRANSMITTING..."
-                  : "TRANSMIT"}
-              </button>
-            </form>
+            {/* Description (Inter 400) */}
+            <p className="text-sm sm:text-base md:text-lg text-[#F4F3DC]/75 max-w-xl font-normal leading-relaxed">
+              Tell us what you&apos;re building, what you need, or where you&apos;re stuck. We&apos;ll help you figure out the right digital solution.
+            </p>
 
+            {/* Primary Action Button -> Navigates to /contact */}
+            <div className="pt-4">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-3.5 bg-[#F4F3DC] text-[#2D151F] px-8 py-4 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold transition-all duration-300 ease-out hover:bg-[#FFFFFF] hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50 active:scale-95 cursor-pointer min-h-[44px]"
+              >
+                <span>START A CONVERSATION</span>
+                <span className="w-6 h-6 rounded-full bg-[#2D151F] text-[#F4F3DC] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </Link>
+            </div>
           </div>
         </section>
       </main>
@@ -310,8 +276,15 @@ export default function Home() {
       {/* Footer */}
       <footer className="w-full py-12 md:py-margin-desktop px-margin-mobile md:px-margin-desktop flex flex-col gap-gutter bg-on-background border-t-3 border-primary">
         <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-8 md:gap-12">
-          <div className="font-display-hero text-center text-display-hero uppercase tracking-tighter leading-none text-primary-container">
-            WEBZIO
+          <div className="relative w-full max-w-[280px] sm:max-w-[420px] md:max-w-[550px] lg:max-w-[650px] flex items-center justify-center md:justify-start">
+            <Image
+              src="/webzio-footer-logo.png"
+              alt="Webzio"
+              width={650}
+              height={180}
+              className="w-full h-auto object-contain"
+              priority
+            />
           </div>
           <div className="flex flex-wrap justify-center gap-6 md:gap-8">
             <a

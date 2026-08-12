@@ -142,11 +142,7 @@ const Icons = {
       <path d="M12 0s-6.3 7.8-6.3 12.6C5.7 17.5 8.5 24 12 24s6.3-6.5 6.3-11.4C18.3 7.8 12 0 12 0zm.8 19.3V4.7c2.9 3.5 3.8 7.3 3.8 8.9 0 3.3-1.7 5.7-3.8 5.7z" />
     </svg>
   ),
-  supabase: (
-    <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current">
-      <path d="M13.35 24V12.75H22.5L10.65 0V11.25H1.5L13.35 24Z" />
-    </svg>
-  ),
+
   aws: (
     <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current">
       <path d="M12 0L2 6v12l10 6 10-6V6L12 0zm0 3.2l6.8 4.1v7.4L12 18.8 5.2 14.7V7.3L12 3.2z" />
@@ -228,14 +224,14 @@ export const TECH_MODULES: TechModule[] = [
   // Database
   { id: "postgresql", name: "PostgreSQL", category: "DATABASE", brandColor: "#4169E1", tagline: "ACID Relational Engine", deps: ["supabase", "fastapi", "nestjs"], iconSvg: Icons.postgresql },
   { id: "mongodb", name: "MongoDB", category: "DATABASE", brandColor: "#47A248", tagline: "Document Object Store", deps: ["nodejs", "nestjs"], iconSvg: Icons.mongodb },
-  { id: "supabase", name: "Supabase", category: "DATABASE", brandColor: "#3ECF8E", tagline: "Realtime Postgres Platform", deps: ["postgresql", "nextjs"], iconSvg: Icons.supabase },
+  // { id: "supabase", name: "Supabase", category: "DATABASE", brandColor: "#3ECF8E", tagline: "Realtime Postgres Platform", deps: ["postgresql", "nextjs"], iconSvg: Icons.supabase },
 
   // Cloud
   { id: "aws", name: "AWS", category: "CLOUD", brandColor: "#FF9900", tagline: "Global Cloud Infrastructure", deps: ["postgresql", "python", "vercel"], iconSvg: Icons.aws },
-  { id: "vercel", name: "Vercel", category: "CLOUD", brandColor: "#000000", tagline: "Global Edge Network", deps: ["nextjs", "astro", "tailwind"], iconSvg: Icons.vercel },
+  // { id: "vercel", name: "Vercel", category: "CLOUD", brandColor: "#000000", tagline: "Global Edge Network", deps: ["nextjs", "astro", "tailwind"], iconSvg: Icons.vercel },
 
   // AI
-  { id: "openai", name: "OpenAI", category: "AI", brandColor: "#10A37F", tagline: "GPT-4o & Embeddings", deps: ["llms", "rag", "aiagents", "python"], iconSvg: Icons.openai },
+  // { id: "openai", name: "OpenAI", category: "AI", brandColor: "#10A37F", tagline: "GPT-4o & Embeddings", deps: ["llms", "rag", "aiagents", "python"], iconSvg: Icons.openai },
   { id: "llms", name: "LLMs", category: "AI", brandColor: "#C0714A", tagline: "Large Language Foundations", deps: ["rag", "aiagents"], iconSvg: Icons.llms },
   { id: "rag", name: "RAG", category: "AI", brandColor: "#C0714A", tagline: "Vector Retrieval Systems", deps: ["llms", "aiagents", "postgresql"], iconSvg: Icons.rag },
   { id: "aiagents", name: "AI Agents", category: "AI", brandColor: "#C0714A", tagline: "Autonomous Task Executing", deps: ["llms", "python", "fastapi"], iconSvg: Icons.aiagents },
@@ -327,7 +323,7 @@ export default function EngineeringEcosystem() {
 
   return (
     <section className="relative w-full min-h-screen bg-[#F4F3DC] text-[#2D151F] py-24 md:py-36 px-margin-mobile md:px-margin-desktop overflow-hidden border-b-3 border-[#2D151F]">
-      
+
       {/* ─── Architectural 3% Opacity Micro-Grid & Grain ─── */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.035]"
@@ -348,10 +344,10 @@ export default function EngineeringEcosystem() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto flex flex-col gap-12 md:gap-16">
-        
+
         {/* ─── Editorial Header Composition ─── */}
         <div className="flex flex-col gap-6 border-b border-[#2D151F]/15 pb-12">
-          
+
           <div className="flex items-center justify-between font-label-mono text-xs uppercase tracking-widest text-[#2D151F]/70 font-semibold">
             <div className="flex items-center gap-3">
               <span className="w-2.5 h-2.5 rounded-full bg-[#C0714A] animate-pulse" />
@@ -389,11 +385,10 @@ export default function EngineeringEcosystem() {
               <button
                 key={cat.value}
                 onClick={() => setSelectedCategory(cat.value)}
-                className={`relative px-4 py-2 rounded-full font-label-mono text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer select-none border ${
-                  isActive
-                    ? "bg-[#2D151F] text-[#F2EEE4] border-[#2D151F] shadow-sm"
-                    : "bg-transparent text-[#2D151F]/70 border-[#2D151F]/20 hover:border-[#2D151F] hover:text-[#2D151F]"
-                }`}
+                className={`relative px-4 py-2 rounded-full font-label-mono text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer select-none border ${isActive
+                  ? "bg-[#2D151F] text-[#F2EEE4] border-[#2D151F] shadow-sm"
+                  : "bg-transparent text-[#2D151F]/70 border-[#2D151F]/20 hover:border-[#2D151F] hover:text-[#2D151F]"
+                  }`}
               >
                 <span>{cat.label}</span>
                 {isActive && (
@@ -410,7 +405,7 @@ export default function EngineeringEcosystem() {
 
         {/* ─── SVG Dependency Connection Graph Overlay ─── */}
         <div ref={containerRef} className="relative w-full">
-          
+
           <svg className="absolute inset-0 w-full h-full pointer-events-none z-20 overflow-visible">
             {lines.map((line, idx) => (
               <g key={`line-${idx}`}>
@@ -466,13 +461,12 @@ export default function EngineeringEcosystem() {
                     }}
                     onMouseEnter={() => setHoveredId(module.id)}
                     onMouseLeave={() => setHoveredId(null)}
-                    className={`group relative p-4 md:p-5 rounded-xl border transition-all duration-300 cursor-pointer flex flex-col justify-between h-36 md:h-40 select-none ${
-                      isHovered
-                        ? "bg-white border-[#2D151F] shadow-xl z-30"
-                        : isDependencyHighlighted
+                    className={`group relative p-4 md:p-5 rounded-xl border transition-all duration-300 cursor-pointer flex flex-col justify-between h-36 md:h-40 select-none ${isHovered
+                      ? "bg-white border-[#2D151F] shadow-xl z-30"
+                      : isDependencyHighlighted
                         ? "bg-[#2D151F]/10 border-[#C0714A] z-20"
                         : "bg-[#2D151F]/[0.03] border-[#2D151F]/15 hover:border-[#2D151F]/40"
-                    }`}
+                      }`}
                   >
                     {/* Top Row: Icon & Category */}
                     <div className="flex items-start justify-between">
