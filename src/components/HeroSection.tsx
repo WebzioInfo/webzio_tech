@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import Navbar from "./Navbar";
+import DarkSpotlight from "./DarkSpotlight";
 import "./HeroSection.css";
 
 export default function HeroSection() {
@@ -19,6 +20,24 @@ export default function HeroSection() {
         <div className="hero__grid-lines" aria-hidden="true">
           <span className="hero__grid-line hero__grid-line--v1" />
           <span className="hero__grid-line hero__grid-line--v2" />
+        </div>
+
+        {/* DarkSpotlight Overlay Layer (Zero layout footprint, absolute inset-0) */}
+        <div className="hero__spotlight-layer" aria-hidden="true">
+          <DarkSpotlight
+            className="w-full h-full"
+            raysOrigin="top-center"
+            raysColor="#0A0A0A"
+            raysSpeed={1.2}
+            lightSpread={2.2}
+            rayLength={1.6}
+            pulsating={false}
+            fadeDistance={1.1}
+            saturation={1}
+            followMouse={false}
+            noiseAmount={0.04}
+            distortion={0.02}
+          />
         </div>
 
         {/* Optically Centered Controlled Art-Directed Composition */}
