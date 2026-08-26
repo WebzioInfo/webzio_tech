@@ -263,7 +263,7 @@ export default function ClientStoriesWall() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 w-full bg-[#2D151F] text-[#F4F3DC] pt-10 sm:pt-16 md:pt-24 pb-6 sm:pb-8 md:pb-12 px-4 md:px-8 select-none"
+      className="relative z-10 w-full bg-[#2D151F] text-[#F4F3DC] pt-10 sm:pt-16 md:pt-24 pb-6 sm:pb-52 md:pb-30 px-4 md:px-8 select-none"
     >
       {/* ─── SCROLL-DRIVEN ARCHITECTURAL OVERLAY CURVE ─── */}
       <div className="absolute top-0 inset-x-0 w-full overflow-hidden leading-none pointer-events-none -translate-y-[99.5%] z-20">

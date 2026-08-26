@@ -7,9 +7,9 @@ import Image from "next/image";
    CLIENT LOGO MARQUEE — REFINED LIGHT THEME INFINITE TICKER
    
    A minimal, compact horizontal marquee on Webzio's warm cream (#F4F3DC)
-   background with enlarged logos and tighter horizontal spacing.
-   Positioned as a visual bridge between the dark Contact CTA
-   and the dark Webzio Footer.
+   background with enlarged logos and tight, seamless horizontal spacing.
+   Positioned as a visual bridge between Client Stories Wall
+   and the Contact CTA section.
    ───────────────────────────────────────────────────────────── */
 
 interface ClientLogo {
@@ -67,7 +67,7 @@ const CLIENT_LOGOS: ClientLogo[] = [
 export default function ClientLogoMarquee() {
   return (
     <div
-      className="relative w-full bg-[#F4F3DC] py-6 sm:py-8 md:py-10 overflow-hidden border-t border-b border-[#2D151F]/15 select-none"
+      className="relative w-full bg-[#F4F3DC] py-5 sm:py-7 md:py-8 overflow-hidden border-t border-b border-[#2D151F]/15 select-none"
       aria-label="Client company logos"
     >
       <style>{`
@@ -82,7 +82,7 @@ export default function ClientLogoMarquee() {
         .animate-marquee-left {
           display: flex;
           width: max-content;
-          animation: marqueeScrollLeft 26s linear infinite;
+          animation: marqueeScrollLeft 24s linear infinite;
         }
         .animate-marquee-left:hover {
           animation-play-state: paused;
@@ -106,12 +106,11 @@ export default function ClientLogoMarquee() {
         aria-hidden="true"
       />
 
-
-      {/* Infinite Seamless Moving Trackk */}
+      {/* Infinite Seamless Moving Track */}
       <div className="flex overflow-hidden">
         <div className="animate-marquee-left items-center">
           {/* First Sequence */}
-          <div className="flex items-center gap-1 sm:gap-2 md:gap-1 px-1 sm:px-2 md:px-5 shrink-0">
+          <div className="flex items-center gap-3 sm:gap-5 md:gap-8 px-2 sm:px-3 md:px-4 shrink-0">
             {CLIENT_LOGOS.map((logo, idx) => (
               <div
                 key={`logo-1-${idx}`}
@@ -130,7 +129,7 @@ export default function ClientLogoMarquee() {
           </div>
 
           {/* Duplicated Sequence for Seamless Infinite Loop */}
-          <div className="flex items-center gap-8 sm:gap-12 md:gap-16 px-4 sm:px-6 md:px-8 shrink-0" aria-hidden="true">
+          <div className="flex items-center gap-3 sm:gap-5 md:gap-8 px-2 sm:px-3 md:px-4 shrink-0" aria-hidden="true">
             {CLIENT_LOGOS.map((logo, idx) => (
               <div
                 key={`logo-2-${idx}`}
