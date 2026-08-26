@@ -199,7 +199,7 @@ const Icons = {
 export const TECH_MODULES: TechModule[] = [
   // Languages
   { id: "python", name: "Python", category: "LANGUAGES", brandColor: "#3776AB", tagline: "Data Pipelines & AI Engine", deps: ["fastapi", "celery", "redis", "postgresql", "openai"], iconSvg: Icons.python },
-  { id: "javascript", name: "JavaScript", category: "LANGUAGES", brandColor: "#F7DF1E", tagline: "Dynamic Scripting Core", deps: ["react", "nodejs", "typescript"], iconSvg: Icons.javascript },
+  // { id: "javascript", name: "JavaScript", category: "LANGUAGES", brandColor: "#F7DF1E", tagline: "Dynamic Scripting Core", deps: ["react", "nodejs", "typescript"], iconSvg: Icons.javascript },
   { id: "typescript", name: "TypeScript", category: "LANGUAGES", brandColor: "#3178C6", tagline: "Strict Type Integrity", deps: ["react", "nextjs", "nodejs", "nestjs"], iconSvg: Icons.typescript },
   { id: "sql", name: "SQL", category: "LANGUAGES", brandColor: "#CC292B", tagline: "Structured Relational Query", deps: ["postgresql", "supabase", "mongodb"], iconSvg: Icons.sql },
   { id: "csharp", name: "C#", category: "LANGUAGES", brandColor: "#239120", tagline: "Enterprise Object Systems", deps: ["aspnetcore", "dotnet"], iconSvg: Icons.csharp },
@@ -208,8 +208,8 @@ export const TECH_MODULES: TechModule[] = [
   { id: "react", name: "React", category: "FRONTEND", brandColor: "#61DAFB", tagline: "UI Component Architecture", deps: ["nextjs", "tailwind", "astro"], iconSvg: Icons.react },
   { id: "nextjs", name: "Next.js", category: "FRONTEND", brandColor: "#000000", tagline: "Server-Side React Platform", deps: ["react", "tailwind", "vercel"], iconSvg: Icons.nextjs },
   { id: "astro", name: "Astro", category: "FRONTEND", brandColor: "#FF5D01", tagline: "Zero-JS Island Architecture", deps: ["tailwind", "react"], iconSvg: Icons.astro },
-  { id: "tailwind", name: "Tailwind CSS", category: "FRONTEND", brandColor: "#06B6D4", tagline: "Utility-First Design System", deps: ["react", "nextjs"], iconSvg: Icons.tailwind },
-  { id: "flutter", name: "Flutter", category: "FRONTEND", brandColor: "#02569B", tagline: "Multi-Platform Native UI", deps: ["dart", "firebase"], iconSvg: Icons.flutter },
+  // { id: "tailwind", name: "Tailwind CSS", category: "FRONTEND", brandColor: "#06B6D4", tagline: "Utility-First Design System", deps: ["react", "nextjs"], iconSvg: Icons.tailwind },
+  // { id: "flutter", name: "Flutter", category: "FRONTEND", brandColor: "#02569B", tagline: "Multi-Platform Native UI", deps: ["dart", "firebase"], iconSvg: Icons.flutter },
 
   // Backend
   { id: "nodejs", name: "Node.js", category: "BACKEND", brandColor: "#339933", tagline: "Asynchronous Event Runtime", deps: ["nestjs", "postgresql", "redis", "vercel"], iconSvg: Icons.nodejs },
@@ -218,8 +218,8 @@ export const TECH_MODULES: TechModule[] = [
   { id: "django", name: "Django", category: "BACKEND", brandColor: "#092E20", tagline: "Batteries-Included Backend", deps: ["python", "postgresql"], iconSvg: Icons.django },
   { id: "aspnetcore", name: "ASP.NET Core", category: "BACKEND", brandColor: "#512BD4", tagline: "High-Throughput Web Framework", deps: ["csharp", "dotnet", "sql"], iconSvg: Icons.aspnetcore },
   { id: "dotnet", name: ".NET", category: "BACKEND", brandColor: "#512BD4", tagline: "Cross-Platform Runtime", deps: ["csharp", "aspnetcore"], iconSvg: Icons.dotnet },
-  { id: "celery", name: "Celery", category: "BACKEND", brandColor: "#37814A", tagline: "Distributed Task Queue", deps: ["redis", "python", "fastapi"], iconSvg: Icons.celery },
-  { id: "redis", name: "Redis", category: "BACKEND", brandColor: "#DC382D", tagline: "In-Memory Data Structure", deps: ["celery", "postgresql", "nodejs"], iconSvg: Icons.redis },
+  // { id: "celery", name: "Celery", category: "BACKEND", brandColor: "#37814A", tagline: "Distributed Task Queue", deps: ["redis", "python", "fastapi"], iconSvg: Icons.celery },
+  // { id: "redis", name: "Redis", category: "BACKEND", brandColor: "#DC382D", tagline: "In-Memory Data Structure", deps: ["celery", "postgresql", "nodejs"], iconSvg: Icons.redis },
 
   // Database
   { id: "postgresql", name: "PostgreSQL", category: "DATABASE", brandColor: "#4169E1", tagline: "ACID Relational Engine", deps: ["supabase", "fastapi", "nestjs"], iconSvg: Icons.postgresql },

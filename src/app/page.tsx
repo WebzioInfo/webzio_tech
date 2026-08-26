@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import EngineeringEcosystem from "@/components/EngineeringEcosystem";
 import ClientStoriesWall from "@/components/ClientStoriesWall";
 import CapabilitiesWall from "@/components/CapabilitiesWall";
+import WhyWebzioWhoWeAre from "@/components/WhyWebzioWhoWeAre";
 import HeroSection from "@/components/HeroSection";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -227,7 +228,10 @@ export default function Home() {
         {/* 3. Capabilities Wall */}
         <CapabilitiesWall />
 
-        {/* 4. Webzio Engineering Ecosystem */}
+        {/* 4. Why Webzio & Who We Are */}
+        <WhyWebzioWhoWeAre />
+
+        {/* 5. Webzio Engineering Ecosystem */}
         <EngineeringEcosystem />
 
         {/* 5. Living Wall of Client Stories */}
