@@ -207,7 +207,7 @@ export const TECH_MODULES: TechModule[] = [
   // Frontend
   { id: "react", name: "React", category: "FRONTEND", brandColor: "#61DAFB", tagline: "UI Component Architecture", deps: ["nextjs", "tailwind", "astro"], iconSvg: Icons.react },
   { id: "nextjs", name: "Next.js", category: "FRONTEND", brandColor: "#000000", tagline: "Server-Side React Platform", deps: ["react", "tailwind", "vercel"], iconSvg: Icons.nextjs },
-  { id: "astro", name: "Astro", category: "FRONTEND", brandColor: "#FF5D01", tagline: "Zero-JS Island Architecture", deps: ["tailwind", "react"], iconSvg: Icons.astro },
+  // { id: "astro", name: "Astro", category: "FRONTEND", brandColor: "#FF5D01", tagline: "Zero-JS Island Architecture", deps: ["tailwind", "react"], iconSvg: Icons.astro },
   // { id: "tailwind", name: "Tailwind CSS", category: "FRONTEND", brandColor: "#06B6D4", tagline: "Utility-First Design System", deps: ["react", "nextjs"], iconSvg: Icons.tailwind },
   // { id: "flutter", name: "Flutter", category: "FRONTEND", brandColor: "#02569B", tagline: "Multi-Platform Native UI", deps: ["dart", "firebase"], iconSvg: Icons.flutter },
 
