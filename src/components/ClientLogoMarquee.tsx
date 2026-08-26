@@ -106,7 +106,8 @@ export default function ClientLogoMarquee() {
         aria-hidden="true"
       />
 
-      {/* Infinite Seamless Moving Track */}
+
+      {/* Infinite Seamless Moving Trackk */}
       <div className="flex overflow-hidden">
         <div className="animate-marquee-left items-center">
           {/* First Sequence */}
