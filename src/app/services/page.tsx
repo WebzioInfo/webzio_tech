@@ -925,10 +925,33 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              {/* Primary CTA Button */}
-              <div className="pt-2 border-t border-[#2D151F]/15 flex items-center justify-between">
+              {/* Primary CTA Button & Dedicated Page Link */}
+              <div className="pt-2 border-t border-[#2D151F]/15 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <Link
-                  href="/#contact"
+                  href={
+                    selectedService.id === "ai-solutions"
+                      ? "/services/ai-development"
+                      : selectedService.id === "saas-development"
+                      ? "/services/saas-development"
+                      : selectedService.id === "custom-software"
+                      ? "/services/software-development"
+                      : selectedService.id === "website-development"
+                      ? "/services/web-development"
+                      : selectedService.id === "erp-solutions"
+                      ? "/services/erp-solutions"
+                      : selectedService.id === "business-automation"
+                      ? "/services/business-automation"
+                      : selectedService.id === "cloud-deployment"
+                      ? "/services/cloud-deployment"
+                      : "/services/web-development"
+                  }
+                  className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C0714A] hover:underline"
+                >
+                  <span>Explore {selectedService.title} Guide &amp; Tech Stack</span>
+                  <span>→</span>
+                </Link>
+                <Link
+                  href="/contact"
                   className="group inline-flex items-center justify-center gap-4 bg-[#2D151F] text-[#FAF8F3] px-8 py-3.5 rounded-xl font-mono text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#C0714A] transition-all duration-300 cursor-pointer shadow-md"
                 >
                   <span>{selectedService.cta}</span>
@@ -962,7 +985,7 @@ export default function ServicesPage() {
 
           <div className="mt-4">
             <Link
-              href="/#contact"
+              href="/contact"
               className="group inline-flex items-center gap-4 bg-[#FAF8F3] text-[#2D151F] px-8 py-4 rounded-xl font-mono text-[10px] uppercase tracking-[0.25em] font-bold hover:bg-[#C0714A] hover:text-[#FAF8F3] transition-all duration-300 cursor-pointer shadow-xl"
             >
               <span>START YOUR PROJECT</span>

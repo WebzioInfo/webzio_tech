@@ -319,12 +319,30 @@ export default function WorkPage() {
 
                 {/* Modal Footer CTA */}
                 <div className="pt-6 border-t border-[#2D151F]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <span className="font-sans text-xs text-[#2D151F]/60 font-medium">
-                    Looking to build something similar for your company?
-                  </span>
+                  <Link
+                    href={
+                      activeModalProject.id === "kenby-erp"
+                        ? "/work/kenby-erp"
+                        : activeModalProject.id === "billaura"
+                        ? "/work/billaura"
+                        : activeModalProject.id === "adotzee"
+                        ? "/work/adotzee"
+                        : activeModalProject.id === "ramzi-green"
+                        ? "/work/ramzi-green"
+                        : activeModalProject.id === "aquora-erp"
+                        ? "/aquzio"
+                        : activeModalProject.id === "tidymimo"
+                        ? "/work/tidymimo"
+                        : "/work"
+                    }
+                    className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C0714A] hover:underline"
+                  >
+                    <span>Read Full Case Study</span>
+                    <span>→</span>
+                  </Link>
 
                   <Link
-                    href="/#contact"
+                    href="/contact"
                     onClick={() => setActiveModalProject(null)}
                     className="inline-flex items-center gap-2.5 bg-[#2D151F] text-[#FAF8F3] px-6 py-3 rounded-full font-sans text-xs uppercase tracking-wider font-semibold hover:bg-[#C0714A] transition-colors"
                   >
@@ -360,7 +378,7 @@ export default function WorkPage() {
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-5">
             <Link
-              href="/#contact"
+              href="/contact"
               className="group inline-flex items-center gap-3.5 bg-[#2D151F] text-[#FAF8F3] border-2 border-[#2D151F] px-8 py-3.5 rounded-full font-sans text-xs tracking-wider uppercase font-semibold transition-all duration-300 hover:bg-[#C0714A] hover:border-[#C0714A] shadow-lg active:scale-95"
             >
               <span>START A PROJECT</span>
@@ -386,7 +404,7 @@ export default function WorkPage() {
         <div className="max-w-6xl mx-auto mt-24 pt-12 border-t border-[#2D151F]/10 flex flex-col sm:flex-row items-center justify-between gap-6 font-sans text-xs text-[#2D151F]/55">
           <div className="flex items-center gap-3">
             <Link href="/" className="inline-block">
-              <span className="font-semibold text-[#2D151F] tracking-wider">WEBZIO INTERNATIONAL</span>
+              <span className="font-semibold text-[#2D151F] tracking-wider">WEBZIO TECHNOLOGY</span>
             </Link>
             <span>© {new Date().getFullYear()}</span>
           </div>

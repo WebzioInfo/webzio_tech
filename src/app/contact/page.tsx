@@ -331,7 +331,7 @@ export default function ContactPage() {
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-[#2D151F]/55">
           <div className="flex items-center gap-3">
             <Link href="/" className="inline-block">
-              <span className="font-semibold text-[#2D151F] tracking-wider">WEBZIO INTERNATIONAL</span>
+              <span className="font-semibold text-[#2D151F] tracking-wider">WEBZIO TECHNOLOGY</span>
             </Link>
             <span>© {new Date().getFullYear()}</span>
           </div>
