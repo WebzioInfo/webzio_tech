@@ -251,7 +251,7 @@ export default function WorkPage() {
                 <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#2D151F] border border-[#2D151F]/10 shadow-md">
                   <Image
                     src={activeModalProject.image}
-                    alt={activeModalProject.title}
+                    alt={`${activeModalProject.title} — ${activeModalProject.builtFor}`}
                     fill
                     className="object-cover object-top"
                   />
@@ -309,7 +309,7 @@ export default function WorkPage() {
                     <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#2D151F] border border-[#2D151F]/10">
                       <Image
                         src={activeModalProject.secondaryImage}
-                        alt={`${activeModalProject.title} Interface`}
+                        alt={`${activeModalProject.title} Interface View — Webzio Technology`}
                         fill
                         className="object-cover object-top"
                       />
@@ -476,7 +476,7 @@ function StackedProjectCard({
       <div className="my-6 relative aspect-[16/9] sm:aspect-[21/9] w-full rounded-2xl overflow-hidden bg-black/20 border border-current/10 group-hover:shadow-xl transition-shadow duration-500">
         <Image
           src={project.image}
-          alt={project.title}
+          alt={`${project.title} — ${project.category} engineered by Webzio Technology`}
           fill
           sizes="(max-width: 1024px) 100vw, 80vw"
           className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-103"

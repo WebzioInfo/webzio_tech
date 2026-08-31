@@ -354,7 +354,7 @@ export default function ClientStoriesWall() {
                   >
                     <Image
                       src={story.personAvatar}
-                      alt={story.clientName}
+                      alt={`${story.personName}, ${story.personRole} at ${story.clientName}`}
                       fill
                       className={`object-cover transition-all duration-500 ${isSelected || isHovered ? "grayscale-0" : "grayscale opacity-85"
                         }`}
@@ -425,7 +425,7 @@ export default function ClientStoriesWall() {
                   >
                     <Image
                       src={story.personAvatar}
-                      alt={story.clientName}
+                      alt={`${story.personName}, ${story.personRole} at ${story.clientName}`}
                       fill
                       className={`object-cover transition-all duration-500 ${isSelected || isHovered ? "grayscale-0" : "grayscale opacity-85"
                         }`}
@@ -507,7 +507,7 @@ export default function ClientStoriesWall() {
                     >
                       <Image
                         src={activeStory.personAvatar}
-                        alt={activeStory.personName}
+                        alt={`${activeStory.personName}, ${activeStory.personRole} at ${activeStory.clientName}`}
                         fill
                         className="object-cover"
                         priority

@@ -52,10 +52,10 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
         }`}
       >
         {/* Webzio Logo */}
-        <Link href="/" className="hero-nav__logo" aria-label="Webzio Home">
+        <Link href="/" className="hero-nav__logo" aria-label="Webzio Technology Home">
           <Image
             src={logoImg}
-            alt="Webzio International"
+            alt="Webzio Technology"
             priority
             className="hero-nav__logo-img"
           />

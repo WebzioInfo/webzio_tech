@@ -25,8 +25,8 @@ export default function Navbar() {
         </span>
 
         {/* Logo */}
-        <Link href="/" className="hero-nav__logo" aria-label="Webzio Home">
-          <Image src={logoImg} alt="Webzio International" priority className="hero-nav__logo-img" />
+        <Link href="/" className="hero-nav__logo" aria-label="Webzio Technology Home">
+          <Image src={logoImg} alt="Webzio Technology" priority className="hero-nav__logo-img" />
         </Link>
 
         {/* Homepage Desktop Links */}

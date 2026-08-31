@@ -289,37 +289,49 @@ export default function Home() {
           <div className="relative w-full max-w-[280px] sm:max-w-[420px] md:max-w-[550px] lg:max-w-[650px] flex items-center justify-center md:justify-start">
             <Image
               src="/webzio-footer-logo.png"
-              alt="Webzio"
+              alt="Webzio Technology — Digital Product Engineering"
               width={650}
               height={180}
               className="w-full h-auto object-contain"
               priority
             />
           </div>
-          <div className="flex flex-wrap justify-center gap-6 md:gap-8">
-            <a
+          <nav className="flex flex-wrap justify-center gap-6 md:gap-8" aria-label="Footer Navigation">
+            <Link
               className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all py-2 px-3"
-              href="#"
+              href="/work"
             >
-              TERMINAL
-            </a>
-            <a
+              WORK
+            </Link>
+            <Link
               className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all py-2 px-3"
-              href="#"
+              href="/services"
             >
-              PRIVACY
-            </a>
-            <a
+              SERVICES
+            </Link>
+            <Link
               className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all py-2 px-3"
-              href="#"
+              href="/about"
             >
-              ENCRYPT
-            </a>
-          </div>
+              ABOUT
+            </Link>
+            <Link
+              className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all py-2 px-3"
+              href="/careers"
+            >
+              CAREERS
+            </Link>
+            <Link
+              className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all py-2 px-3"
+              href="/contact"
+            >
+              CONTACT
+            </Link>
+          </nav>
         </div>
         <div className="flex flex-col md:flex-row items-center md:justify-between gap-4 md:gap-0 pt-8 border-t border-primary/20 text-center md:text-left">
           <p className="text-on-primary-fixed-variant font-label-mono text-xs md:text-sm">
-            ©2024 WEBZIO TECH. ALL RIGHTS RESERVED. BEYOND THE LINE.
+            © {new Date().getFullYear()} WEBZIO TECHNOLOGY. ALL RIGHTS RESERVED. BEYOND THE LINE.
           </p>
 
         </div>

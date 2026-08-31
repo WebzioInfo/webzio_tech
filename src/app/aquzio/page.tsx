@@ -530,7 +530,7 @@ export default function AquzioPage() {
               >
                 <SafeImage
                   src={currentFeature.img}
-                  alt={currentFeature.title}
+                  alt={`Aquzio ${currentFeature.title} — ${currentFeature.tagline}`}
                   fill
                   className={`object-cover ${currentFeature.objectPos} opacity-95 hover:scale-105 transition-transform duration-700`}
                 />

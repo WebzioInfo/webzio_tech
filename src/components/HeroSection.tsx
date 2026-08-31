@@ -42,6 +42,10 @@ export default function HeroSection() {
 
         {/* Optically Centered Controlled Art-Directed Composition */}
         <div className="hero__reference-canvas">
+          {/* Accessible Semantic H1 for Search Engines & Screen Readers */}
+          <h1 className="sr-only">
+            Webzio Technology — Digital Product Engineering &amp; Custom Software Development
+          </h1>
           
           {/* Top Muted Kicker Label */}
           <div className="hero__kicker-label">
@@ -49,7 +53,7 @@ export default function HeroSection() {
           </div>
 
           {/* Headline Composition Block */}
-          <div className="hero__sentence-composition">
+          <div className="hero__sentence-composition" aria-label="All the digital services you need, right for your business">
 
             {/* Line 1: All [OVERLAPPING TRIPLE THUMBNAIL CLUSTER] the digital services */}
             <div className="hero__row hero__row--1">
@@ -60,7 +64,7 @@ export default function HeroSection() {
                 <div className="hero__cluster-card hero__cluster-card--1">
                   <Image
                     src="/images/product-ui-1.png"
-                    alt="Webzio SaaS UI 1"
+                    alt="Webzio SaaS Cloud Interface"
                     width={48}
                     height={48}
                     className="hero__cluster-img"
@@ -69,7 +73,7 @@ export default function HeroSection() {
                 <div className="hero__cluster-card hero__cluster-card--middle">
                   <Image
                     src="/webzio-logo.png"
-                    alt="Webzio Brand Tile"
+                    alt="Webzio Technology Brand Icon"
                     width={48}
                     height={48}
                     className="hero__cluster-img hero__cluster-img--logo"
@@ -78,7 +82,7 @@ export default function HeroSection() {
                 <div className="hero__cluster-card hero__cluster-card--3">
                   <Image
                     src="/images/product-ui-2.png"
-                    alt="Webzio Product UI 2"
+                    alt="Webzio Digital Product Interface"
                     width={48}
                     height={48}
                     className="hero__cluster-img"
@@ -97,7 +101,7 @@ export default function HeroSection() {
               <span className="hero__arrow-inline-group" aria-hidden="true">
                 <Image
                   src="/images/hero-arrow.png"
-                  alt="Hero Orange Arrow"
+                  alt=""
                   width={165}
                   height={68}
                   className="hero__uploaded-arrow-img"
@@ -114,7 +118,7 @@ export default function HeroSection() {
               <span className="hero__word">for your</span>
 
               {/* Embedded Sentence CTA Pill */}
-              <a href="#contact" className="hero__embedded-cta-pill">
+              <a href="/contact" className="hero__embedded-cta-pill" aria-label="Get started with Webzio Technology">
                 <span>GET STARTED</span>
               </a>
 
