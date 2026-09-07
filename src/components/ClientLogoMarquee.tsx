@@ -27,10 +27,22 @@ const CLIENT_LOGOS: ClientLogo[] = [
     widthClass: "w-32 sm:w-40 md:w-48",
   },
   {
+    name: "Bio Drops",
+    src: "/images/company/BioDropsLogo.png",
+    heightClass: "h-9 sm:h-11 md:h-13",
+    widthClass: "w-24 sm:w-30 md:w-36",
+  },
+  {
     name: "Biofix Systems",
     src: "/images/company/BiofixLogo.png",
     heightClass: "h-10 sm:h-12 md:h-16",
     widthClass: "w-32 sm:w-40 md:w-48",
+  },
+  {
+    name: "Tidy Mimo",
+    src: "/images/company/TidyMimoLogo.png",
+    heightClass: "h-8 sm:h-10 md:h-12",
+    widthClass: "w-28 sm:w-36 md:w-44",
   },
   {
     name: "Brainbay International",
@@ -39,16 +51,34 @@ const CLIENT_LOGOS: ClientLogo[] = [
     widthClass: "w-32 sm:w-40 md:w-48",
   },
   {
+    name: "E Drops",
+    src: "/images/company/EDropsLogo.png",
+    heightClass: "h-8 sm:h-10 md:h-12",
+    widthClass: "w-14 sm:w-16 md:w-20",
+  },
+  {
     name: "Bright Electrical",
     src: "/images/company/BrightLogo.png",
     heightClass: "h-12 sm:h-14 md:h-18",
     widthClass: "w-28 sm:w-36 md:w-44",
   },
   {
+    name: "Close Communications",
+    src: "/images/company/CloseCommunicationsLogo.png",
+    heightClass: "h-14 sm:h-18 md:h-22",
+    widthClass: "w-36 sm:w-44 md:w-56",
+  },
+  {
     name: "Code7 Academy",
     src: "/images/company/Code7Logo.png",
     heightClass: "h-12 sm:h-14 md:h-18",
     widthClass: "w-32 sm:w-40 md:w-48",
+  },
+  {
+    name: "Ramzi Green",
+    src: "/images/company/RamziGreenLogo.png",
+    heightClass: "h-12 sm:h-15 md:h-18",
+    widthClass: "w-28 sm:w-36 md:w-44",
   },
   {
     name: "Essar Enterprises",
@@ -82,7 +112,7 @@ export default function ClientLogoMarquee() {
         .animate-marquee-left {
           display: flex;
           width: max-content;
-          animation: marqueeScrollLeft 24s linear infinite;
+          animation: marqueeScrollLeft 40s linear infinite;
         }
         .animate-marquee-left:hover {
           animation-play-state: paused;
