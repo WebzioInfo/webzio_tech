@@ -140,7 +140,7 @@ export default function ClientLogoMarquee() {
       <div className="flex overflow-hidden">
         <div className="animate-marquee-left items-center">
           {/* First Sequence */}
-          <div className="flex items-center gap-3 sm:gap-5 md:gap-8 px-2 sm:px-3 md:px-4 shrink-0">
+          <div className="bg-white flex items-center gap-3 sm:gap-5 md:gap-8 px-2 sm:px-3 md:px-4 shrink-0">
             {CLIENT_LOGOS.map((logo, idx) => (
               <div
                 key={`logo-1-${idx}`}
