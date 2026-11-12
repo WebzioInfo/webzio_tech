@@ -242,7 +242,7 @@ export default function AboutPage() {
 
           <div className="pt-6">
             <Link
-              href="/#contact"
+              href="/contact"
               className="group inline-flex items-center gap-3.5 bg-[#2D151F] text-[#FAF8F3] border-2 border-[#2D151F] px-8 py-3.5 rounded-full font-sans text-xs tracking-wider uppercase font-semibold transition-all duration-300 hover:bg-[#C0714A] hover:border-[#C0714A] shadow-lg active:scale-95"
             >
               <span>GET IN TOUCH</span>

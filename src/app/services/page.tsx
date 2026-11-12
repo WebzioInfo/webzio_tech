@@ -965,6 +965,89 @@ export default function ServicesPage() {
         )}
       </AnimatePresence>
 
+      {/* ─── CRAWLABLE ARCHITECTURAL DIRECTORY ─── */}
+      <section className="relative z-20 max-w-6xl mx-auto px-6 sm:px-12 py-16 border-t border-[#2D151F]/10">
+        <div className="flex flex-col gap-6">
+          <div className="flex items-center justify-between border-b border-[#2D151F]/10 pb-4">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#C0714A] font-semibold">
+              ENGINEERING PRACTICE DIRECTORY
+            </span>
+            <span className="font-mono text-[10px] text-[#2D151F]/50">
+              07 SPECIALIZED DISCIPLINES
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
+            {[
+              {
+                title: "Web Development",
+                href: "/services/web-development",
+                tagline: "High-performance websites & custom web applications",
+                desc: "Engineered with Next.js, React, and TypeScript for sub-second load times and exceptional conversion rates.",
+              },
+              {
+                title: "Custom Software Development",
+                href: "/services/software-development",
+                tagline: "Bespoke business platforms & enterprise APIs",
+                desc: "Tailored software architectures, database engineering, and legacy systems modernization.",
+              },
+              {
+                title: "AI Solutions & Development",
+                href: "/services/ai-development",
+                tagline: "Autonomous AI agents, RAG & predictive models",
+                desc: "Grounded AI pipelines that automate complex business workflows and data extraction.",
+              },
+              {
+                title: "SaaS Development",
+                href: "/services/saas-development",
+                tagline: "Multi-tenant cloud products & subscription platforms",
+                desc: "Scalable SaaS foundations with tenant isolation, automated billing, and user management.",
+              },
+              {
+                title: "ERP Solutions",
+                href: "/services/erp-solutions",
+                tagline: "Custom operations & manufacturing ERP systems",
+                desc: "Unified platforms connecting inventory, production lines, distributor ledgers, and accounts.",
+              },
+              {
+                title: "Business Automation",
+                href: "/services/business-automation",
+                tagline: "Workflow pipelines & API integrations",
+                desc: "Eliminating manual data transfer with real-time webhooks, sync pipelines, and event architecture.",
+              },
+              {
+                title: "Cloud Deployment",
+                href: "/services/cloud-deployment",
+                tagline: "DevOps infrastructure & auto-scaling environments",
+                desc: "Zero-downtime CI/CD pipelines, containerization on AWS & Docker, and 24/7 uptime monitoring.",
+              },
+            ].map((item, idx) => (
+              <Link
+                key={idx}
+                href={item.href}
+                className="group p-6 rounded-2xl bg-[#FAF8F3] border border-[#2D151F]/10 hover:border-[#C0714A]/40 transition-all duration-300 flex flex-col justify-between gap-3 shadow-sm hover:shadow-md"
+              >
+                <div className="flex flex-col gap-1.5">
+                  <h3 className="font-sans text-xl font-medium text-[#2D151F] group-hover:text-[#C0714A] transition-colors flex items-center justify-between">
+                    <span>{item.title}</span>
+                    <span className="text-xs transition-transform group-hover:translate-x-1">→</span>
+                  </h3>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#C0714A] font-semibold">
+                    {item.tagline}
+                  </span>
+                  <p className="font-sans text-xs text-[#2D151F]/70 leading-relaxed pt-1">
+                    {item.desc}
+                  </p>
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#2D151F]/50 group-hover:text-[#2D151F] font-semibold pt-2 border-t border-[#2D151F]/5">
+                  VIEW FULL PRACTICE // →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ─── FOOTER INVITATION ─── */}
       <footer className="relative z-30 border-t border-[#2D151F]/15 py-16 px-6 sm:px-12 md:px-16 bg-[#2D151F] text-[#FAF8F3] text-center">
         <div className="max-w-4xl mx-auto flex flex-col items-center gap-6">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AI Development Services | Custom AI Solutions & Agents",
+  title: "AI Solutions & Custom AI Development",
   description:
     "Webzio Technology engineers custom AI solutions, generative AI models, Retrieval-Augmented Generation (RAG) pipelines, autonomous AI agents, and intelligent workflow automation.",
   alternates: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/services/ai-development",
     siteName: "Webzio Technology",
-    title: "AI Development Services | Custom AI Solutions & LLM Integration | Webzio Technology",
+    title: "AI Solutions & Custom AI Development | Webzio Technology",
     description:
       "Custom AI applications, LLM integration, enterprise RAG search engines, AI agents, and intelligent automation engineered by Webzio Technology.",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Development Services | Webzio Technology",
+    title: "AI Solutions & Custom AI Development | Webzio Technology",
     description: "Custom AI solutions, autonomous AI agents, and enterprise LLM integrations.",
     images: ["/webzio-footer-logo.png"],
   },
@@ -66,9 +66,7 @@ const aiDevJsonLd = {
       description:
         "Custom AI agents, LLM integrations, document intelligence, RAG vector retrieval, and automated decision engines.",
       provider: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
     },
   ],

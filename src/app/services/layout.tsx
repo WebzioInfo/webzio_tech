@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Software & Digital Product Engineering Services",
+  title: "Digital Engineering & Software Services",
   description:
     "Explore Webzio Technology's core capabilities: custom AI solutions, SaaS multi-tenant development, custom enterprise software, website development, ERP systems, workflow automation, cloud infrastructure, and technical SEO.",
   alternates: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/services",
     siteName: "Webzio Technology",
-    title: "Software & Digital Product Engineering Services | Webzio Technology",
+    title: "Digital Engineering & Software Services | Webzio Technology",
     description:
       "Explore Webzio Technology's core capabilities: AI solutions, SaaS multi-tenant platforms, custom software, high-speed websites, ERP systems, business automation, and cloud deployments.",
     images: [
@@ -65,9 +65,7 @@ const servicesJsonLd = {
           serviceType: "Artificial Intelligence Development",
           description: "Build intelligent AI solutions that automate repetitive work, virtual assistants, workflow automation, and custom model integrations.",
           provider: {
-            "@type": "Organization",
-            name: "Webzio Technology",
-            url: "https://www.webziotech.in",
+            "@id": "https://www.webziotech.in/#organization",
           },
         },
         {
@@ -77,9 +75,7 @@ const servicesJsonLd = {
           serviceType: "Cloud-Native SaaS Engineering",
           description: "Launch scalable cloud platforms with secure architecture, automated subscription billing, multi-tenancy, and high-performance infrastructure.",
           provider: {
-            "@type": "Organization",
-            name: "Webzio Technology",
-            url: "https://www.webziotech.in",
+            "@id": "https://www.webziotech.in/#organization",
           },
         },
         {
@@ -89,9 +85,7 @@ const servicesJsonLd = {
           serviceType: "Custom Software Development",
           description: "Tailored business software, legacy system modernization, high-throughput APIs, operational tools, and enterprise data architecture.",
           provider: {
-            "@type": "Organization",
-            name: "Webzio Technology",
-            url: "https://www.webziotech.in",
+            "@id": "https://www.webziotech.in/#organization",
           },
         },
         {
@@ -101,9 +95,7 @@ const servicesJsonLd = {
           serviceType: "High-Performance Web Development",
           description: "Fast, modern, SEO-ready websites and web apps that establish trust, generate qualified leads, and deliver high conversion rates.",
           provider: {
-            "@type": "Organization",
-            name: "Webzio Technology",
-            url: "https://www.webziotech.in",
+            "@id": "https://www.webziotech.in/#organization",
           },
         },
         {
@@ -113,9 +105,7 @@ const servicesJsonLd = {
           serviceType: "Enterprise Resource Planning (ERP)",
           description: "Custom ERP systems unifying manufacturing, inventory, finance, HR, sales, and business intelligence into one connected platform.",
           provider: {
-            "@type": "Organization",
-            name: "Webzio Technology",
-            url: "https://www.webziotech.in",
+            "@id": "https://www.webziotech.in/#organization",
           },
         },
         {
@@ -125,9 +115,7 @@ const servicesJsonLd = {
           serviceType: "Workflow & API Automation",
           description: "Replace repetitive manual work with automated workflows, cross-platform integrations, and real-time data synchronization.",
           provider: {
-            "@type": "Organization",
-            name: "Webzio Technology",
-            url: "https://www.webziotech.in",
+            "@id": "https://www.webziotech.in/#organization",
           },
         },
         {
@@ -137,9 +125,7 @@ const servicesJsonLd = {
           serviceType: "DevOps & Cloud Infrastructure",
           description: "Deploy applications with secure, scalable cloud infrastructure, CI/CD automated deployment pipelines, 24/7 monitoring, and high availability.",
           provider: {
-            "@type": "Organization",
-            name: "Webzio Technology",
-            url: "https://www.webziotech.in",
+            "@id": "https://www.webziotech.in/#organization",
           },
         },
         {
@@ -149,9 +135,7 @@ const servicesJsonLd = {
           serviceType: "Technical SEO & Generative Engine Optimization",
           description: "Technical SEO audits, search intent optimization, Schema.org microdata integration, Core Web Vitals optimization, and generative engine optimization (GEO).",
           provider: {
-            "@type": "Organization",
-            name: "Webzio Technology",
-            url: "https://www.webziotech.in",
+            "@id": "https://www.webziotech.in/#organization",
           },
         },
       ],

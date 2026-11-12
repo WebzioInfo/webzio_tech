@@ -105,6 +105,7 @@ export default function HeroSection() {
                   width={165}
                   height={68}
                   className="hero__uploaded-arrow-img"
+                  style={{ width: "auto", height: "auto" }}
                   priority
                 />
                 <span className="hero__comma">,</span>

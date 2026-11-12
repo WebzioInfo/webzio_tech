@@ -547,6 +547,7 @@
 
   .hero__uploaded-arrow-img {
     width: 130px;
+    height: auto;
     max-height: 56px;
   }
 
@@ -709,6 +710,7 @@
 
   .hero__uploaded-arrow-img {
     width: 90px !important;
+    height: auto !important;
     max-height: 44px !important;
   }
 
@@ -758,6 +760,7 @@
 
   .hero__uploaded-arrow-img {
     width: 80px !important;
+    height: auto !important;
     max-height: 36px !important;
   }
 

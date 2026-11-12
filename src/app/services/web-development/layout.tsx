@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Web Development Services | Custom Web Applications",
+  title: "Web Development & Custom Web Applications",
   description:
-    "Webzio Technology engineers fast, responsive, and conversion-focused websites and modern web applications. From corporate websites to complex web platforms in Kerala, India and worldwide.",
+    "Webzio Technology builds high-speed, SEO-optimized websites and custom web applications with Next.js, React, and TypeScript for businesses in Kerala and globally.",
   alternates: {
     canonical: "/services/web-development",
   },
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/services/web-development",
     siteName: "Webzio Technology",
-    title: "Web Development Services | Custom Web Applications | Webzio Technology",
+    title: "Web Development & Custom Web Applications | Webzio Technology",
     description:
       "High-speed, SEO-optimized web development and custom web application engineering built with Next.js, React, TypeScript, and modern cloud architectures.",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Development Services | Webzio Technology",
+    title: "Web Development & Custom Web Applications | Webzio Technology",
     description: "High-performance web applications, responsive websites, and conversion-focused web engineering.",
     images: ["/webzio-footer-logo.png"],
   },
@@ -66,9 +66,7 @@ const webDevJsonLd = {
       description:
         "High-performance website development, custom web applications, responsive frontends, and CMS integrations engineered by Webzio Technology.",
       provider: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
       areaServed: [
         { "@type": "Country", name: "India" },

@@ -60,14 +60,7 @@ const aboutJsonLd = {
       name: "About Webzio Technology",
       description: "Company background, origins in Kerala, engineering principles, and core mission of Webzio Technology.",
       publisher: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
-        address: {
-          "@type": "PostalAddress",
-          addressRegion: "Kerala",
-          addressCountry: "IN",
-        },
+        "@id": "https://www.webziotech.in/#organization",
       },
     },
   ],

@@ -10,6 +10,26 @@ import React, {
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
+// Suppress known Three.js r184 Clock deprecation warning emitted by @react-three/fiber
+if (typeof (THREE as any).setConsoleFunction === "function") {
+  (THREE as any).setConsoleFunction((type: string, ...args: any[]) => {
+    if (
+      type === "warn" &&
+      typeof args[0] === "string" &&
+      args[0].includes("Clock: This module has been deprecated")
+    ) {
+      return;
+    }
+    if (type === "error") {
+      console.error(...args);
+    } else if (type === "warn") {
+      console.warn(...args);
+    } else {
+      console.log(...args);
+    }
+  });
+}
+
 /* ─────────────────────────────────────────────────────────────
    GLOBAL INTELLIGENCE MATRIX — 3D GLOBE NAVIGATION SYSTEM
    

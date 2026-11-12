@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Business Automation & Workflow Integration Services",
+  title: "Business Automation & Workflow Integration",
   description:
     "Webzio Technology builds custom workflow automation, API integration pipelines, scheduled background sync, and automated document processing systems.",
   alternates: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/services/business-automation",
     siteName: "Webzio Technology",
-    title: "Business Automation & Workflow Integrations | Webzio Technology",
+    title: "Business Automation & Workflow Integration | Webzio Technology",
     description:
       "Eliminate repetitive manual tasks with automated workflows, cross-platform API bridges, and real-time data synchronization.",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Business Automation & Workflow Integrations | Webzio Technology",
+    title: "Business Automation & Workflow Integration | Webzio Technology",
     description: "Workflow automation, cross-software integrations, and data synchronization pipelines.",
     images: ["/webzio-footer-logo.png"],
   },
@@ -66,9 +66,7 @@ const automationJsonLd = {
       description:
         "Bespoke business automation, webhooks, API bridges, background queues, and automated document extraction pipelines.",
       provider: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
     },
   ],

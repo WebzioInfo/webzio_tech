@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ERP Solutions & Operations Software Development",
+  title: "ERP Solutions & Operations Software",
   description:
     "Webzio Technology builds custom ERP systems, inventory management platforms, manufacturing tracking, distributor ledgers, and unified business operations software.",
   alternates: {
@@ -66,9 +66,7 @@ const erpJsonLd = {
       description:
         "Custom ERP platforms unifying shop-floor manufacturing, real-time stock management, distributor allocation, sales billing, and business reporting.",
       provider: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
     },
   ],

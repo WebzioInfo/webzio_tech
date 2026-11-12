@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Kenby Operations System Case Study | Ernad Beverages",
+  title: "Kenby Operations System Case Study",
   description:
     "How Webzio Technology built a live bottling operations, warehouse inventory, and daily dispatch ERP system for Ernad Beverages, achieving 99.9% order dispatch accuracy.",
   alternates: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/work/kenby-erp",
     siteName: "Webzio Technology",
-    title: "Kenby Operations System Case Study | Ernad Beverages | Webzio Technology",
+    title: "Kenby Operations System Case Study | Webzio Technology",
     description:
       "Integrated bottling operations and inventory platform connecting factory floors, warehouse stock, and delivery teams in real time.",
     images: [
@@ -64,9 +64,7 @@ const kenbyJsonLd = {
       name: "Kenby Operations System Case Study",
       headline: "Business Operations & Inventory ERP for Ernad Beverages",
       creator: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
       about: {
         "@type": "Thing",

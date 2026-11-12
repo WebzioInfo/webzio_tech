@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Aquzio — Packaged Drinking Water Plant Management & ERP System",
+  title: "Aquzio ERP — Water Bottling Plant Management",
   description:
     "Aquzio is a dedicated business management ERP system built for packaged drinking water plants and 20L jar bottling manufacturers to manage production, raw materials, distributor ledger, sales, quality logs, and jar recovery.",
   alternates: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/aquzio",
     siteName: "Webzio Technology",
-    title: "Aquzio — Packaged Drinking Water Plant Management & ERP System | Webzio Technology",
+    title: "Aquzio ERP — Water Bottling Plant Management | Webzio Technology",
     description:
       "Run your water manufacturing business with confidence. Aquzio unifies daily production, 20L jar tracking, distributor allocation, sales, and accounts into one simple app.",
     images: [
@@ -62,9 +62,7 @@ const aquzioJsonLd = {
       description:
         "Comprehensive enterprise management system for packaged drinking water bottling plants, featuring real-time 20L jar tracking, production logging, distributor ledgers, and billing.",
       creator: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
       offers: {
         "@type": "Offer",

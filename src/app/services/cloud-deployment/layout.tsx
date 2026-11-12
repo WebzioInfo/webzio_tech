@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Cloud Deployment & DevOps Infrastructure Services",
+  title: "Cloud Deployment & DevOps Infrastructure",
   description:
     "Webzio Technology provides cloud deployment, automated CI/CD pipelines, container orchestration, high availability hosting, and 24/7 server infrastructure management.",
   alternates: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/services/cloud-deployment",
     siteName: "Webzio Technology",
-    title: "Cloud Deployment & DevOps Services | Webzio Technology",
+    title: "Cloud Deployment & DevOps Infrastructure | Webzio Technology",
     description:
       "Deploy mission-critical applications with AWS, Docker, Kubernetes, automated CI/CD, and zero-downtime cloud infrastructure.",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cloud Deployment & DevOps Services | Webzio Technology",
+    title: "Cloud Deployment & DevOps Infrastructure | Webzio Technology",
     description: "Cloud infrastructure, automated CI/CD pipelines, and high-availability hosting.",
     images: ["/webzio-footer-logo.png"],
   },
@@ -66,9 +66,7 @@ const cloudJsonLd = {
       description:
         "High-availability cloud setup, automated CI/CD deployment pipelines, containerized architectures, and performance optimization on AWS, Docker, and Kubernetes.",
       provider: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
     },
   ],

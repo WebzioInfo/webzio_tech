@@ -68,6 +68,51 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
               ? active === link.id
               : (pathname === link.href || (link.href !== "/" && pathname?.startsWith(link.href)));
 
+            if (link.id === "services") {
+              return (
+                <li key={link.id} className="relative group">
+                  <Link
+                    href={link.href}
+                    className={`transition-colors duration-200 flex items-center gap-1 py-1.5 px-3 rounded-full ${
+                      isLinkActive ? "!text-[#F4F3DC] font-semibold" : ""
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    <svg className="w-3 h-3 transition-transform duration-200 group-hover:rotate-180 opacity-70" viewBox="0 0 12 12" fill="none">
+                      <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {isLinkActive && (
+                      <motion.span
+                        layoutId="activePill"
+                        className="absolute inset-0 rounded-full bg-[#FAF8F3]/15 border border-[#FAF8F3]/20 -z-10"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                  </Link>
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-52 bg-[#2D151F] border border-[#FAF8F3]/15 rounded-2xl p-2 shadow-2xl backdrop-blur-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 flex flex-col gap-1 z-50">
+                    <Link href="/services/web-development" className="block px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3] hover:bg-[#FAF8F3]/10 rounded-xl transition-colors">
+                      Web Development
+                    </Link>
+                    <Link href="/services/software-development" className="block px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3] hover:bg-[#FAF8F3]/10 rounded-xl transition-colors">
+                      Custom Software
+                    </Link>
+                    <Link href="/services/ai-development" className="block px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3] hover:bg-[#FAF8F3]/10 rounded-xl transition-colors">
+                      AI Solutions
+                    </Link>
+                    <Link href="/services/saas-development" className="block px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3] hover:bg-[#FAF8F3]/10 rounded-xl transition-colors">
+                      SaaS Platforms
+                    </Link>
+                    <Link href="/services/erp-solutions" className="block px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3] hover:bg-[#FAF8F3]/10 rounded-xl transition-colors">
+                      ERP Solutions
+                    </Link>
+                    <Link href="/services" className="block px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#C0714A] hover:bg-[#FAF8F3]/10 rounded-xl transition-colors font-semibold border-t border-[#FAF8F3]/10 mt-1">
+                      All Services →
+                    </Link>
+                  </div>
+                </li>
+              );
+            }
+
             return (
               <li key={link.id} className="relative">
                 <Link
@@ -158,6 +203,41 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
                   const isLinkActive = active
                     ? active === link.id
                     : (pathname === link.href || (link.href !== "/" && pathname?.startsWith(link.href)));
+
+                  if (link.id === "services") {
+                    return (
+                      <li key={link.id} className="flex flex-col gap-1">
+                        <Link
+                          href={link.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={`block px-4 py-2.5 rounded-2xl font-mono text-xs uppercase tracking-widest transition-colors ${
+                            isLinkActive
+                              ? "bg-[#FAF8F3]/15 text-[#FAF8F3] font-bold"
+                              : "text-[#FAF8F3]/80 hover:bg-[#FAF8F3]/10 hover:text-[#FAF8F3]"
+                          }`}
+                        >
+                          {link.label}
+                        </Link>
+                        <div className="flex flex-col gap-1 pl-4 ml-3 border-l border-[#FAF8F3]/15">
+                          <Link href="/services/web-development" onClick={() => setMobileMenuOpen(false)} className="text-xs text-[#FAF8F3]/80 hover:text-[#FAF8F3] py-1">
+                            Web Development
+                          </Link>
+                          <Link href="/services/software-development" onClick={() => setMobileMenuOpen(false)} className="text-xs text-[#FAF8F3]/80 hover:text-[#FAF8F3] py-1">
+                            Custom Software
+                          </Link>
+                          <Link href="/services/ai-development" onClick={() => setMobileMenuOpen(false)} className="text-xs text-[#FAF8F3]/80 hover:text-[#FAF8F3] py-1">
+                            AI Solutions
+                          </Link>
+                          <Link href="/services/saas-development" onClick={() => setMobileMenuOpen(false)} className="text-xs text-[#FAF8F3]/80 hover:text-[#FAF8F3] py-1">
+                            SaaS Platforms
+                          </Link>
+                          <Link href="/services/erp-solutions" onClick={() => setMobileMenuOpen(false)} className="text-xs text-[#FAF8F3]/80 hover:text-[#FAF8F3] py-1">
+                            ERP Solutions
+                          </Link>
+                        </div>
+                      </li>
+                    );
+                  }
 
                   return (
                     <li key={link.id}>

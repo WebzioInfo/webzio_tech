@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SaaS Development Services | Cloud-Native Platforms",
+  title: "SaaS Development & Cloud Platforms",
   description:
     "Webzio Technology builds multi-tenant SaaS platforms, automated subscription billing systems, secure cloud architectures, and scalable web apps built for rapid go-to-market.",
   alternates: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/services/saas-development",
     siteName: "Webzio Technology",
-    title: "SaaS Development Services | Multi-Tenant Cloud Platforms | Webzio Technology",
+    title: "SaaS Development & Cloud Platforms | Webzio Technology",
     description:
       "Full-cycle SaaS development from architecture and subscription billing to automated provisioning and cloud infrastructure.",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SaaS Development Services | Webzio Technology",
+    title: "SaaS Development & Cloud Platforms | Webzio Technology",
     description: "Cloud-native multi-tenant SaaS platforms and subscription software architectures.",
     images: ["/webzio-footer-logo.png"],
   },
@@ -66,9 +66,7 @@ const saasDevJsonLd = {
       description:
         "Full-cycle SaaS engineering, multi-tenant database partitioning, automated recurring billing, user permission systems, and scalable cloud deployments.",
       provider: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
     },
   ],

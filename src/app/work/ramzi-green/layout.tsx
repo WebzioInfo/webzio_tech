@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Ramzi Online Storefront Case Study | Sustainable E-Commerce",
+  title: "Ramzi Online Storefront Case Study",
   description:
     "How Webzio Technology built a headless e-commerce experience for Ramzi Green Living with 60ms instant page loads, dynamic catalog filters, and streamlined mobile checkout.",
   alternates: {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
       "Modern e-commerce platform engineered with instant product discovery, visual catalogs, and high-conversion mobile checkout.",
     images: [
       {
-        url: "/ramzi-store.png",
+        url: "/ramzi-green.png",
         width: 1200,
         height: 630,
         alt: "Ramzi Online Storefront Interface",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ramzi Online Storefront Case Study | Webzio Technology",
     description: "High-speed sustainable e-commerce storefront engineered by Webzio Technology.",
-    images: ["/ramzi-store.png"],
+    images: ["/ramzi-green.png"],
   },
 };
 
@@ -64,9 +64,7 @@ const ramziJsonLd = {
       name: "Ramzi Online Storefront Case Study",
       headline: "Modern E-Commerce Experience for Ramzi Green Living",
       creator: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
       description:
         "A high-speed e-commerce platform designed with instant product filtering, immersive visuals, and a frictionless checkout flow.",

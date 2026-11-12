@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Custom Software Development Services",
+  title: "Custom Software Development & API Architecture",
   description:
     "Webzio Technology builds custom enterprise software, scalable backend systems, secure APIs, and operational workflow platforms tailored to your business architecture.",
   alternates: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/services/software-development",
     siteName: "Webzio Technology",
-    title: "Custom Software Development Services | Webzio Technology",
+    title: "Custom Software Development & API Architecture | Webzio Technology",
     description:
       "Enterprise-grade custom software development, API architecture, database engineering, and legacy modernization by Webzio Technology.",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom Software Development Services | Webzio Technology",
+    title: "Custom Software Development & API Architecture | Webzio Technology",
     description: "Enterprise software, custom API architectures, and resilient backend systems.",
     images: ["/webzio-footer-logo.png"],
   },
@@ -66,9 +66,7 @@ const softwareDevJsonLd = {
       description:
         "Bespoke business platforms, high-throughput APIs, operational tools, database engineering, and legacy software modernization.",
       provider: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
     },
   ],

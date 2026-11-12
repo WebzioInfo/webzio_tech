@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | Webzio Technology",
   },
   description:
-    "Webzio Technology is a digital product engineering and custom software development company in Kerala, India. We build high-performance web applications, SaaS platforms, AI solutions, and enterprise ERP systems for growing businesses globally.",
+    "Webzio Technology is a digital product engineering and custom software development company in Kerala, India. We build high-performance websites, web applications and scalable digital products.",
   applicationName: "Webzio Technology",
   authors: [{ name: "Webzio Technology", url: "https://www.webziotech.in" }],
   creator: "Webzio Technology",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "Webzio Technology",
     title: "Webzio Technology | Digital Product Engineering & Software Development",
     description:
-      "We engineer digital products, custom software platforms, websites, AI solutions, and enterprise systems for modern businesses.",
+      "Webzio Technology is a digital product engineering and custom software development company in Kerala, India. We build high-performance websites, web applications and scalable digital products.",
     images: [
       {
         url: "/webzio-footer-logo.png",
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Webzio Technology | Digital Product Engineering & Software Development",
     description:
-      "We engineer digital products, custom software, AI-powered solutions, and enterprise business systems for forward-thinking companies.",
+      "Webzio Technology is a digital product engineering and custom software development company in Kerala, India. We build high-performance websites, web applications and scalable digital products.",
     images: ["/webzio-footer-logo.png"],
   },
   robots: {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Case Studies & Featured Projects",
+  title: "Case Studies & Client Portfolio",
   description:
     "Explore Webzio Technology's portfolio of custom software, business operations platforms, financial invoicing engines, student portals, and high-performance e-commerce applications.",
   alternates: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/work",
     siteName: "Webzio Technology",
-    title: "Case Studies & Featured Projects | Webzio Technology",
+    title: "Case Studies & Client Portfolio | Webzio Technology",
     description:
       "Explore Webzio Technology's portfolio of custom business platforms, ERP systems, financial automation engines, and online storefronts.",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Case Studies & Featured Projects | Webzio Technology",
+    title: "Case Studies & Client Portfolio | Webzio Technology",
     description:
       "Custom business software, ERP systems, financial automation, and digital platforms engineered for real businesses.",
     images: ["/webzio-footer-logo.png"],
@@ -68,8 +68,7 @@ const workJsonLd = {
             name: "Kenby Operations System",
             headline: "Business Operations & Bottling Inventory ERP",
             creator: {
-              "@type": "Organization",
-              name: "Webzio Technology",
+              "@id": "https://www.webziotech.in/#organization",
             },
             description: "An integrated business platform that brings bottling tracking, inventory management, and daily dispatch into one place for Ernad Beverages.",
           },
@@ -79,8 +78,7 @@ const workJsonLd = {
             name: "BillAura Financial Engine",
             headline: "Billing & Invoicing Automation Platform",
             creator: {
-              "@type": "Organization",
-              name: "Webzio Technology",
+              "@id": "https://www.webziotech.in/#organization",
             },
             description: "A high-speed financial management platform that automates client invoicing, payment reconciliation, and monthly reporting.",
           },
@@ -90,8 +88,7 @@ const workJsonLd = {
             name: "Adotzee Online Admissions",
             headline: "Student Admissions & Enrollment Portal",
             creator: {
-              "@type": "Organization",
-              name: "Webzio Technology",
+              "@id": "https://www.webziotech.in/#organization",
             },
             description: "An online student application portal that helps applicants discover programs, submit records, and receive instant feedback.",
           },
@@ -101,8 +98,7 @@ const workJsonLd = {
             name: "Ramzi Online Storefront",
             headline: "Digital Storefront & Sustainable Commerce",
             creator: {
-              "@type": "Organization",
-              name: "Webzio Technology",
+              "@id": "https://www.webziotech.in/#organization",
             },
             description: "A modern online storefront crafted for sustainable lifestyle products with zero-lag product browsing and instant checkout.",
           },
@@ -112,8 +108,7 @@ const workJsonLd = {
             name: "Aquzio ERP",
             headline: "Packaged Drinking Water Manufacturing ERP",
             creator: {
-              "@type": "Organization",
-              name: "Webzio Technology",
+              "@id": "https://www.webziotech.in/#organization",
             },
             description: "A complete business management system built for packaged drinking water manufacturers to manage operations, 20L jars, distributors, and sales.",
           },
@@ -123,8 +118,7 @@ const workJsonLd = {
             name: "Tidymimo B2B Portal",
             headline: "Wholesale Ordering & B2B Procurement Portal",
             creator: {
-              "@type": "Organization",
-              name: "Webzio Technology",
+              "@id": "https://www.webziotech.in/#organization",
             },
             description: "A streamlined B2B ordering portal connecting commercial buyers directly with real-time warehouse stock and order tracking.",
           },

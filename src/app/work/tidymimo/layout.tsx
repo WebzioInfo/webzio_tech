@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Tidymimo B2B Wholesale Portal Case Study | Procurement Platform",
+  title: "Tidymimo B2B Wholesale Portal Case Study",
   description:
     "How Webzio Technology built a high-volume B2B wholesale ordering and dispatch portal for Tidymimo Hygiene Co., powering over 12 million units dispatched with zero order friction.",
   alternates: {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
       "B2B wholesale procurement and distributor dispatch portal managing multi-tier customer pricing and automated warehouse logistics.",
     images: [
       {
-        url: "/tidymimo-portal.png",
+        url: "/tidymimo-ecommerce.png",
         width: 1200,
         height: 630,
         alt: "Tidymimo B2B Portal Interface",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Tidymimo B2B Wholesale Portal Case Study | Webzio Technology",
     description: "B2B procurement platform powering 12M+ units dispatched engineered by Webzio Technology.",
-    images: ["/tidymimo-portal.png"],
+    images: ["/tidymimo-ecommerce.png"],
   },
 };
 
@@ -64,9 +64,7 @@ const tidymimoJsonLd = {
       name: "Tidymimo B2B Wholesale Portal Case Study",
       headline: "B2B Wholesale Procurement Portal for Tidymimo Hygiene Co.",
       creator: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
       description:
         "A wholesale ordering and logistics management portal built for distributor networks with custom tier pricing and bulk dispatch tracking.",

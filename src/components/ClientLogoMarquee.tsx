@@ -151,6 +151,7 @@ export default function ClientLogoMarquee() {
                   alt={`${logo.name} logo`}
                   width={220}
                   height={110}
+                  style={{ width: "auto", height: "auto" }}
                   className="max-h-full max-w-full object-contain filter drop-shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
                   priority={idx < 4}
                 />
@@ -170,6 +171,7 @@ export default function ClientLogoMarquee() {
                   alt=""
                   width={220}
                   height={110}
+                  style={{ width: "auto", height: "auto" }}
                   className="max-h-full max-w-full object-contain filter drop-shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
                 />
               </div>

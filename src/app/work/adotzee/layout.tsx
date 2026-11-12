@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Adotzee Online Admissions Portal Case Study | Higher Education",
+  title: "Adotzee Online Admissions Portal Case Study",
   description:
     "How Webzio Technology built an automated student admissions and application review portal for Adotzee Education, supporting 120,000+ student applications with instant verification.",
   alternates: {
@@ -64,9 +64,7 @@ const adotzeeJsonLd = {
       name: "Adotzee Online Admissions Portal Case Study",
       headline: "Student Admissions & Application Platform for Adotzee Education",
       creator: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
       description:
         "An online student application portal that helps applicants discover programs, submit records, and receive instant feedback.",

@@ -48,14 +48,14 @@ export default function ERPSolutionsServicePage() {
       client: "Ernad Beverages",
       industry: "Beverage Manufacturing",
       result: "99.9% Order Precision",
-      href: "/work",
+      href: "/work/kenby-erp",
     },
     {
       title: "BillAura Financial Engine",
       client: "BillAura Technologies",
       industry: "Enterprise Invoicing",
       result: "300% Faster Cycles",
-      href: "/work",
+      href: "/work/billaura",
     },
   ];
 
@@ -236,6 +236,34 @@ export default function ERPSolutionsServicePage() {
                 <p className="font-sans text-sm text-[#2D151F]/80 leading-relaxed font-normal">{faq.a}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── RELATED SERVICES CROSS-LINKING ─── */}
+      <section className="w-full py-16 px-margin-mobile md:px-margin-desktop bg-[#FAF8F3] border-t border-[#2D151F]/10">
+        <div className="max-w-4xl mx-auto flex flex-col gap-6">
+          <div className="flex items-center justify-between border-b border-[#2D151F]/10 pb-3">
+            <span className="font-sans text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C0714A]">
+              EXPLORE RELATED PRACTICES
+            </span>
+            <Link href="/services" className="font-mono text-xs text-[#2D151F]/60 hover:text-[#C0714A]">
+              All Services →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Link href="/services/software-development" className="p-5 rounded-2xl bg-[#F4F3DC] border border-[#2D151F]/10 hover:border-[#C0714A]/40 transition-colors flex flex-col gap-1.5">
+              <span className="font-sans text-sm font-semibold text-[#2D151F]">Custom Software Development</span>
+              <span className="font-sans text-xs text-[#2D151F]/70">Tailored business tools, inventory & operational systems.</span>
+            </Link>
+            <Link href="/services/business-automation" className="p-5 rounded-2xl bg-[#F4F3DC] border border-[#2D151F]/10 hover:border-[#C0714A]/40 transition-colors flex flex-col gap-1.5">
+              <span className="font-sans text-sm font-semibold text-[#2D151F]">Business Automation</span>
+              <span className="font-sans text-xs text-[#2D151F]/70">Automated invoice, stock & dispatch pipelines.</span>
+            </Link>
+            <Link href="/services/cloud-deployment" className="p-5 rounded-2xl bg-[#F4F3DC] border border-[#2D151F]/10 hover:border-[#C0714A]/40 transition-colors flex flex-col gap-1.5">
+              <span className="font-sans text-sm font-semibold text-[#2D151F]">Cloud Deployment</span>
+              <span className="font-sans text-xs text-[#2D151F]/70">Secure, high-availability dedicated cloud infrastructure.</span>
+            </Link>
           </div>
         </div>
       </section>

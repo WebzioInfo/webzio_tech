@@ -206,8 +206,8 @@ export default function Home() {
                   and systems that redefine structural integrity.
                 </p>
 
-                <a
-                  href="#"
+                <Link
+                  href="/about"
                   className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#F5F1E8] text-[#2D151F] font-label-mono text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:bg-[#C0714A] hover:text-[#FFFFFF]"
                 >
                   <span>Learn Our Ethos</span>
@@ -217,7 +217,7 @@ export default function Home() {
                       <path d="M13 8H2.75a.75.75 0 0 1 0-1.5H13a.75.75 0 0 1 0 1.5z" />
                     </svg>
                   </span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -293,6 +293,7 @@ export default function Home() {
               width={650}
               height={180}
               className="w-full h-auto object-contain"
+              style={{ width: "100%", height: "auto" }}
               priority
             />
           </div>
@@ -323,9 +324,45 @@ export default function Home() {
             </Link>
             <Link
               className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all py-2 px-3"
+              href="/aquzio"
+            >
+              AQUZIO
+            </Link>
+            <Link
+              className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all py-2 px-3"
               href="/contact"
             >
               CONTACT
+            </Link>
+          </nav>
+        </div>
+
+        {/* Dedicated Services Sub-Architecture Navigation for Sitelinks & Deep Crawling */}
+        <div className="pt-6 border-t border-primary/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span className="text-on-primary-fixed-variant/60 font-label-mono text-[11px] uppercase tracking-wider">
+            Core Services //
+          </span>
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-center" aria-label="Core Engineering Services">
+            <Link href="/services/web-development" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              Web Development
+            </Link>
+            <Link href="/services/software-development" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              Custom Software
+            </Link>
+            <Link href="/services/ai-development" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              AI Solutions
+            </Link>
+            <Link href="/services/saas-development" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              SaaS Development
+            </Link>
+            <Link href="/services/erp-solutions" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              ERP Systems
+            </Link>
+            <Link href="/services/business-automation" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              Business Automation
+            </Link>
+            <Link href="/services/cloud-deployment" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              Cloud Deployment
             </Link>
           </nav>
         </div>

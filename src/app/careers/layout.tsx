@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Careers — Join Our Engineering & Design Team",
+  title: "Careers — Engineering & Design Opportunities",
   description:
     "Explore career opportunities at Webzio Technology. We are looking for talented full-stack engineers, UI/UX designers, and systems architects passionate about building impactful digital products.",
   alternates: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/careers",
     siteName: "Webzio Technology",
-    title: "Careers — Join Our Engineering & Design Team | Webzio Technology",
+    title: "Careers — Engineering & Design Opportunities | Webzio Technology",
     description:
       "Join Webzio Technology. Build digital systems that matter with a passionate team of engineers and designers.",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Careers — Join Our Engineering & Design Team | Webzio Technology",
+    title: "Careers — Engineering & Design Opportunities | Webzio Technology",
     description:
       "Join Webzio Technology. Build digital systems that matter with a passionate team of engineers and designers.",
     images: ["/webzio-footer-logo.png"],
@@ -60,9 +60,7 @@ const careersJsonLd = {
       name: "Careers at Webzio Technology",
       description: "Career openings and engineering roles at Webzio Technology.",
       publisher: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
     },
   ],

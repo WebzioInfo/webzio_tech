@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "BillAura Financial Engine Case Study | Invoicing Automation",
+  title: "BillAura Financial Engine Case Study",
   description:
     "How Webzio Technology re-architected the core billing and invoicing pipeline for BillAura Technologies, accelerating monthly financial reconciliation cycles by 300%.",
   alternates: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/work/billaura",
     siteName: "Webzio Technology",
-    title: "BillAura Financial Engine Case Study | Invoicing Automation | Webzio Technology",
+    title: "BillAura Financial Engine Case Study | Webzio Technology",
     description:
       "High-speed financial management platform automating client invoicing, payment reconciliation, and reporting.",
     images: [
@@ -64,9 +64,7 @@ const billauraJsonLd = {
       name: "BillAura Financial Engine Case Study",
       headline: "Billing & Invoicing Automation Platform for BillAura Technologies",
       creator: {
-        "@type": "Organization",
-        name: "Webzio Technology",
-        url: "https://www.webziotech.in",
+        "@id": "https://www.webziotech.in/#organization",
       },
       description:
         "High-speed financial management platform that automates client invoicing, payment reconciliation, and monthly reporting.",

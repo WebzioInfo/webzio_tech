@@ -357,6 +357,91 @@ export default function WorkPage() {
         )}
       </AnimatePresence>
 
+      {/* ─── CRAWLABLE CASE STUDY DIRECTORY ─── */}
+      <section className="relative z-20 max-w-6xl mx-auto px-6 sm:px-12 py-16 border-t border-[#2D151F]/10">
+        <div className="flex flex-col gap-6">
+          <div className="flex items-center justify-between border-b border-[#2D151F]/10 pb-4">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#C0714A] font-semibold">
+              FEATURED CLIENT ARCHIVE
+            </span>
+            <span className="font-mono text-[10px] text-[#2D151F]/50">
+              06 DETAILED CASE STUDIES
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
+            {[
+              {
+                title: "Kenby Operations System",
+                client: "Ernad Beverages",
+                category: "Manufacturing Operations ERP",
+                href: "/work/kenby-erp",
+                impact: "99.9% Order Precision",
+              },
+              {
+                title: "BillAura Financial Engine",
+                client: "BillAura Technologies",
+                category: "B2B Billing Automation",
+                href: "/work/billaura",
+                impact: "300% Faster Cycles",
+              },
+              {
+                title: "Adotzee Online Admissions",
+                client: "Adotzee Education",
+                category: "Higher Education Portal",
+                href: "/work/adotzee",
+                impact: "120,000+ Students",
+              },
+              {
+                title: "Ramzi Online Storefront",
+                client: "Ramzi Green Living",
+                category: "Sustainable E-Commerce",
+                href: "/work/ramzi-green",
+                impact: "Instant 60ms Load Times",
+              },
+              {
+                title: "Aquzio Water Plant ERP",
+                client: "Packaged Water Industry",
+                category: "Industrial Plant Management",
+                href: "/aquzio",
+                impact: "Zero Jar Leakage",
+              },
+              {
+                title: "Tidymimo B2B Portal",
+                client: "Tidymimo Hygiene Co.",
+                category: "Wholesale Procurement SaaS",
+                href: "/work/tidymimo",
+                impact: "12M+ Units Dispatched",
+              },
+            ].map((cs, idx) => (
+              <Link
+                key={idx}
+                href={cs.href}
+                className="group p-6 rounded-2xl bg-[#FFFFFF] border border-[#2D151F]/10 hover:border-[#C0714A]/40 transition-all duration-300 flex flex-col justify-between gap-3 shadow-sm hover:shadow-md"
+              >
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#C0714A] font-semibold">
+                      {cs.client}
+                    </span>
+                    <span className="font-mono text-[10px] text-[#2D151F]/50">
+                      {cs.category}
+                    </span>
+                  </div>
+                  <h3 className="font-sans text-xl font-medium text-[#2D151F] group-hover:text-[#C0714A] transition-colors">
+                    {cs.title}
+                  </h3>
+                </div>
+                <div className="pt-3 border-t border-[#2D151F]/5 flex items-center justify-between text-xs font-semibold text-[#2D151F]">
+                  <span>{cs.impact}</span>
+                  <span className="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* =========================================================
           SECTION 03 — FINAL CLOSING CALL TO ACTION
          ========================================================= */}
@@ -507,12 +592,16 @@ function StackedProjectCard({
             {project.client}
           </span>
 
-          <span className="w-8 h-8 rounded-full bg-[#C0714A] text-[#FAF8F3] flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+          <Link
+            href={project.id === "aquora-erp" ? "/aquzio" : `/work/${project.id}`}
+            aria-label={`Read ${project.title} Case Study`}
+            className="w-8 h-8 rounded-full bg-[#C0714A] text-[#FAF8F3] flex items-center justify-center shadow-md group-hover:scale-110 transition-transform"
+          >
             <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 fill-current">
               <path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 8 8.22 4.28a.75.75 0 0 1 0-1.06z" />
               <path d="M13 8H2.75a.75.75 0 0 1 0-1.5H13a.75.75 0 0 1 0 1.5z" />
             </svg>
-          </span>
+          </Link>
         </div>
       </div>
 

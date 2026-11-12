@@ -41,21 +41,21 @@ export default function SaaSDevelopmentServicePage() {
       client: "BillAura Technologies",
       industry: "B2B SaaS Platform",
       result: "300% Faster Cycles",
-      href: "/work",
+      href: "/work/billaura",
     },
     {
       title: "Tidymimo B2B Portal",
       client: "Tidymimo Hygiene Co.",
       industry: "Procurement SaaS",
       result: "12M+ Units Dispatched",
-      href: "/work",
+      href: "/work/tidymimo",
     },
     {
       title: "Kenby Operations System",
       client: "Ernad Beverages",
       industry: "Operations SaaS",
       result: "99.9% Order Precision",
-      href: "/work",
+      href: "/work/kenby-erp",
     },
   ];
 
@@ -236,6 +236,34 @@ export default function SaaSDevelopmentServicePage() {
                 <p className="font-sans text-sm text-[#2D151F]/80 leading-relaxed font-normal">{faq.a}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── RELATED SERVICES CROSS-LINKING ─── */}
+      <section className="w-full py-16 px-margin-mobile md:px-margin-desktop bg-[#FAF8F3] border-t border-[#2D151F]/10">
+        <div className="max-w-4xl mx-auto flex flex-col gap-6">
+          <div className="flex items-center justify-between border-b border-[#2D151F]/10 pb-3">
+            <span className="font-sans text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C0714A]">
+              EXPLORE RELATED PRACTICES
+            </span>
+            <Link href="/services" className="font-mono text-xs text-[#2D151F]/60 hover:text-[#C0714A]">
+              All Services →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Link href="/services/cloud-deployment" className="p-5 rounded-2xl bg-[#F4F3DC] border border-[#2D151F]/10 hover:border-[#C0714A]/40 transition-colors flex flex-col gap-1.5">
+              <span className="font-sans text-sm font-semibold text-[#2D151F]">Cloud Deployment & DevOps</span>
+              <span className="font-sans text-xs text-[#2D151F]/70">Auto-scaling infrastructure on AWS & Docker.</span>
+            </Link>
+            <Link href="/services/web-development" className="p-5 rounded-2xl bg-[#F4F3DC] border border-[#2D151F]/10 hover:border-[#C0714A]/40 transition-colors flex flex-col gap-1.5">
+              <span className="font-sans text-sm font-semibold text-[#2D151F]">Web Development</span>
+              <span className="font-sans text-xs text-[#2D151F]/70">High-converting marketing sites & client portals.</span>
+            </Link>
+            <Link href="/services/software-development" className="p-5 rounded-2xl bg-[#F4F3DC] border border-[#2D151F]/10 hover:border-[#C0714A]/40 transition-colors flex flex-col gap-1.5">
+              <span className="font-sans text-sm font-semibold text-[#2D151F]">Custom Software Development</span>
+              <span className="font-sans text-xs text-[#2D151F]/70">Enterprise backends, APIs & database engineering.</span>
+            </Link>
           </div>
         </div>
       </section>
