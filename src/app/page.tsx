@@ -208,6 +208,7 @@ export default function Home() {
 
                 <Link
                   href="/about"
+
                   className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#F5F1E8] text-[#2D151F] font-label-mono text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:bg-[#C0714A] hover:text-[#FFFFFF]"
                 >
                   <span>Learn Our Ethos</span>
