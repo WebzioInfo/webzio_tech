@@ -122,6 +122,38 @@ const PROJECTS: ProjectItem[] = [
     image: "/tidymimo-ecommerce.png",
     theme: "light",
   },
+  {
+    id: "ziotools",
+    num: "07",
+    title: "ZioTools Utilities Suite",
+    subtitle: "Privacy-First Client-Side Web Tools",
+    client: "ZioTools Platform",
+    category: "Browser Utilities Suite",
+    year: "2026",
+    summary: "An ultra-fast, 100% client-side web utility platform featuring 97+ privacy-first tools for developers, students, and digital creators.",
+    builtFor: "Developers & Digital Workers",
+    solution: "We engineered a zero-server-upload architecture using Next.js 16 and Web APIs so that data stays strictly in client memory with offline PWA support.",
+    impactLabel: "Platform Scope",
+    impactValue: "97+ Tools &bull; 0 Uploads",
+    image: "/images/ziotools-preview.png",
+    theme: "dark",
+  },
+  {
+    id: "syncmie",
+    num: "08",
+    title: "SyncMie Smart NFC Platform",
+    subtitle: "Contactless Networking & 3D Studio",
+    client: "SyncMie Retail",
+    category: "Smart Hardware & Networking",
+    year: "2026",
+    summary: "Contactless NFC business cards and digital networking platform featuring interactive 3D card customization and instant profile transmission.",
+    builtFor: "Professionals & Enterprises",
+    solution: "We combined high-frequency NFC chip integration with a Three.js 3D WebGL customizer and a high-security NestJS backend for real-time contact sharing.",
+    impactLabel: "Interaction Speed",
+    impactValue: "1-Tap Tap-to-Share",
+    image: "/images/syncmie-card.png",
+    theme: "light",
+  },
 
 ];
 
@@ -333,6 +365,10 @@ export default function WorkPage() {
                         ? "/aquzio"
                         : activeModalProject.id === "tidymimo"
                         ? "/work/tidymimo"
+                        : activeModalProject.id === "ziotools"
+                        ? "/work/ziotools"
+                        : activeModalProject.id === "syncmie"
+                        ? "/work/syncmie"
                         : "/work"
                     }
                     className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C0714A] hover:underline"
@@ -357,6 +393,115 @@ export default function WorkPage() {
         )}
       </AnimatePresence>
 
+      {/* ─── PROPRIETARY PRODUCTS & DIGITAL PLATFORMS ─── */}
+      <section className="relative z-20 max-w-6xl mx-auto px-6 sm:px-12 py-16 border-t border-[#2D151F]/10">
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#2D151F]/10 pb-6">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#C0714A]" />
+                <span className="font-mono text-xs uppercase tracking-widest text-[#C0714A] font-semibold">
+                  PROPRIETARY ECOSYSTEM
+                </span>
+              </div>
+              <h2 className="font-sans text-2xl sm:text-3xl font-medium text-[#2D151F] tracking-tight">
+                Our Products &amp; Digital Platforms
+              </h2>
+            </div>
+            <p className="font-sans text-xs sm:text-sm text-[#2D151F]/70 max-w-md">
+              Flagship digital products and software platforms conceived, engineered, and operated by Webzio Technology.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              {
+                title: "Aquzio",
+                badge: "Packaged Water Manufacturing ERP",
+                desc: "An end-to-end industrial management system for packaged drinking water plants to manage production output, 20L jars, inventory, distributor allocation, and sales.",
+                liveUrl: "https://aquzio.webziotech.in/",
+                detailUrl: "/aquzio",
+                tech: [".NET Core", "Clean Architecture", "PostgreSQL", "React 19"],
+              },
+              {
+                title: "BillAura",
+                badge: "Financial Billing & Invoicing Automation",
+                desc: "Enterprise accounting and automated billing platform designed to eliminate invoicing bottlenecks, handle high transaction volumes, and streamline month-end reconciliation.",
+                liveUrl: "https://billaura.webziotech.in/",
+                detailUrl: "/work/billaura",
+                tech: ["NestJS", "MySQL", "TypeScript", "React 19"],
+              },
+              {
+                title: "ZioTools",
+                badge: "Privacy-First Web Utilities Suite",
+                desc: "A high-speed suite of 97+ online utilities running 100% client-side with zero data uploads, complete user privacy, and offline progressive web app support.",
+                liveUrl: "https://ziotools.webziotech.in/",
+                detailUrl: "/work/ziotools",
+                tech: ["Next.js 16", "React 19", "Tailwind CSS v4", "PWA"],
+              },
+              {
+                title: "SyncMie",
+                badge: "Smart NFC Hardware & Networking SaaS",
+                desc: "Contactless NFC business cards and digital networking platform featuring real-time 3D card customization, instant contact sharing, and lead capture.",
+                liveUrl: "https://syncmie.webziotech.in/",
+                detailUrl: "/work/syncmie",
+                tech: ["NestJS", "Three.js", "PostgreSQL", "React 18"],
+              },
+            ].map((prod) => (
+              <div
+                key={prod.title}
+                className="p-8 rounded-2xl bg-[#FAF8F3] border border-[#2D151F]/10 hover:border-[#C0714A]/40 transition-all duration-300 flex flex-col justify-between gap-6 shadow-sm hover:shadow-lg"
+              >
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#C0714A] font-semibold">
+                      {prod.badge}
+                    </span>
+                    <a
+                      href={prod.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-xs text-[#2D151F]/70 hover:text-[#C0714A] flex items-center gap-1 transition-colors"
+                    >
+                      <span>Official Subdomain</span>
+                      <span>↗</span>
+                    </a>
+                  </div>
+                  <h3 className="font-sans text-2xl font-semibold text-[#2D151F]">
+                    {prod.title}
+                  </h3>
+                  <p className="font-sans text-sm text-[#2D151F]/80 leading-relaxed">
+                    {prod.desc}
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-4 pt-4 border-t border-[#2D151F]/10">
+                  <div className="flex flex-wrap gap-2">
+                    {prod.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="text-[11px] font-mono bg-[#2D151F]/5 text-[#2D151F]/80 px-2.5 py-1 rounded-md"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-between pt-1">
+                    <Link
+                      href={prod.detailUrl}
+                      className="font-mono text-xs uppercase tracking-wider font-semibold text-[#2D151F] hover:text-[#C0714A] transition-colors flex items-center gap-1.5"
+                    >
+                      <span>Explore Architecture &amp; Deep-Dive</span>
+                      <span>→</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ─── CRAWLABLE CASE STUDY DIRECTORY ─── */}
       <section className="relative z-20 max-w-6xl mx-auto px-6 sm:px-12 py-16 border-t border-[#2D151F]/10">
         <div className="flex flex-col gap-6">
@@ -365,51 +510,65 @@ export default function WorkPage() {
               FEATURED CLIENT ARCHIVE
             </span>
             <span className="font-mono text-[10px] text-[#2D151F]/50">
-              06 DETAILED CASE STUDIES
+              08 DETAILED CASE STUDIES
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
             {[
               {
                 title: "Kenby Operations System",
                 client: "Ernad Beverages",
-                category: "Manufacturing Operations ERP",
+                category: "Manufacturing ERP",
                 href: "/work/kenby-erp",
                 impact: "99.9% Order Precision",
               },
               {
                 title: "BillAura Financial Engine",
                 client: "BillAura Technologies",
-                category: "B2B Billing Automation",
+                category: "Billing Automation",
                 href: "/work/billaura",
                 impact: "300% Faster Cycles",
               },
               {
+                title: "ZioTools Utilities Suite",
+                client: "Webzio Platform",
+                category: "Browser Utilities",
+                href: "/work/ziotools",
+                impact: "97+ Tools &bull; 0 Uploads",
+              },
+              {
+                title: "SyncMie Smart NFC Platform",
+                client: "SyncMie Retail",
+                category: "Smart NFC Hardware",
+                href: "/work/syncmie",
+                impact: "1-Tap Tap-to-Share",
+              },
+              {
                 title: "Adotzee Online Admissions",
                 client: "Adotzee Education",
-                category: "Higher Education Portal",
+                category: "Education Portal",
                 href: "/work/adotzee",
                 impact: "120,000+ Students",
               },
               {
                 title: "Ramzi Online Storefront",
                 client: "Ramzi Green Living",
-                category: "Sustainable E-Commerce",
+                category: "Sustainable Retail",
                 href: "/work/ramzi-green",
-                impact: "Instant 60ms Load Times",
+                impact: "Instant 60ms Load",
               },
               {
                 title: "Aquzio Water Plant ERP",
-                client: "Packaged Water Industry",
-                category: "Industrial Plant Management",
+                client: "Bottled Water Industry",
+                category: "Plant Management",
                 href: "/aquzio",
                 impact: "Zero Jar Leakage",
               },
               {
                 title: "Tidymimo B2B Portal",
                 client: "Tidymimo Hygiene Co.",
-                category: "Wholesale Procurement SaaS",
+                category: "Procurement SaaS",
                 href: "/work/tidymimo",
                 impact: "12M+ Units Dispatched",
               },

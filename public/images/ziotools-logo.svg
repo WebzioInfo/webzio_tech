@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" fill="none">
+  <defs>
+    <linearGradient id="zt-h-bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+    <linearGradient id="zt-h-glyph" x1="9" y1="9" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F1F5F9" />
+    </linearGradient>
+    <style>
+      .zio-title {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-weight: 800;
+        font-size: 24px;
+        letter-spacing: -0.03em;
+        fill: #0F172A;
+      }
+      .tools-title {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-weight: 800;
+        font-size: 24px;
+        letter-spacing: -0.03em;
+        fill: #4F46E5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .zio-title {
+          fill: #FFFFFF;
+        }
+        .tools-title {
+          fill: #818CF8;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Clean Icon Container -->
+  <g transform="translate(4, 4)">
+    <rect width="40" height="40" rx="10" fill="url(#zt-h-bg)" />
+    <rect x="0.5" y="0.5" width="39" height="39" rx="9.5" stroke="#FFFFFF" stroke-opacity="0.18" />
+    
+    <path
+      d="M9 11.25C9 10.22 9.84 9.38 10.88 9.38H28.79C29.83 9.38 30.67 10.22 30.67 11.25C30.67 11.94 30.27 12.55 29.67 12.84L16.42 27.5H28.79C29.83 27.5 30.67 28.34 30.67 29.38C30.67 30.41 29.83 31.25 28.79 31.25H10.88C9.84 31.25 9 30.41 9 29.38C9 28.69 9.4 28.08 10 27.79L23.25 13.13H10.88C9.84 13.13 9 12.29 9 11.25Z"
+      fill="url(#zt-h-glyph)"
+    />
+    <circle cx="26.25" cy="11.25" r="1.85" fill="#38BDF8" />
+  </g>
+
+  <!-- Clean Modern Typography -->
+  <text x="56" y="32" class="zio-title">Zio</text>
+  <text x="96" y="32" class="tools-title">Tools</text>
+</svg>

@@ -49,6 +49,13 @@ export const metadata: Metadata = {
     "software development company India",
     "SaaS development",
     "ERP solutions",
+    "Mohammed Sanoof",
+    "Mohammed Sanoof Webzio",
+    "Webzio Founder",
+    "Aquzio",
+    "BillAura",
+    "ZioTools",
+    "SyncMie",
   ],
   alternates: {
     canonical: "/",
@@ -145,7 +152,18 @@ const jsonLdGlobal = {
       ],
       sameAs: [
         "https://www.instagram.com/webzio.tech/",
+        "https://sanoof.webziotech.in/",
+        "https://www.linkedin.com/in/sanoof",
+        "https://github.com/sanoof11048",
+        "https://x.com/ft_Sanoof",
       ],
+      founder: {
+        "@type": "Person",
+        "@id": "https://sanoof.webziotech.in/#person",
+        name: "Mohammed Sanoof",
+        jobTitle: "Founder & Lead Software Engineer",
+        url: "https://www.webziotech.in/founder",
+      },
       knowsAbout: [
         "Web Development",
         "Custom Software Development",
@@ -156,6 +174,95 @@ const jsonLdGlobal = {
         "Workflow Automation",
         "Digital Product Engineering",
       ],
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sanoof.webziotech.in/#person",
+      name: "Mohammed Sanoof",
+      givenName: "Mohammed",
+      familyName: "Sanoof",
+      jobTitle: "Founder & Lead Software Engineer",
+      url: "https://www.webziotech.in/founder",
+      image: "https://www.webziotech.in/images/founder/sanoof.jpg",
+      email: "mailto:sanoofmohammed.pvt@gmail.com",
+      description:
+        "Mohammed Sanoof is a software engineer and founder of Webzio Technology based in Kerala, India. He architects high-throughput .NET Core backends, enterprise ERP platforms, and modern web applications.",
+      worksFor: {
+        "@type": "Organization",
+        "@id": "https://www.webziotech.in/#organization",
+      },
+      sameAs: [
+        "https://sanoof.webziotech.in/",
+        "https://www.linkedin.com/in/sanoof",
+        "https://github.com/sanoof11048",
+        "https://x.com/ft_Sanoof",
+        "https://www.instagram.com/ft.sanoof",
+        "https://dev.to/sanoof_",
+      ],
+      knowsAbout: [
+        "C#",
+        "ASP.NET Core",
+        ".NET Web API",
+        "Entity Framework Core",
+        "SQL Server",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Enterprise ERP Architecture",
+        "Full-Stack Web Development",
+      ],
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://aquzio.webziotech.in/#software",
+      name: "Aquzio ERP",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Any",
+      url: "https://aquzio.webziotech.in/",
+      author: {
+        "@id": "https://www.webziotech.in/#organization",
+      },
+      description:
+        "Industrial enterprise management system and manufacturing execution platform built for packaged drinking water plants and 20L bottling operations.",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://billaura.webziotech.in/#software",
+      name: "BillAura",
+      applicationCategory: "FinancialApplication",
+      operatingSystem: "Any",
+      url: "https://billaura.webziotech.in/",
+      author: {
+        "@id": "https://www.webziotech.in/#organization",
+      },
+      description:
+        "High-performance billing automation and financial invoicing engine engineered to eliminate monthly reconciliation lockups.",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ziotools.webziotech.in/#software",
+      name: "ZioTools",
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any",
+      url: "https://ziotools.webziotech.in/",
+      author: {
+        "@id": "https://www.webziotech.in/#organization",
+      },
+      description:
+        "Privacy-first web utilities platform featuring 97+ client-side tools executing with zero server uploads and offline PWA capability.",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://syncmie.webziotech.in/#software",
+      name: "SyncMie",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Any",
+      url: "https://syncmie.webziotech.in/",
+      author: {
+        "@id": "https://www.webziotech.in/#organization",
+      },
+      description:
+        "Smart contactless NFC business cards and digital networking platform with interactive 3D Live Design Studio.",
     },
     {
       "@type": "WebSite",

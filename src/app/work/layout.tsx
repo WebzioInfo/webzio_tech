@@ -122,6 +122,28 @@ const workJsonLd = {
             },
             description: "A streamlined B2B ordering portal connecting commercial buyers directly with real-time warehouse stock and order tracking.",
           },
+          {
+            "@type": "SoftwareApplication",
+            position: 7,
+            name: "ZioTools Utilities Suite",
+            headline: "Privacy-First Client-Side Web Utilities Suite",
+            url: "https://ziotools.webziotech.in/",
+            creator: {
+              "@id": "https://www.webziotech.in/#organization",
+            },
+            description: "An ultra-fast, 100% client-side web utility platform featuring 97+ privacy-first tools for developers, students, and digital creators with offline PWA support.",
+          },
+          {
+            "@type": "SoftwareApplication",
+            position: 8,
+            name: "SyncMie Smart NFC Platform",
+            headline: "Smart NFC Hardware & Digital Networking Platform",
+            url: "https://syncmie.webziotech.in/",
+            creator: {
+              "@id": "https://www.webziotech.in/#organization",
+            },
+            description: "Contactless NFC business cards and digital networking platform featuring interactive 3D card customization and instant contact sharing.",
+          },
         ],
       },
     },

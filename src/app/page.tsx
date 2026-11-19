@@ -232,6 +232,167 @@ export default function Home() {
         {/* 4. Why Webzio & Who We Are */}
         <WhyWebzioWhoWeAre />
 
+        {/* Flagship Digital Products & Platforms Ecosystem */}
+        <section className="py-20 md:py-28 px-margin-mobile md:px-margin-desktop bg-[#FAF8F3] text-[#2D151F] border-t border-b border-[#2D151F]/10">
+          <div className="max-w-7xl mx-auto flex flex-col gap-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#2D151F]/10 pb-8">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-2 h-2 rounded-full bg-[#C0714A]" />
+                  <span className="font-mono text-xs uppercase tracking-[0.2em] font-semibold text-[#C0714A]">
+                    PROPRIETARY ECOSYSTEM
+                  </span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-[#2D151F] tracking-tight">
+                  Our Products &amp; <span className="text-[#C0714A] font-medium">Digital Platforms</span>
+                </h2>
+              </div>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <p className="text-sm text-[#2D151F]/70 max-w-md">
+                  Independent vertical products, developer utilities, and smart hardware platforms engineered by Webzio Technology.
+                </p>
+                <Link
+                  href="/work"
+                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider font-semibold text-[#2D151F] hover:text-[#C0714A] transition-colors shrink-0"
+                >
+                  <span>Explore Our Projects</span>
+                  <span>→</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                {
+                  title: "Aquzio",
+                  category: "Water Manufacturing ERP",
+                  desc: "Shop-floor management system for packaged drinking water plants, unifying production counters, 20L jar tracking, distributor ledgers, and accounts.",
+                  subdomain: "https://aquzio.webziotech.in/",
+                  detailHref: "/aquzio",
+                  badge: "Enterprise SaaS",
+                },
+                {
+                  title: "BillAura",
+                  category: "Financial Systems",
+                  desc: "High-volume billing automation engine designed to eliminate invoice processing lockups and accelerate month-end financial reconciliation.",
+                  subdomain: "https://billaura.webziotech.in/",
+                  detailHref: "/work/billaura",
+                  badge: "FinTech Platform",
+                },
+                {
+                  title: "ZioTools",
+                  category: "Browser Utilities",
+                  desc: "Privacy-first suite of 97+ online utilities running 100% in client memory with zero server uploads, offline PWA support, and sub-10ms tool execution.",
+                  subdomain: "https://ziotools.webziotech.in/",
+                  detailHref: "/work/ziotools",
+                  badge: "Developer Suite",
+                },
+                {
+                  title: "SyncMie",
+                  category: "Smart Hardware",
+                  desc: "Contactless smart NFC business cards with an interactive 3D Live Design Studio, enabling instant profile and contact sharing with a single smartphone tap.",
+                  subdomain: "https://syncmie.webziotech.in/",
+                  detailHref: "/work/syncmie",
+                  badge: "NFC Networking",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#2D151F]/10 hover:border-[#C0714A]/50 transition-all duration-300 flex flex-col justify-between gap-5 shadow-sm hover:shadow-md hover:-translate-y-1"
+                >
+                  <div className="flex flex-col gap-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#C0714A] font-semibold">
+                        {item.badge}
+                      </span>
+                      <a
+                        href={item.subdomain}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-mono text-[#2D151F]/60 hover:text-[#C0714A] transition-colors"
+                        title={`Visit ${item.title} official subdomain`}
+                      >
+                        ↗
+                      </a>
+                    </div>
+                    <h3 className="text-xl font-semibold text-[#2D151F]">{item.title}</h3>
+                    <p className="text-xs text-[#2D151F]/75 leading-relaxed">{item.desc}</p>
+                  </div>
+
+                  <div className="pt-3 border-t border-[#2D151F]/10 flex flex-col gap-2">
+                    <Link
+                      href={item.detailHref}
+                      className="text-xs font-mono uppercase tracking-wider font-semibold text-[#2D151F] hover:text-[#C0714A] transition-colors flex items-center justify-between"
+                    >
+                      <span>Read Deep-Dive</span>
+                      <span>→</span>
+                    </Link>
+                    <a
+                      href={item.subdomain}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] font-mono text-[#C0714A] hover:underline"
+                    >
+                      {item.subdomain.replace("https://", "")}
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Founder & Leadership Spotlight */}
+        <section className="py-20 md:py-24 px-margin-mobile md:px-margin-desktop bg-[#2D151F] text-[#FAF8F3] border-b border-[#FAF8F3]/10">
+          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10 md:gap-16">
+            <div className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 shrink-0 rounded-2xl overflow-hidden border-2 border-[#FAF8F3]/20 shadow-2xl bg-[#FAF8F3]/5">
+              <Image
+                src="/images/founder/sanoof.jpg"
+                alt="Mohammed Sanoof — Founder & Lead Software Engineer of Webzio Technology"
+                fill
+                className="object-cover object-top"
+                sizes="(max-width: 768px) 220px, 260px"
+              />
+            </div>
+
+            <div className="flex flex-col gap-5 text-center md:text-left">
+              <div className="inline-flex items-center gap-2.5 self-center md:self-start bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+                <span className="w-2 h-2 rounded-full bg-[#C0714A] animate-pulse" />
+                <span className="font-mono text-xs uppercase tracking-[0.2em] font-semibold text-[#C0714A]">
+                  FOUNDER &amp; LEAD SOFTWARE ENGINEER
+                </span>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-[#FAF8F3] tracking-tight leading-tight">
+                Led by <span className="text-[#C0714A] font-medium">Mohammed Sanoof</span>
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#FAF8F3]/75 max-w-2xl leading-relaxed">
+                Webzio Technology was founded by Mohammed Sanoof, a systems architect and full-stack engineer from Kerala, India specializing in high-throughput .NET Core backends, distributed ERP platforms, and modern web application development.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+                <Link
+                  href="/founder"
+                  className="inline-flex items-center gap-2 bg-[#F4F3DC] text-[#2D151F] px-6 py-3 rounded-full font-mono text-xs uppercase tracking-wider font-semibold hover:bg-[#FFFFFF] transition-colors"
+                >
+                  <span>Explore Founder Profile</span>
+                  <span>→</span>
+                </Link>
+                <a
+                  href="https://sanoof.webziotech.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-[#FAF8F3]/30 text-[#FAF8F3] px-6 py-3 rounded-full font-mono text-xs uppercase tracking-wider font-semibold hover:bg-[#FAF8F3]/10 transition-colors"
+                >
+                  <span>sanoof.webziotech.in</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* 5. Webzio Engineering Ecosystem */}
         <EngineeringEcosystem />
 
@@ -330,10 +491,40 @@ export default function Home() {
             </Link>
             <Link
               className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all py-2 px-3"
+              href="/founder"
+            >
+              FOUNDER
+            </Link>
+            <Link
+              className="text-on-primary-fixed-variant font-label-mono hover:italic transition-all py-2 px-3"
               href="/contact"
             >
               CONTACT
             </Link>
+          </nav>
+        </div>
+
+        {/* Dedicated Products & Subdomains Navigation for Cross-Property Authority */}
+        <div className="pt-6 border-t border-primary/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span className="text-on-primary-fixed-variant/60 font-label-mono text-[11px] uppercase tracking-wider">
+            Our Products //
+          </span>
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-center" aria-label="Webzio Digital Products & Platforms">
+            <a href="https://aquzio.webziotech.in/" target="_blank" rel="noopener noreferrer" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              Aquzio (ERP) ↗
+            </a>
+            <a href="https://billaura.webziotech.in/" target="_blank" rel="noopener noreferrer" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              BillAura (Billing) ↗
+            </a>
+            <a href="https://ziotools.webziotech.in/" target="_blank" rel="noopener noreferrer" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              ZioTools (Utilities) ↗
+            </a>
+            <a href="https://syncmie.webziotech.in/" target="_blank" rel="noopener noreferrer" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              SyncMie (NFC Cards) ↗
+            </a>
+            <a href="https://sanoof.webziotech.in/" target="_blank" rel="noopener noreferrer" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              Founder Web (Sanoof) ↗
+            </a>
           </nav>
         </div>
 

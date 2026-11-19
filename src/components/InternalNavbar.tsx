@@ -9,7 +9,7 @@ import logoImg from "../../public/webzio-logo.png";
 import "./HeroSection.css";
 
 interface InternalNavbarProps {
-  active?: "work" | "about" | "services" | "contact" | string;
+  active?: "work" | "about" | "services" | "contact" | "founder" | string;
 }
 
 export default function InternalNavbar({ active }: InternalNavbarProps) {
@@ -142,7 +142,10 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
                 <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
-            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-36 bg-[#2D151F] border border-[#FAF8F3]/15 rounded-2xl p-2 shadow-2xl backdrop-blur-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 flex flex-col gap-1 z-50">
+            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-44 bg-[#2D151F] border border-[#FAF8F3]/15 rounded-2xl p-2 shadow-2xl backdrop-blur-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 flex flex-col gap-1 z-50">
+              <Link href="/founder" className="block px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3] hover:bg-[#FAF8F3]/10 rounded-xl transition-colors">
+                Founder
+              </Link>
               <Link href="/careers" className="block px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3] hover:bg-[#FAF8F3]/10 rounded-xl transition-colors">
                 Careers
               </Link>
@@ -261,6 +264,13 @@ export default function InternalNavbar({ active }: InternalNavbarProps) {
                     Company
                   </span>
                   <div className="flex flex-col gap-1 pl-3 border-l border-[#FAF8F3]/15 mt-1">
+                    <Link
+                      href="/founder"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block py-1.5 font-mono text-xs uppercase tracking-wider text-[#FAF8F3]/80 hover:text-[#FAF8F3]"
+                    >
+                      Founder
+                    </Link>
                     <Link
                       href="/careers"
                       onClick={() => setMobileMenuOpen(false)}

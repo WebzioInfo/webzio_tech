@@ -15,14 +15,14 @@ export default function WebzioFooter() {
           <Link href="/" className="inline-block">
             <Image
               src={logoImg}
-              alt="Webzio International"
+              alt="Webzio Technology"
               width={130}
               height={34}
               className="h-8 w-auto object-contain"
             />
           </Link>
           <p className="font-body-md text-sm text-[#FAF8F3]/70 max-w-sm leading-relaxed">
-            Webzio is a premier software engineering and product design studio crafting category-defining digital products for ambitious global enterprises.
+            Webzio Technology is a digital product engineering and custom software development company crafting category-defining digital products and enterprise platforms.
           </p>
         </div>
 
@@ -36,8 +36,10 @@ export default function WebzioFooter() {
               <li><Link href="/" className="hover:text-[#FAF8F3] transition-colors">Home</Link></li>
               <li><Link href="/work" className="hover:text-[#FAF8F3] transition-colors">Work</Link></li>
               <li><Link href="/about" className="text-[#FAF8F3] font-bold">About</Link></li>
+              <li><Link href="/founder" className="hover:text-[#FAF8F3] transition-colors">Founder</Link></li>
               <li><Link href="/services" className="hover:text-[#FAF8F3] transition-colors">Services</Link></li>
-              <li><Link href="/#contact" className="hover:text-[#FAF8F3] transition-colors">Contact</Link></li>
+              <li><Link href="/aquzio" className="hover:text-[#FAF8F3] transition-colors">Aquzio</Link></li>
+              <li><Link href="/contact" className="hover:text-[#FAF8F3] transition-colors">Contact</Link></li>
             </ul>
           </div>
 
@@ -46,23 +48,24 @@ export default function WebzioFooter() {
               SOLUTIONS
             </h4>
             <ul className="flex flex-col gap-2.5 font-inter text-xs text-[#FAF8F3]/80">
-              <li><Link href="/services" className="hover:text-[#FAF8F3] transition-colors">UI/UX Systems</Link></li>
-              <li><Link href="/services" className="hover:text-[#FAF8F3] transition-colors">Web Applications</Link></li>
-              <li><Link href="/services" className="hover:text-[#FAF8F3] transition-colors">Manufacturing ERP</Link></li>
-              <li><Link href="/services" className="hover:text-[#FAF8F3] transition-colors">AI & ML Agents</Link></li>
-              <li><Link href="/services" className="hover:text-[#FAF8F3] transition-colors">Cloud Architecture</Link></li>
+              <li><Link href="/services/web-development" className="hover:text-[#FAF8F3] transition-colors">Web Development</Link></li>
+              <li><Link href="/services/software-development" className="hover:text-[#FAF8F3] transition-colors">Custom Software</Link></li>
+              <li><Link href="/services/erp-solutions" className="hover:text-[#FAF8F3] transition-colors">Manufacturing ERP</Link></li>
+              <li><Link href="/services/ai-development" className="hover:text-[#FAF8F3] transition-colors">AI &amp; ML Solutions</Link></li>
+              <li><Link href="/services/cloud-deployment" className="hover:text-[#FAF8F3] transition-colors">Cloud Architecture</Link></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-label-mono text-xs uppercase tracking-widest text-[#C0714A] mb-4 font-bold">
-              CONNECT
+              PRODUCTS &amp; ECOSYSTEM
             </h4>
             <ul className="flex flex-col gap-2.5 font-inter text-xs text-[#FAF8F3]/80">
-              <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">LinkedIn</a></li>
-              <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">GitHub</a></li>
-              <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">X (Twitter)</a></li>
-              <li><a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">Dribbble</a></li>
+              <li><a href="https://aquzio.webziotech.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">Aquzio ERP ↗</a></li>
+              <li><a href="https://billaura.webziotech.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">BillAura Billing ↗</a></li>
+              <li><a href="https://ziotools.webziotech.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">ZioTools Suite ↗</a></li>
+              <li><a href="https://syncmie.webziotech.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">SyncMie NFC ↗</a></li>
+              <li><a href="https://sanoof.webziotech.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">Founder Portfolio ↗</a></li>
             </ul>
           </div>
         </div>
@@ -71,7 +74,7 @@ export default function WebzioFooter() {
 
       {/* Footer Legal & Copyright Bar */}
       <div className="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-label-mono text-xs text-[#FAF8F3]/50">
-        <p>© {new Date().getFullYear()} Webzio International. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Webzio Technology. All rights reserved.</p>
         <div className="flex items-center gap-6">
           <Link href="/privacy" className="hover:text-[#FAF8F3] transition-colors">Privacy Policy</Link>
           <Link href="/terms" className="hover:text-[#FAF8F3] transition-colors">Terms of Service</Link>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import InternalNavbar from "@/components/InternalNavbar";
@@ -225,6 +226,43 @@ export default function AboutPage() {
       </section>
 
       {/* =========================================================
+          SECTION — LEADERSHIP & FOUNDER
+         ========================================================= */}
+      <section className="w-full py-20 sm:py-28 px-margin-mobile md:px-margin-desktop border-t border-[#2D151F]/10 bg-[#FAF8F3]">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-10">
+          <div className="relative w-44 h-44 sm:w-52 sm:h-52 shrink-0 rounded-2xl overflow-hidden border-2 border-[#2D151F]/10 shadow-lg">
+            <Image
+              src="/images/founder/sanoof.jpg"
+              alt="Mohammed Sanoof — Founder of Webzio Technology"
+              fill
+              className="object-cover object-top"
+              sizes="208px"
+            />
+          </div>
+          <div className="flex flex-col gap-4 text-center md:text-left">
+            <span className="font-sans text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C0714A]">
+              FOUNDER &amp; LEAD SOFTWARE ENGINEER
+            </span>
+            <h3 className="font-sans text-2xl sm:text-3xl font-medium text-[#2D151F] tracking-tight">
+              Founded by Mohammed Sanoof
+            </h3>
+            <p className="font-sans text-sm sm:text-base text-[#2D151F]/75 leading-relaxed font-normal">
+              Mohammed Sanoof is a software engineer and full-stack systems architect from Kerala, India. He founded Webzio Technology with the conviction that real businesses need strictly typed, durable, high-throughput digital systems.
+            </p>
+            <div className="flex items-center justify-center md:justify-start gap-4 pt-1">
+              <Link
+                href="/founder"
+                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-semibold text-[#2D151F] hover:text-[#C0714A] transition-colors"
+              >
+                <span>Read Full Founder Profile</span>
+                <span>→</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
           SECTION 05 — TODAY / CLOSING STATEMENT
          ========================================================= */}
       <section className="relative w-full py-28 sm:py-36 bg-[#FFFFFF] text-[#2D151F] px-margin-mobile md:px-margin-desktop border-t border-[#2D151F]/10 font-sans">
@@ -269,6 +307,7 @@ export default function AboutPage() {
           <nav className="flex items-center gap-6">
             <Link href="/work" className="hover:text-[#2D151F] transition-colors">Work</Link>
             <Link href="/about" className="text-[#2D151F] font-semibold">About</Link>
+            <Link href="/founder" className="hover:text-[#2D151F] transition-colors">Founder</Link>
             <Link href="/services" className="hover:text-[#2D151F] transition-colors">Services</Link>
             <Link href="/contact" className="hover:text-[#2D151F] transition-colors">Contact</Link>
           </nav>
