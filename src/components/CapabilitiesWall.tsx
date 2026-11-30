@@ -51,6 +51,7 @@ export default function CapabilitiesWall() {
           <span className="w-2 h-2 rounded-full bg-[#C0714A]" />
           <span>SERVICES &amp; CAPABILITIES</span>
         </div>
+
       </div>
 
       {/* ─── 2. CENTER VISUAL CANVAS & DRAG INDICATORS ─── */}
