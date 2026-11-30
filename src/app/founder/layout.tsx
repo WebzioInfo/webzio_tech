@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Mohammed Sanoof — Founder & Lead Software Engineer",
+  title: "Mohammed Sanoof — Entrepreneur, Founder & Technology Leader",
   description:
-    "Meet Mohammed Sanoof, founder and lead software engineer of Webzio Technology. Discover his engineering philosophy, .NET and React systems architecture, enterprise ERP platforms, and digital product ventures.",
+    "Discover Mohammed Sanoof, an entrepreneur, founder, and technology leader building ventures and digital products across business and technology.",
   alternates: {
     canonical: "/founder",
   },
@@ -12,9 +12,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.webziotech.in/founder",
     siteName: "Webzio Technology",
-    title: "Mohammed Sanoof — Founder & Lead Software Engineer | Webzio Technology",
+    title: "Mohammed Sanoof — Entrepreneur, Founder & Technology Leader | Webzio Technology",
     description:
-      "Mohammed Sanoof is the founder and lead software engineer of Webzio Technology. Explore his background in .NET backend engineering, full-stack architecture, and enterprise software.",
+      "Discover Mohammed Sanoof, an entrepreneur, founder, and technology leader building ventures, custom software, and digital products.",
     images: [
       {
         url: "/images/founder/sanoof.jpg",
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammed Sanoof — Founder & Lead Software Engineer",
+    title: "Mohammed Sanoof — Entrepreneur, Founder & Technology Leader",
     description:
-      "Founder and lead software engineer at Webzio Technology. Specializing in high-performance .NET backends, React applications, and enterprise ERP systems.",
+      "Discover Mohammed Sanoof, entrepreneur, founder & CEO of Webzio Technology, building ventures and digital products across business and technology.",
     images: ["/images/founder/sanoof.jpg"],
   },
 };
@@ -59,12 +59,12 @@ const founderJsonLd = {
       name: "Mohammed Sanoof",
       givenName: "Mohammed",
       familyName: "Sanoof",
-      jobTitle: "Founder & Lead Software Engineer",
+      jobTitle: "Entrepreneur, Founder & CEO",
       url: "https://www.webziotech.in/founder",
       image: "https://www.webziotech.in/images/founder/sanoof.jpg",
       email: "mailto:sanoofmohammed.pvt@gmail.com",
       description:
-        "Mohammed Sanoof is a software engineer and the founder of Webzio Technology based in Kerala, India. He architects high-throughput .NET Core backends, enterprise ERP systems, and modern digital web platforms.",
+        "Mohammed Sanoof is an entrepreneur, technology leader, and founder of Webzio Technology based in Kerala, India. Combining entrepreneurial vision with software engineering, he architects high-performance digital products and business software.",
       worksFor: {
         "@type": "Organization",
         "@id": "https://www.webziotech.in/#organization",
@@ -74,15 +74,7 @@ const founderJsonLd = {
       alumniOf: [
         {
           "@type": "EducationalOrganization",
-          name: "Manipal University Jaipur",
-        },
-        {
-          "@type": "EducationalOrganization",
-          name: "GHSS Peruvallur",
-        },
-        {
-          "@type": "EducationalOrganization",
-          name: "Khuthubuzzaman English Medium High School",
+          name: "Manipal University",
         },
       ],
       sameAs: [
@@ -90,7 +82,7 @@ const founderJsonLd = {
         "https://www.linkedin.com/in/sanoof",
         "https://github.com/sanoof11048",
         "https://x.com/ft_Sanoof",
-        "https://www.instagram.com/ft.sanoof",
+        "https://www.instagram.com/bysanoof/",
         "https://dev.to/sanoof_",
       ],
       address: {
@@ -100,6 +92,9 @@ const founderJsonLd = {
         addressCountry: "IN",
       },
       knowsAbout: [
+        "Entrepreneurship",
+        "Digital Product Development",
+        "Technology Leadership",
         "Software Engineering",
         "C#",
         "ASP.NET Core",

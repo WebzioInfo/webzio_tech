@@ -445,7 +445,26 @@ export default function WorkPage() {
                 desc: "Contactless NFC business cards and digital networking platform featuring real-time 3D card customization, instant contact sharing, and lead capture.",
                 liveUrl: "https://syncmie.webziotech.in/",
                 detailUrl: "/work/syncmie",
+                isExternal: false,
                 tech: ["NestJS", "Three.js", "PostgreSQL", "React 18"],
+              },
+              {
+                title: "Taptch",
+                badge: "Physical NFC Hardware & Identity",
+                desc: "A premium NFC business and personal card brand, combining physical PVC and metal cards with seamless digital identity experiences.",
+                liveUrl: "https://www.taptch.com/",
+                detailUrl: "https://www.taptch.com/",
+                isExternal: true,
+                tech: ["NFC NTAG216", "Digital Profiles", "Cloud Networking"],
+              },
+              {
+                title: "Edrops",
+                badge: "Water Logistics & Delivery",
+                desc: "A technology-driven water delivery platform providing route optimization, on-demand dispatch, and regional distributor fulfillment.",
+                liveUrl: "https://www.edrops.in/",
+                detailUrl: "https://www.edrops.in/",
+                isExternal: true,
+                tech: ["Logistics Engine", "Fleet Telemetry", "Real-Time Dispatch"],
               },
             ].map((prod) => (
               <div
@@ -487,13 +506,25 @@ export default function WorkPage() {
                     ))}
                   </div>
                   <div className="flex items-center justify-between pt-1">
-                    <Link
-                      href={prod.detailUrl}
-                      className="font-mono text-xs uppercase tracking-wider font-semibold text-[#2D151F] hover:text-[#C0714A] transition-colors flex items-center gap-1.5"
-                    >
-                      <span>Explore Architecture &amp; Deep-Dive</span>
-                      <span>→</span>
-                    </Link>
+                    {prod.isExternal ? (
+                      <a
+                        href={prod.detailUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-xs uppercase tracking-wider font-semibold text-[#2D151F] hover:text-[#C0714A] transition-colors flex items-center gap-1.5"
+                      >
+                        <span>Visit Official Platform</span>
+                        <span>↗</span>
+                      </a>
+                    ) : (
+                      <Link
+                        href={prod.detailUrl}
+                        className="font-mono text-xs uppercase tracking-wider font-semibold text-[#2D151F] hover:text-[#C0714A] transition-colors flex items-center gap-1.5"
+                      >
+                        <span>Explore Architecture &amp; Deep-Dive</span>
+                        <span>→</span>
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>

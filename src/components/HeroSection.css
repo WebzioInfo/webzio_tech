@@ -466,6 +466,8 @@
 
 /* Embedded Sentence CTA Pill */
 .hero__embedded-cta-pill {
+  position: relative;
+  top: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -481,7 +483,7 @@
   text-decoration: none;
   transition: all 0.25s ease;
   vertical-align: middle;
-  margin: 0 0.25em;
+  margin: 0 0.5em;
   white-space: nowrap;
   opacity: 0;
   transform: scale(0.95);
@@ -611,6 +613,7 @@
     .hero-nav__links {
       display: flex !important;
     }
+
     .hero-nav__cta {
       display: inline-flex !important;
     }
@@ -726,6 +729,7 @@
   }
 
   .hero__embedded-cta-pill {
+    top: 3px !important;
     height: 44px !important;
     padding: 0 22px !important;
     font-size: 12px !important;
@@ -775,6 +779,7 @@
   }
 
   .hero__embedded-cta-pill {
+    top: 2px !important;
     height: 40px !important;
     padding: 0 18px !important;
     font-size: 11px !important;

@@ -44,6 +44,13 @@ export default function SoftwareDevelopmentServicePage() {
       href: "/work/billaura",
     },
     {
+      title: "SyncMie Smart NFC Platform",
+      client: "SyncMie Networking",
+      industry: "Smart Hardware & Cloud Platform",
+      result: "1-Tap Contactless Sharing",
+      href: "/work/syncmie",
+    },
+    {
       title: "Kenby Operations System",
       client: "Ernad Beverages",
       industry: "Manufacturing Operations",

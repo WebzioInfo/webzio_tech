@@ -67,7 +67,7 @@ const aboutJsonLd = {
       "@type": "Person",
       "@id": "https://sanoof.webziotech.in/#person",
       name: "Mohammed Sanoof",
-      jobTitle: "Founder & Lead Software Engineer",
+      jobTitle: "Entrepreneur, Founder & CEO",
       url: "https://www.webziotech.in/founder",
       image: "https://www.webziotech.in/images/founder/sanoof.jpg",
       worksFor: {
@@ -78,6 +78,7 @@ const aboutJsonLd = {
         "https://www.linkedin.com/in/sanoof",
         "https://github.com/sanoof11048",
         "https://x.com/ft_Sanoof",
+        "https://www.instagram.com/bysanoof/",
       ],
     },
   ],

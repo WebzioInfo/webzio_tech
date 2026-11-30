@@ -235,21 +235,21 @@ export default function AboutPage() {
               src="/images/founder/sanoof.jpg"
               alt="Mohammed Sanoof — Founder of Webzio Technology"
               fill
-              className="object-cover object-top"
+              className="object-cover object-top grayscale contrast-[1.12]"
               sizes="208px"
             />
           </div>
           <div className="flex flex-col gap-4 text-center md:text-left">
             <span className="font-sans text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C0714A]">
-              FOUNDER &amp; LEAD SOFTWARE ENGINEER
+              ENTREPRENEUR &bull; FOUNDER &amp; CEO
             </span>
             <h3 className="font-sans text-2xl sm:text-3xl font-medium text-[#2D151F] tracking-tight">
               Founded by Mohammed Sanoof
             </h3>
             <p className="font-sans text-sm sm:text-base text-[#2D151F]/75 leading-relaxed font-normal">
-              Mohammed Sanoof is a software engineer and full-stack systems architect from Kerala, India. He founded Webzio Technology with the conviction that real businesses need strictly typed, durable, high-throughput digital systems.
+              Mohammed Sanoof is an entrepreneur and technology leader from Kerala, India. Combining entrepreneurial vision with a solid software engineering background, he founded Webzio Technology with the conviction that real businesses need strictly typed, durable, high-throughput systems and scalable digital product engineering.
             </p>
-            <div className="flex items-center justify-center md:justify-start gap-4 pt-1">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1">
               <Link
                 href="/founder"
                 className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-semibold text-[#2D151F] hover:text-[#C0714A] transition-colors"
@@ -257,6 +257,15 @@ export default function AboutPage() {
                 <span>Read Full Founder Profile</span>
                 <span>→</span>
               </Link>
+              <a
+                href="https://sanoof.webziotech.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#2D151F]/60 hover:text-[#C0714A] transition-colors"
+              >
+                <span>Personal Portfolio</span>
+                <span>↗</span>
+              </a>
             </div>
           </div>
         </div>

@@ -10,6 +10,7 @@ import CapabilitiesWall from "@/components/CapabilitiesWall";
 import WhyWebzioWhoWeAre from "@/components/WhyWebzioWhoWeAre";
 import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 import HeroSection from "@/components/HeroSection";
+import VenturesLeadership from "@/components/VenturesLeadership";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -200,25 +201,34 @@ export default function Home() {
 
             <div className="md:col-span-4 flex flex-col justify-end">
               <div className="border-l-2 border-[#C0714A]/40 pl-6 md:pl-8 py-2">
-                <p className="font-body-lg text-body-lg text-[#F5F1E8]/80 mb-8 leading-relaxed">
-                  Technology is our canvas. Code is our pigment. We refuse the
-                  medium of the mundane to craft interfaces that command respect
-                  and systems that redefine structural integrity.
+                <span className="font-mono text-xs uppercase tracking-[0.2em] font-semibold text-[#C0714A] block mb-2">
+                  YOUR VISION. OUR CODE.
+                </span>
+                <p className="font-body-lg text-body-lg text-[#F5F1E8]/80 mb-6 leading-relaxed">
+                  We engineer digital products, custom software, and intelligent business solutions that turn ambitious ideas into scalable technology.
                 </p>
 
-                <Link
-                  href="/about"
-
-                  className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#F5F1E8] text-[#2D151F] font-label-mono text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:bg-[#C0714A] hover:text-[#FFFFFF]"
-                >
-                  <span>Learn Our Ethos</span>
-                  <span className="w-5 h-5 rounded-full bg-[#2D151F] text-[#F5F1E8] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-[#FFFFFF] group-hover:text-[#2D151F]">
-                    <svg viewBox="0 0 16 16" className="w-3 h-3 fill-current">
-                      <path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 8 8.22 4.28a.75.75 0 0 1 0-1.06z" />
-                      <path d="M13 8H2.75a.75.75 0 0 1 0-1.5H13a.75.75 0 0 1 0 1.5z" />
-                    </svg>
-                  </span>
-                </Link>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/about"
+                    className="group inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[#F5F1E8] text-[#2D151F] font-label-mono text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:bg-[#C0714A] hover:text-[#FFFFFF]"
+                  >
+                    <span>Learn Our Ethos</span>
+                    <span className="w-4 h-4 rounded-full bg-[#2D151F] text-[#F5F1E8] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-[#FFFFFF] group-hover:text-[#2D151F]">
+                      <svg viewBox="0 0 16 16" className="w-2.5 h-2.5 fill-current">
+                        <path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 8 8.22 4.28a.75.75 0 0 1 0-1.06z" />
+                        <path d="M13 8H2.75a.75.75 0 0 1 0-1.5H13a.75.75 0 0 1 0 1.5z" />
+                      </svg>
+                    </span>
+                  </Link>
+                  <Link
+                    href="/work"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#F5F1E8]/30 text-[#F5F1E8] font-label-mono text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:bg-[#F5F1E8]/10"
+                  >
+                    <span>Our Projects</span>
+                    <span>→</span>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -233,6 +243,9 @@ export default function Home() {
         {/* 4. Why Webzio & Who We Are */}
         <WhyWebzioWhoWeAre />
 
+        {/* 4.5. Ventures & Leadership (Executive Portfolios) */}
+        <VenturesLeadership theme="dark" />
+
         {/* Flagship Digital Products & Platforms Ecosystem */}
         <section className="py-20 md:py-28 px-margin-mobile md:px-margin-desktop bg-[#FAF8F3] text-[#2D151F] border-t border-b border-[#2D151F]/10">
           <div className="max-w-7xl mx-auto flex flex-col gap-12">
@@ -245,29 +258,29 @@ export default function Home() {
                   </span>
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-[#2D151F] tracking-tight">
-                  Our Products &amp; <span className="text-[#C0714A] font-medium">Digital Platforms</span>
+                  Products &amp; <span className="text-[#C0714A] font-medium">Platforms</span>
                 </h2>
               </div>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <p className="text-sm text-[#2D151F]/70 max-w-md">
-                  Independent vertical products, developer utilities, and smart hardware platforms engineered by Webzio Technology.
+                  Independent enterprise software, financial engines, developer utilities, and hardware platforms conceived, engineered, or operated across the Webzio ecosystem.
                 </p>
                 <Link
                   href="/work"
                   className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider font-semibold text-[#2D151F] hover:text-[#C0714A] transition-colors shrink-0"
                 >
-                  <span>Explore Our Projects</span>
+                  <span>Explore All Projects</span>
                   <span>→</span>
                 </Link>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
                 {
                   title: "Aquzio",
                   category: "Water Manufacturing ERP",
-                  desc: "Shop-floor management system for packaged drinking water plants, unifying production counters, 20L jar tracking, distributor ledgers, and accounts.",
+                  desc: "ERP platform built for mineral-water manufacturing businesses, managing production counters, 20L jar tracking, distributor ledgers, and plant operations.",
                   subdomain: "https://aquzio.webziotech.in/",
                   detailHref: "/aquzio",
                   badge: "Enterprise SaaS",
@@ -289,12 +302,30 @@ export default function Home() {
                   badge: "Developer Suite",
                 },
                 {
-                  title: "SyncMie",
+                  title: "Syncmie",
                   category: "Smart Hardware",
                   desc: "Contactless smart NFC business cards with an interactive 3D Live Design Studio, enabling instant profile and contact sharing with a single smartphone tap.",
                   subdomain: "https://syncmie.webziotech.in/",
                   detailHref: "/work/syncmie",
-                  badge: "NFC Networking",
+                  badge: "NFC Platform",
+                },
+                {
+                  title: "Taptch",
+                  category: "Physical NFC & Profiles",
+                  desc: "Premium physical NFC business and personal cards, combining physical matte PVC and metal cards with seamless digital identity experiences.",
+                  subdomain: "https://www.taptch.com/",
+                  detailHref: "https://www.taptch.com/",
+                  isExternal: true,
+                  badge: "Smart Hardware",
+                },
+                {
+                  title: "Edrops",
+                  category: "Logistics Platform",
+                  desc: "Technology-driven drinking water delivery platform providing route optimization, on-demand dispatch, and regional distributor fulfillment.",
+                  subdomain: "https://www.edrops.in/",
+                  detailHref: "https://www.edrops.in/",
+                  isExternal: true,
+                  badge: "Water Logistics",
                 },
               ].map((item) => (
                 <div
@@ -311,7 +342,7 @@ export default function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-xs font-mono text-[#2D151F]/60 hover:text-[#C0714A] transition-colors"
-                        title={`Visit ${item.title} official subdomain`}
+                        title={`Visit ${item.title} official website`}
                       >
                         ↗
                       </a>
@@ -321,18 +352,30 @@ export default function Home() {
                   </div>
 
                   <div className="pt-3 border-t border-[#2D151F]/10 flex flex-col gap-2">
-                    <Link
-                      href={item.detailHref}
-                      className="text-xs font-mono uppercase tracking-wider font-semibold text-[#2D151F] hover:text-[#C0714A] transition-colors flex items-center justify-between"
-                    >
-                      <span>Read Deep-Dive</span>
-                      <span>→</span>
-                    </Link>
+                    {item.isExternal ? (
+                      <a
+                        href={item.detailHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-mono uppercase tracking-wider font-semibold text-[#2D151F] hover:text-[#C0714A] transition-colors flex items-center justify-between"
+                      >
+                        <span>Visit Website</span>
+                        <span>↗</span>
+                      </a>
+                    ) : (
+                      <Link
+                        href={item.detailHref}
+                        className="text-xs font-mono uppercase tracking-wider font-semibold text-[#2D151F] hover:text-[#C0714A] transition-colors flex items-center justify-between"
+                      >
+                        <span>Read Deep-Dive</span>
+                        <span>→</span>
+                      </Link>
+                    )}
                     <a
                       href={item.subdomain}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] font-mono text-[#C0714A] hover:underline"
+                      className="text-[11px] font-mono text-[#C0714A] hover:underline truncate"
                     >
                       {item.subdomain.replace("https://", "")}
                     </a>
@@ -349,9 +392,9 @@ export default function Home() {
             <div className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 shrink-0 rounded-2xl overflow-hidden border-2 border-[#FAF8F3]/20 shadow-2xl bg-[#FAF8F3]/5">
               <Image
                 src="/images/founder/sanoof.jpg"
-                alt="Mohammed Sanoof — Founder & Lead Software Engineer of Webzio Technology"
+                alt="Mohammed Sanoof — Entrepreneur, Founder & CEO of Webzio Technology"
                 fill
-                className="object-cover object-top"
+                className="object-cover object-top grayscale contrast-[1.12]"
                 sizes="(max-width: 768px) 220px, 260px"
               />
             </div>
@@ -360,7 +403,7 @@ export default function Home() {
               <div className="inline-flex items-center gap-2.5 self-center md:self-start bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
                 <span className="w-2 h-2 rounded-full bg-[#C0714A] animate-pulse" />
                 <span className="font-mono text-xs uppercase tracking-[0.2em] font-semibold text-[#C0714A]">
-                  FOUNDER &amp; LEAD SOFTWARE ENGINEER
+                  ENTREPRENEUR &bull; FOUNDER &amp; CEO &bull; TECHNOLOGY LEADER
                 </span>
               </div>
 
@@ -368,9 +411,17 @@ export default function Home() {
                 Led by <span className="text-[#C0714A] font-medium">Mohammed Sanoof</span>
               </h2>
 
-              <p className="text-sm sm:text-base text-[#FAF8F3]/75 max-w-2xl leading-relaxed">
-                Webzio Technology was founded by Mohammed Sanoof, a systems architect and full-stack engineer from Kerala, India specializing in high-throughput .NET Core backends, distributed ERP platforms, and modern web application development.
+              <p className="text-sm sm:text-base text-[#FAF8F3]/80 max-w-2xl leading-relaxed">
+                An entrepreneur passionate about building ventures, developing technology, and transforming ideas into meaningful digital products. Combining entrepreneurial thinking with a foundation in software engineering, he focuses on creating solutions that connect business vision with scalable technology.
               </p>
+
+              {/* Education Pill */}
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs font-mono text-[#FAF8F3]/70 pt-1">
+                <div className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-md border border-white/10">
+                  <span className="text-[#C0714A] font-semibold">EDUCATION:</span>
+                  <span>Manipal University — Currently pursuing a degree</span>
+                </div>
+              </div>
 
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
                 <Link
@@ -386,7 +437,16 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-[#FAF8F3]/30 text-[#FAF8F3] px-6 py-3 rounded-full font-mono text-xs uppercase tracking-wider font-semibold hover:bg-[#FAF8F3]/10 transition-colors"
                 >
-                  <span>sanoof.webziotech.in</span>
+                  <span>Personal Portfolio</span>
+                  <span>↗</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/bysanoof/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-mono text-[#FAF8F3]/70 hover:text-[#C0714A] transition-colors py-3"
+                >
+                  <span>@bysanoof</span>
                   <span>↗</span>
                 </a>
               </div>
@@ -523,8 +583,11 @@ export default function Home() {
             <a href="https://syncmie.webziotech.in/" target="_blank" rel="noopener noreferrer" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
               SyncMie (NFC Cards) ↗
             </a>
-            <a href="https://sanoof.webziotech.in/" target="_blank" rel="noopener noreferrer" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
-              Founder Web (Sanoof) ↗
+            <a href="https://www.taptch.com/" target="_blank" rel="noopener noreferrer" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              Taptch (Smart Cards) ↗
+            </a>
+            <a href="https://www.edrops.in/" target="_blank" rel="noopener noreferrer" className="text-on-primary-fixed-variant/80 font-label-mono text-xs hover:text-on-primary-fixed-variant hover:underline transition-colors">
+              Edrops (Water Delivery) ↗
             </a>
           </nav>
         </div>

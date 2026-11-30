@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import InternalNavbar from "@/components/InternalNavbar";
+import VenturesLeadership from "@/components/VenturesLeadership";
 
 export default function FounderPage() {
   const verifiedProjects = [
@@ -58,11 +59,11 @@ export default function FounderPage() {
   ];
 
   const socialLinks = [
-    { label: "Personal Website", url: "https://sanoof.webziotech.in/", note: "sanoof.webziotech.in" },
+    { label: "Personal Portfolio", url: "https://sanoof.webziotech.in/", note: "Personal Website" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/sanoof", note: "in/sanoof" },
+    { label: "Instagram", url: "https://www.instagram.com/bysanoof/", note: "@bysanoof" },
     { label: "GitHub", url: "https://github.com/sanoof11048", note: "sanoof11048" },
     { label: "X / Twitter", url: "https://x.com/ft_Sanoof", note: "@ft_Sanoof" },
-    { label: "Instagram", url: "https://www.instagram.com/ft.sanoof", note: "@ft.sanoof" },
     { label: "Dev.to", url: "https://dev.to/sanoof_", note: "sanoof_" },
   ];
 
@@ -82,9 +83,9 @@ export default function FounderPage() {
           >
             <Image
               src="/images/founder/sanoof.jpg"
-              alt="Mohammed Sanoof — Software Engineer & Founder of Webzio Technology"
+              alt="Mohammed Sanoof — Entrepreneur, Founder & CEO of Webzio Technology"
               fill
-              className="object-cover object-top"
+              className="object-cover object-top grayscale contrast-[1.12]"
               priority
               sizes="(max-width: 768px) 320px, 400px"
             />
@@ -101,7 +102,7 @@ export default function FounderPage() {
             >
               <span className="w-2 h-2 rounded-full bg-[#C0714A] animate-pulse" />
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] font-semibold text-[#2D151F]/80">
-                FOUNDER &amp; LEAD SOFTWARE ENGINEER
+                ENTREPRENEUR &bull; FOUNDER &amp; CEO &bull; TECHNOLOGY LEADER
               </span>
             </motion.div>
 
@@ -119,21 +120,24 @@ export default function FounderPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="font-sans text-base sm:text-lg text-[#2D151F]/80 font-normal leading-relaxed max-w-2xl"
+              className="font-sans text-base sm:text-lg text-[#2D151F]/85 font-normal leading-relaxed max-w-2xl"
             >
-              Mohammed Sanoof is a software engineer, full-stack systems architect, and the founder of{" "}
-              <strong className="text-[#2D151F] font-semibold">Webzio Technology</strong>. Based in Kerala, India, he specializes in building resilient enterprise ERP platforms, high-throughput .NET backend architectures, and performance-first digital web applications.
+              An entrepreneur and technology leader passionate about building businesses, developing digital products, and turning ideas into meaningful solutions. With a foundation in software engineering and a strong interest in business, he brings together technical thinking and entrepreneurial vision.
             </motion.p>
 
             {/* Quick Fact Badges */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-[#2D151F]/10 text-left">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#2D151F]/10 text-left">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#C0714A] font-semibold block">ROLE</span>
-                <span className="text-sm font-medium text-[#2D151F]">Founder &amp; Systems Architect</span>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#C0714A] font-semibold block">PRIMARY ROLE</span>
+                <span className="text-sm font-medium text-[#2D151F]">Founder &amp; CEO</span>
               </div>
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#C0714A] font-semibold block">ORGANIZATION</span>
                 <span className="text-sm font-medium text-[#2D151F]">Webzio Technology</span>
+              </div>
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#C0714A] font-semibold block">EDUCATION</span>
+                <span className="text-sm font-medium text-[#2D151F]">Manipal University</span>
               </div>
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#C0714A] font-semibold block">LOCATION</span>
@@ -188,6 +192,26 @@ export default function FounderPage() {
             <p>
               Under his technical leadership, Webzio operates as an agile digital engineering studio, partnering with manufacturing facilities, educational institutions, financial firms, and innovative startups across India, the United Arab Emirates, and global markets.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── VENTURES & LEADERSHIP ─── */}
+      <VenturesLeadership theme="light" />
+
+      {/* ─── EDUCATION ─── */}
+      <section className="py-14 px-margin-mobile md:px-margin-desktop bg-[#FAF8F3] border-b border-[#2D151F]/10">
+        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="flex flex-col gap-1.5">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C0714A]">
+              ACADEMIC PURSUIT
+            </span>
+            <h3 className="text-2xl font-semibold text-[#2D151F]">Manipal University</h3>
+            <p className="text-sm text-[#2D151F]/75">Currently pursuing a degree.</p>
+          </div>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2D151F]/5 border border-[#2D151F]/10 font-mono text-xs text-[#2D151F]/80">
+            <span className="w-2 h-2 rounded-full bg-[#C0714A]" />
+            <span>Active Degree In Progress</span>
           </div>
         </div>
       </section>
@@ -335,7 +359,7 @@ export default function FounderPage() {
           </div>
 
           <div className="pt-8 border-t border-white/10 w-full flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#FAF8F3]/60">
-            <span>Official Web Presence: sanoof.webziotech.in</span>
+            <span>Engineering &amp; Systems Architecture</span>
             <Link href="/work" className="hover:text-[#C0714A] underline transition-colors">
               Explore Webzio Portfolio →
             </Link>

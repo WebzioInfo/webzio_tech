@@ -37,6 +37,13 @@ export default function WebDevelopmentServicePage() {
 
   const relatedCaseStudies = [
     {
+      title: "SyncMie 3D Web Studio",
+      client: "SyncMie Networking",
+      industry: "Interactive WebGL Platform",
+      result: "1-Tap Digital Networking",
+      href: "/work/syncmie",
+    },
+    {
       title: "Adotzee Online Admissions",
       client: "Adotzee Education",
       industry: "Higher Education Portal",

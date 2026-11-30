@@ -39,7 +39,7 @@ export const FEATURED_STORIES: ClientStory[] = [
     testimonial: "Webzio digitized our complete 40-node bottling matrix. Sub-10ms response times changed our operational throughput forever.",
     personName: "Tarik Al-Mansoor",
     personRole: "VP of Operations",
-    personAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    personAvatar: "/images/clients/ernad-beverages.jpg",
   },
   {
     id: "biofix-systems",
@@ -49,7 +49,7 @@ export const FEATURED_STORIES: ClientStory[] = [
     testimonial: "The clinical AI diagnostics pipeline designed by Webzio processes complex genetic sequencing data 14x faster with zero data drops.",
     personName: "Dr. Aris Thorne",
     personRole: "Chief Scientist",
-    personAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    personAvatar: "/images/clients/biofix-systems.jpg",
   },
   {
     id: "bright-electrical",
@@ -59,7 +59,7 @@ export const FEATURED_STORIES: ClientStory[] = [
     testimonial: "Real-time telemetry and micro-grid monitoring allowed our regional power plants to cut peak transmission loss by 34%.",
     personName: "Rajesh Nair",
     personRole: "Lead Systems Engineer",
-    personAvatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+    personAvatar: "/images/clients/bright-electrical.jpg",
   },
   {
     id: "flowzio-os",
@@ -69,7 +69,7 @@ export const FEATURED_STORIES: ClientStory[] = [
     testimonial: "From brand identity to core microservices, Webzio crafted an operating system experience that our users fall in love with daily.",
     personName: "Maximilian Weber",
     personRole: "Co-Founder & CTO",
-    personAvatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
+    personAvatar: "/images/clients/flowzio-os.jpg",
   },
   {
     id: "bill-aura-protocol",
@@ -79,7 +79,7 @@ export const FEATURED_STORIES: ClientStory[] = [
     testimonial: "Processing $2.4B in daily volume requires deterministic precision. Webzio delivered a zero-downtime, audited financial core.",
     personName: "Chen Wei",
     personRole: "VP of Engineering",
-    personAvatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    personAvatar: "/images/clients/bill-aura-protocol.jpg",
   },
   {
     id: "gangothri-aqua",
@@ -89,7 +89,7 @@ export const FEATURED_STORIES: ClientStory[] = [
     testimonial: "Automating our water purification telemetry gave us 100% compliance auditing and instant real-time sensor anomaly alerts.",
     personName: "Sunder Gangothri",
     personRole: "Founder & MD",
-    personAvatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    personAvatar: "/images/clients/gangothri-aqua.jpg",
   },
   {
     id: "adotzee-logistics",
@@ -99,7 +99,7 @@ export const FEATURED_STORIES: ClientStory[] = [
     testimonial: "Webzio's spatial routing engine handles 18M route calculations daily without slowing down our global edge fulfillment network.",
     personName: "Sarah Jenkins",
     personRole: "Head of Product",
-    personAvatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    personAvatar: "/images/clients/adotzee-logistics.jpg",
   },
   {
     id: "biodrops-health",
@@ -109,7 +109,7 @@ export const FEATURED_STORIES: ClientStory[] = [
     testimonial: "Webzio built our flagship iOS and Android diagnostic application with biometric sync that scaled seamlessly to 2M active users.",
     personName: "Elena Rostova",
     personRole: "Chief Product Officer",
-    personAvatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+    personAvatar: "/images/clients/biodrops-health.jpg",
   },
   {
     id: "essar-enterprises",
@@ -119,7 +119,7 @@ export const FEATURED_STORIES: ClientStory[] = [
     testimonial: "Our multi-country logistics portal consolidated 14 legacy freight partners into a single real-time glass cockpit engineered by Webzio.",
     personName: "Omar Al-Farooq",
     personRole: "Head of Global Supply",
-    personAvatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
+    personAvatar: "/images/clients/essar-enterprises.jpg",
   },
   {
     id: "webzio-labs",
@@ -129,7 +129,7 @@ export const FEATURED_STORIES: ClientStory[] = [
     testimonial: "Our internal R&D operates as a hybrid skunkworks lab. Webzio's high-performance stack powers every experimental engine we ship to clients.",
     personName: "Antigravity Team",
     personRole: "Principal Architects",
-    personAvatar: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80",
+    personAvatar: "/images/clients/webzio-labs.jpg",
   },
   {
     id: "vertex-autonomous",
@@ -139,7 +139,7 @@ export const FEATURED_STORIES: ClientStory[] = [
     testimonial: "Webzio engineered the distributed swarm consensus engine for 500+ autonomous robotic units with zero latency drift.",
     personName: "Marcus Sterling",
     personRole: "Director of Autonomous Systems",
-    personAvatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
+    personAvatar: "/images/clients/vertex-autonomous.jpg",
   },
   {
     id: "neura-cloud",
@@ -149,7 +149,7 @@ export const FEATURED_STORIES: ClientStory[] = [
     testimonial: "Webzio's edge orchestration layer allows our cloud cluster to serve 40M daily serverless invocations with ultra-low latency.",
     personName: "Aoi Takahashi",
     personRole: "Principal Cloud Architect",
-    personAvatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
+    personAvatar: "/images/clients/neura-cloud.jpg",
   },
 ];
 

@@ -65,7 +65,8 @@ export default function WebzioFooter() {
               <li><a href="https://billaura.webziotech.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">BillAura Billing ↗</a></li>
               <li><a href="https://ziotools.webziotech.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">ZioTools Suite ↗</a></li>
               <li><a href="https://syncmie.webziotech.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">SyncMie NFC ↗</a></li>
-              <li><a href="https://sanoof.webziotech.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">Founder Portfolio ↗</a></li>
+              <li><a href="https://www.taptch.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">Taptch Cards ↗</a></li>
+              <li><a href="https://www.edrops.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FAF8F3] transition-colors">Edrops Logistics ↗</a></li>
             </ul>
           </div>
         </div>

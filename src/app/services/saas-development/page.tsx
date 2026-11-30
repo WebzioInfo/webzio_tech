@@ -37,6 +37,13 @@ export default function SaaSDevelopmentServicePage() {
 
   const relatedCaseStudies = [
     {
+      title: "SyncMie Digital Networking",
+      client: "SyncMie Ecosystem",
+      industry: "Digital Identity SaaS",
+      result: "Instant Cloud Profiles",
+      href: "/work/syncmie",
+    },
+    {
       title: "BillAura Financial Engine",
       client: "BillAura Technologies",
       industry: "B2B SaaS Platform",

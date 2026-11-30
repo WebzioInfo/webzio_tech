@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | Webzio Technology",
   },
   description:
-    "Webzio Technology is a digital product engineering and custom software development company in Kerala, India. We build high-performance websites, web applications and scalable digital products.",
+    "Webzio Technology is a digital product engineering and custom software development company in Kerala, India. We build high-performance web applications, scalable software platforms and intelligent business solutions.",
   applicationName: "Webzio Technology",
   authors: [{ name: "Webzio Technology", url: "https://www.webziotech.in" }],
   creator: "Webzio Technology",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     siteName: "Webzio Technology",
     title: "Webzio Technology | Digital Product Engineering & Software Development",
     description:
-      "Webzio Technology is a digital product engineering and custom software development company in Kerala, India. We build high-performance websites, web applications and scalable digital products.",
+      "Webzio Technology is a digital product engineering and custom software development company in Kerala, India. We build high-performance web applications, scalable software platforms and intelligent business solutions.",
     images: [
       {
         url: "/webzio-footer-logo.png",
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Webzio Technology | Digital Product Engineering & Software Development",
     description:
-      "Webzio Technology is a digital product engineering and custom software development company in Kerala, India. We build high-performance websites, web applications and scalable digital products.",
+      "Webzio Technology is a digital product engineering and custom software development company in Kerala, India. We build high-performance web applications, scalable software platforms and intelligent business solutions.",
     images: ["/webzio-footer-logo.png"],
   },
   robots: {
@@ -161,18 +161,19 @@ const jsonLdGlobal = {
         "@type": "Person",
         "@id": "https://sanoof.webziotech.in/#person",
         name: "Mohammed Sanoof",
-        jobTitle: "Founder & Lead Software Engineer",
+        jobTitle: "Entrepreneur, Founder & CEO",
         url: "https://www.webziotech.in/founder",
       },
       knowsAbout: [
-        "Web Development",
+        "Digital Product Engineering",
         "Custom Software Development",
+        "Web Development",
         "Artificial Intelligence Solutions",
         "SaaS Architecture",
         "Enterprise Resource Planning (ERP)",
         "Cloud Deployment",
         "Workflow Automation",
-        "Digital Product Engineering",
+        "Entrepreneurship",
       ],
     },
     {
@@ -181,25 +182,35 @@ const jsonLdGlobal = {
       name: "Mohammed Sanoof",
       givenName: "Mohammed",
       familyName: "Sanoof",
-      jobTitle: "Founder & Lead Software Engineer",
+      jobTitle: "Entrepreneur, Founder & CEO",
       url: "https://www.webziotech.in/founder",
       image: "https://www.webziotech.in/images/founder/sanoof.jpg",
       email: "mailto:sanoofmohammed.pvt@gmail.com",
       description:
-        "Mohammed Sanoof is a software engineer and founder of Webzio Technology based in Kerala, India. He architects high-throughput .NET Core backends, enterprise ERP platforms, and modern web applications.",
+        "Mohammed Sanoof is an entrepreneur, technology leader, and the founder & CEO of Webzio Technology based in Kerala, India. He builds digital ventures, enterprise software solutions, and high-performance digital products.",
       worksFor: {
         "@type": "Organization",
         "@id": "https://www.webziotech.in/#organization",
       },
+      alumniOf: [
+        {
+          "@type": "EducationalOrganization",
+          name: "Manipal University",
+        },
+      ],
       sameAs: [
         "https://sanoof.webziotech.in/",
         "https://www.linkedin.com/in/sanoof",
         "https://github.com/sanoof11048",
         "https://x.com/ft_Sanoof",
-        "https://www.instagram.com/ft.sanoof",
+        "https://www.instagram.com/bysanoof/",
         "https://dev.to/sanoof_",
       ],
       knowsAbout: [
+        "Entrepreneurship",
+        "Digital Product Engineering",
+        "Technology Leadership",
+        "Software Engineering",
         "C#",
         "ASP.NET Core",
         ".NET Web API",

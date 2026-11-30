@@ -1,0 +1,62 @@
+# Webzio Technology
+
+> Webzio Technology is a digital product engineering and custom software development company based in Kerala, India. We engineer high-performance web applications, scalable enterprise software, and intelligent digital solutions for businesses globally.
+
+## Company Identity
+
+- **Name:** Webzio Technology
+- **Website:** https://www.webziotech.in/
+- **Headquarters:** Kerala, India
+- **Core Focus:** Digital Product Engineering, Custom Software Development, Enterprise ERP, B2B SaaS, AI Solutions, Business Automation
+- **Contact Email:** webzio.info@gmail.com
+- **Instagram:** https://www.instagram.com/webzio.tech/
+
+## Founder & Executive Leadership
+
+- **Founder & CEO:** Mohammed Sanoof
+- **Primary Identity:** Entrepreneur | Founder & CEO | Technology Leader
+- **Technical Capabilities:** Software Engineering, Systems Architecture, Digital Product Engineering (.NET Core, ASP.NET Web API, React, Next.js, PostgreSQL)
+- **Academic Status:** Manipal University (Currently pursuing a degree)
+- **Personal Portfolio:** https://sanoof.webziotech.in/
+- **Instagram:** https://www.instagram.com/bysanoof/ (@bysanoof)
+- **LinkedIn:** https://www.linkedin.com/in/sanoof
+- **GitHub:** https://github.com/sanoof11048
+- **X / Twitter:** https://x.com/ft_Sanoof
+
+## Executive Ventures & Roles
+
+1. **Webzio Technology** (Founder & CEO) — Digital product engineering & software development company. https://www.webziotech.in/
+2. **Syncmie** (Founder) — Contactless smart NFC business cards and digital networking platform. https://syncmie.webziotech.in/
+3. **Taptch** (Founder) — Premium physical NFC business & personal card brand with digital profiles. https://www.taptch.com/
+4. **Edrops** (CTO) — Technology-driven drinking water delivery and route dispatch platform. https://www.edrops.in/
+5. **BioDrops** (CTO) — Operational systems, IoT telemetry, and digital operations associated with the BioDrops water brand. https://www.biodropsindia.com/
+
+## Proprietary Products & Digital Platforms
+
+- **Aquzio ERP:** Enterprise manufacturing and business operations ERP engineered for mineral-water bottling plants, managing production counters, 20L jar tracking, distributor ledgers, and accounts. (https://aquzio.webziotech.in/ | Case Study: https://www.webziotech.in/aquzio)
+- **BillAura:** High-volume billing automation and financial invoicing engine designed to eliminate invoice processing lockups and month-end reconciliation bottlenecks. (https://billaura.webziotech.in/ | Case Study: https://www.webziotech.in/work/billaura)
+- **ZioTools:** Privacy-first online utilities suite with 97+ tools executing 100% in client memory with zero server data collection and offline PWA capability. (https://ziotools.webziotech.in/ | Case Study: https://www.webziotech.in/work/ziotools)
+- **SyncMie:** Smart contactless NFC cards and networking platform featuring an interactive 3D Live Design Studio. (https://syncmie.webziotech.in/ | Case Study: https://www.webziotech.in/work/syncmie)
+- **Taptch:** Physical PVC and metal NFC business cards paired with real-time cloud profile networking. (https://www.taptch.com/)
+- **Edrops:** On-demand drinking water delivery platform providing route optimization and distributor fulfillment. (https://www.edrops.in/)
+
+## Engineering Services
+
+- **Web Development:** High-performance, SEO-optimized web applications built with Next.js, React, and TypeScript. (https://www.webziotech.in/services/web-development)
+- **Custom Software Development:** Resilient, scalable backends and distributed architectures using .NET Core, Node.js, and Python. (https://www.webziotech.in/services/software-development)
+- **SaaS Development:** Multi-tenant cloud software with automated billing and granular access control. (https://www.webziotech.in/services/saas-development)
+- **ERP Solutions:** Tailored shop-floor and operational ERP systems designed for manufacturing operations. (https://www.webziotech.in/services/erp-solutions)
+- **AI Solutions & Automation:** Machine learning workflows, intelligent classification, and workflow automation. (https://www.webziotech.in/services/ai-development)
+- **Business Automation:** Integration pipelines, telemetry processing, and legacy modernization. (https://www.webziotech.in/services/business-automation)
+- **Cloud Deployment & DevOps:** Containerized architectures on AWS, Docker, and CI/CD automation. (https://www.webziotech.in/services/cloud-deployment)
+
+## Key Public URLs
+
+- Homepage: https://www.webziotech.in/
+- About Us: https://www.webziotech.in/about
+- Our Work & Projects: https://www.webziotech.in/work
+- Founder Profile: https://www.webziotech.in/founder
+- Services Overview: https://www.webziotech.in/services
+- Contact & Inquiries: https://www.webziotech.in/contact
+- Careers: https://www.webziotech.in/careers
+- XML Sitemap: https://www.webziotech.in/sitemap.xml
